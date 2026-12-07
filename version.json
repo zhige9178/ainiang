@@ -1,5 +1,5 @@
 {
-  "version": "7.6",
-  "note": "免配置更新地址；检查更新自动换源；更新功能移到关于",
+  "version": "7.7",
+  "note": "创建角色支持从相册选封面；可以用 AI 照着图或关键词写人设",
   "apk": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk"
 }
