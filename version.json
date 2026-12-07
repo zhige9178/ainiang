@@ -1,6 +1,8 @@
 {
-  "version": "8.3.5",
-  "note": "更新弹窗不再提文件夹路径，别人手机上也适用；重复点检查更新不会重复下载",
-  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.3.5/AIniang.apk",
-  "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk"
+  "version": "8.4.0",
+  "note": "测试版和分享版分开更新：自用版下自己的包，分享版下分享版，不会再装成另一个 App",
+  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.4.0/AIniang.apk",
+  "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
+  "apk_test": "https://github.com/zhige9178/ainiang/releases/download/v8.4.0/AIniangTest.apk",
+  "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk"
 }
