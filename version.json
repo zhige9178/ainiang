@@ -1,5 +1,5 @@
 {
-  "version": "7.4",
-  "note": "第一次更新",
+  "version": "7.6",
+  "note": "免配置更新地址；检查更新自动换源；更新功能移到关于",
   "apk": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk"
 }
