@@ -1,8 +1,8 @@
 {
-  "version": "8.4.1",
-  "note": "加了三道锁：安装前校验包名（装错就删掉）、更新地址交叉核对、发布时校验两个包名不同。分享版和测试版不会再串",
-  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.4.1/AIniang.apk",
+  "version": "8.4.2",
+  "note": "分不清版本时不再乱猜：旧版点更新只提示手动装一次，装上新版后自动分流。安装前还会校验包名，装错就删掉",
+  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.4.2/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://github.com/zhige9178/ainiang/releases/download/v8.4.1/AIniangTest.apk",
+  "apk_test": "https://github.com/zhige9178/ainiang/releases/download/v8.4.2/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk"
 }
