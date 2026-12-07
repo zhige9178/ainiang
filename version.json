@@ -1,6 +1,6 @@
 {
-  "version": "8.3.1",
-  "note": "检查更新提速：多个源同时查，谁先给出新版本就立刻用；新增国内可用镜像，网络差也能查到",
-  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.3.1/AIniang.apk",
+  "version": "8.3.2",
+  "note": "修银河模式的斜方块边界：图层不再铺底色，旋转时不会再露出一块方形；缩放下限提到70",
+  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.3.2/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk"
 }
