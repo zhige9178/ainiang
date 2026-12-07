@@ -1,6 +1,6 @@
 {
-  "version": "8.2.2",
-  "note": "银河模式真的动起来了：整盘缓慢自转、旋臂比核球转得快、260颗星各自闪烁、随机流星划过、记忆星呼吸漂浮；空状态文字移出画面中心",
-  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.2.2/AIniang.apk",
+  "version": "8.3.0",
+  "note": "更新改成交给系统下载器：下完自动弹安装，MIUI这类系统对自己下载的文件更放行；没弹就去 下载/DSH-Go 手动装",
+  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.3.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk"
 }
