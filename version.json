@@ -1,5 +1,5 @@
 {
-  "version": "7.7",
-  "note": "创建角色支持从相册选封面；可以用 AI 照着图或关键词写人设",
+  "version": "7.8",
+  "note": "检查更新优先用实时源，避免 CDN 缓存读到旧版本",
   "apk": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk"
 }
