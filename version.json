@@ -1,5 +1,5 @@
 {
-  "version": "8.0",
-  "note": "APP内直接更新：点检查更新自动下载并调起安装，不再跳浏览器（这次还要手动装一次8.0，以后就能在App里更新）",
+  "version": "8.0.1",
+  "note": "修两个问题：隐私政策不再被帮助页盖住；我的人设可以选图片，让AI照着图写成文字",
   "apk": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk"
 }
