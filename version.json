@@ -1,5 +1,5 @@
 {
-  "version": "7.9.1",
-  "note": "更新弹窗里直接显示下载地址，新增「复制下载地址」按钮，浏览器打不开也能装",
+  "version": "8.0",
+  "note": "APP内直接更新：点检查更新自动下载并调起安装，不再跳浏览器（这次还要手动装一次8.0，以后就能在App里更新）",
   "apk": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk"
 }
