@@ -1,5 +1,5 @@
 {
-  "version": "8.0.1",
-  "note": "修两个问题：隐私政策不再被帮助页盖住；我的人设可以选图片，让AI照着图写成文字",
+  "version": "8.1",
+  "note": "记忆星图重做：按话题聚成星座，点一颗能看详情、记牢、删掉、搜索；她现在会主动记事，快忘的会在面板提示",
   "apk": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk"
 }
