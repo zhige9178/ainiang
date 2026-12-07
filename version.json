@@ -1,6 +1,6 @@
 {
-  "version": "8.1.1",
-  "note": "修更新装到旧版本的问题：下载地址改成带版本号的固定地址、装之前校验版本号、下到旧包自动换源重下",
-  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.1.1/AIniang.apk",
+  "version": "8.1.2",
+  "note": "修检查更新读到旧版本的问题：所有源加时间戳绕缓存、去掉失效镜像、拿到的版本比现在旧时会提示",
+  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.1.2/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk"
 }
