@@ -1,6 +1,6 @@
 {
-  "version": "8.2.0",
-  "note": "记忆星图升级：可以双指放大、拖动、双击缩放；新增「简约/银河」两种模式，银河模式仿真实银河系（旋臂、核球、尘埃带、星云）",
-  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.2.0/AIniang.apk",
+  "version": "8.2.1",
+  "note": "版本号编码改成9开头9位数，同时大于所有旧版本的数值和字符串比较，解决装不上的问题",
+  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.2.1/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk"
 }
