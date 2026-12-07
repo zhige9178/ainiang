@@ -1,6 +1,6 @@
 {
-  "version": "8.2.1",
-  "note": "版本号编码改成9开头9位数，同时大于所有旧版本的数值和字符串比较，解决装不上的问题",
-  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.2.1/AIniang.apk",
+  "version": "8.2.2",
+  "note": "银河模式真的动起来了：整盘缓慢自转、旋臂比核球转得快、260颗星各自闪烁、随机流星划过、记忆星呼吸漂浮；空状态文字移出画面中心",
+  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.2.2/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk"
 }
