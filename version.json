@@ -1,5 +1,6 @@
 {
-  "version": "8.1",
-  "note": "记忆星图重做：按话题聚成星座，点一颗能看详情、记牢、删掉、搜索；她现在会主动记事，快忘的会在面板提示",
-  "apk": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk"
+  "version": "8.1.1",
+  "note": "修更新装到旧版本的问题：下载地址改成带版本号的固定地址、装之前校验版本号、下到旧包自动换源重下",
+  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.1.1/AIniang.apk",
+  "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk"
 }
