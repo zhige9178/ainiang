@@ -1,6 +1,6 @@
 {
-  "version": "8.3.4",
-  "note": "更新时能看到进度条了：还是系统下载（不容易被拦），但在 App 里实时显示百分比和进度；下完自动弹安装，没弹可以点安装按钮",
-  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.3.4/AIniang.apk",
+  "version": "8.3.5",
+  "note": "更新弹窗不再提文件夹路径，别人手机上也适用；重复点检查更新不会重复下载",
+  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.3.5/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk"
 }
