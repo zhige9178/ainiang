@@ -1,5 +1,5 @@
 {
-  "version": "7.8",
-  "note": "检查更新优先用实时源，避免 CDN 缓存读到旧版本",
+  "version": "7.9",
+  "note": "好感度页改成恋爱游戏风格：十颗心、十级称号、精力条、关系热度；她会累、会停顿思考、偶尔主动找你说话；记忆加入遗忘曲线和记忆星图",
   "apk": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk"
 }
