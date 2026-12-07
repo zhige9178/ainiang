@@ -1,6 +1,6 @@
 {
-  "version": "8.1.4",
-  "note": "修复安装时提示\"已安装更高版本\"：内部版本号改成大整数编码（80104），关于页现在会显示内部版本号",
-  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.1.4/AIniang.apk",
+  "version": "8.2.0",
+  "note": "记忆星图升级：可以双指放大、拖动、双击缩放；新增「简约/银河」两种模式，银河模式仿真实银河系（旋臂、核球、尘埃带、星云）",
+  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.2.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk"
 }
