@@ -1059,11 +1059,13 @@ public class MainActivity extends Activity {
                 String selection, String[] selectionArgs) { return 0; }
         @Override public android.os.ParcelFileDescriptor openFile(android.net.Uri uri, String mode)
                 throws java.io.FileNotFoundException {
-            // 只放行 update.apk、只读。别的一律拒绝。
+            // 只放行 update.apk / update_<数字>.apk，只读，别的一律拒绝
             if (mode != null && mode.indexOf('w') >= 0) throw new java.io.FileNotFoundException("只读");
             String seg = (uri == null) ? "" : uri.getLastPathSegment();
-            if (seg == null || !seg.equals("update.apk")) throw new java.io.FileNotFoundException("路径不允许");
-            java.io.File f = new java.io.File(getContext().getFilesDir(), "update.apk");
+            if (seg == null || !seg.matches("^update(_\\d+)?\\.apk$")) {
+                throw new java.io.FileNotFoundException("路径不允许");
+            }
+            java.io.File f = new java.io.File(getContext().getFilesDir(), seg);
             if (!f.exists()) throw new java.io.FileNotFoundException("没有这个文件");
             return android.os.ParcelFileDescriptor.open(f, android.os.ParcelFileDescriptor.MODE_READ_ONLY);
         }
@@ -1172,9 +1174,24 @@ public class MainActivity extends Activity {
         }
 
         /** 不管包从哪来，先拷到私有目录验签，过了才交给安装器 */
+        /** 清掉上次留下的 update*.apk，避免占地方也避免装到旧的 */
+        private void cleanOldApks() {
+            try {
+                java.io.File[] fs = getFilesDir().listFiles();
+                if (fs == null) return;
+                for (java.io.File f : fs) {
+                    if (f.getName().matches("^update_\\d+\\.apk$")) f.delete();
+                }
+            } catch (Exception e) {}
+        }
+
         private boolean installVerified(Uri src) {
             try {
-                java.io.File dst = new java.io.File(getFilesDir(), "update.apk");
+                // 每次换一个文件名：某些 ROM 的安装器会按路径缓存包信息，
+                // 固定叫 update.apk 时第二次装可能读到上一次的内容，表现成「已安装更高版本」。
+                cleanOldApks();
+                final String apkName = "update_" + System.currentTimeMillis() + ".apk";
+                java.io.File dst = new java.io.File(getFilesDir(), apkName);
                 InputStream in = getContentResolver().openInputStream(src);
                 if (in == null) { state = "读不到安装包"; return false; }
                 FileOutputStream out = new FileOutputStream(dst);
@@ -1204,7 +1221,7 @@ public class MainActivity extends Activity {
                 }
                 state = "准备安装 " + apkVer;
 
-                final Uri apkUri = Uri.parse("content://" + getPackageName() + ".updater/update.apk");
+                final Uri apkUri = Uri.parse("content://" + getPackageName() + ".updater/" + apkName);
                 runOnUiThread(new Runnable() {
                     public void run() {
                         // 先试专供安装的 ACTION_INSTALL_PACKAGE，不行再退回 ACTION_VIEW
