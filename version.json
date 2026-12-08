@@ -1,11 +1,11 @@
 {
-  "version": "8.10.1",
-  "note": "没解锁的喜好完全不显示，不露名字不露门槛不露总数；聊到她喜欢的东西就加分，包括还没解锁的那几条，但界面不提示",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.1/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.1/AIniang.apk",
+  "version": "8.10.2",
+  "note": "自建角色现在也有喜好了：从你写的人设里自动抽（喜欢XX、沉迷XX），抽不够就用标签兜底；内置20个角色本来就是一人一套量身定的",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.2/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.2/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.1/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.1/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.2/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.2/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "Am2yPqkNEHXxGpdz+mB+ncLq3+SDpO6TDR88CaXq4LCYokuHwUWxPpoR9Cd10718fQ1ZgsLfBcK1RMo+cgmt0ZGJD3nNiwzwhR5MRagDSvqfguVhQhnnhPLSyV6khGiHHD2gxUB1vS6lei5QLhE6Qi5gn+V4+wMSxomlND8WsaCsvoTegq0/IR/XHIkfnq4Ae6iX+YaBY7ziAbYroHj8O18kThsA+ViRbRSInX86/YztgOcuTuZXGRMbiULfkDNloXnMLQRKwh1K8vCqhgx24fpn5nPcP+Q7yMTo0V/I05DGcuSyt5mfPY9N2AXgFq0jC1Iv/d/g6kuGxbw+CyCOog=="
+  "sig": "H7+gcoAiu3y3/xhHa9oESE519xfFsicJ4laLNx5+pNAKXtAvniz7zSl/7+uyBjAgzOIKQNZKA+HODUa75SbknG2thj4S5l3lVcCCEbN0dHWb8EX9a4y2RvMQ2iSg10HdF8Qcg6/erjR24eZ1kaoSsz9E9FqKb6DH5rApORZQ0tbC7yTaWU/xBNTV+/dCdedOzVvJ/b9DNJCoA2Ob6AKug6TN6OYUWnj5VPPV8iYA6s4VEdEJPp/6Kz6zOo5oAFPPa+dOnG3SC5OvbdWAlbpOToW+BLvEbpXf5Ei9qMCwuJHyW7+juHzwO9st7a3Aqb+ZppAO4jd1Di5S5uOql7Pgtg=="
 }
