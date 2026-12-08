@@ -1,0 +1,12 @@
+/* 霞鹜文楷（子集版）
+   只保留项目用字 + GB2312 一级常用字 + ASCII + 常用标点，共 3894 个字符。
+   原来是 97 个分片 4.4MB，现在是单文件 884KB —— 安装包小一半，更新下得动。
+   如果哪天发现某些字显示成系统字体，说明它不在子集里，重新生成时把字符加进字符集即可。 */
+@font-face {
+  font-family: 'LXGW WenKai';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./lxgwwenkai-subset.woff2') format('woff2');
+  unicode-range: U+0-10FFFF;
+}
