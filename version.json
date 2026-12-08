@@ -1,9 +1,9 @@
 {
-  "version": "8.6.0",
-  "note": "复审整改：三条安装路径全部验签、抓网页加域名白名单、回调名校验补全拒绝分支、密钥箱三处缺陷修复且不再降级、版本文件加签名、交接文档去掉签名密码",
-  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.6.0/AIniang.apk",
+  "version": "8.6.1",
+  "note": "文档修正版：删掉文档里的密码原文、同步 fail-closed 与 Keystore 描述、补域名白名单清单、签名加长度前缀并覆盖更新说明；更新包改下到应用专属目录，装完自动清理",
+  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.6.1/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://github.com/zhige9178/ainiang/releases/download/v8.6.0/AIniangTest.apk",
+  "apk_test": "https://github.com/zhige9178/ainiang/releases/download/v8.6.1/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "gN5O5PXvK4M5oBgw2F+AhqNyYHkGboCf8Wxvdb3/r4APesobEcY5UEMHsYUiBWUJedszkxOZWSLr3XgAJydzKeKK4Cj+ywZoWZqbCOPRltQRVSfohbFdqGeV7kGr0RAYYX4PwDYye/u6Z2Ugq91Fvwphr0JMXLy5PjQsJYeWlCLbnmbB9qQuHixWJKV/R9ulYHwRu7GWcnxwgdDWeSGUbBkZqOvY34DkI+MdCGFXfGE91/SjgwVyjeF4SxpRhQD84i3kOF52uUXlRhCGkBqJV6I9StoxT4HdIsKPGYb0tIOmpXYg3N1+3wKBrL+OW4jig9R7aQhkO4ujWRvuEoxjkw=="
+  "sig": "U+D053rGtlEt02jspF4945tQSyOza1m5rclcTDxuh39cvU5ni0ELvmL5LMWJk1Ijf47punLq5GV05JqeWjxkUGj9DTjcizIfcTjkF9dtKjFz7Bu/4VZ9kjmg+9GjFBomNzCqJVie2wtAS88XKUgG94UWkNOiMvRiuOCaM1PJYAiThM6QhSo//QIfcPmMKZcWQeGyeH25O6jopvWWdMDJOcOV4aJUps9g9thXTSH3eoil614uT96bJ38RDzfXV7zrVXKdv2kdHEhj0TALIH4AbfHoAMf8dH8kG24Bp5NwVBO7sSuSm/fiquVEj8Um2eK2F3vAka/y1WNyq9ufIuKymw=="
 }
