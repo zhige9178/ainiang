@@ -1,11 +1,11 @@
 {
-  "version": "8.11.6",
-  "note": "20位AI娘换成超清立绘，按你确认的对应表排好；对话封面和好感度页同步更新；GitHub 介绍页加了4张角色图和1张记忆星图",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.11.6/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.11.6/AIniang.apk",
+  "version": "8.12.0",
+  "note": "给20位AI娘各配了一套说话指纹：句长、口头禅、标点习惯、称呼都各不相同，解决小模型角色说话一个样的问题",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.12.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.12.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.11.6/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.11.6/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.12.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.12.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "Arx1P7Px+vP89bluMUoiNhZqUh+Le0r0HjnuDp6ccDuUTOoOmB+rKWcLLePBy0txC0DOiTsOdTxg4SESPRAYXxj/OV5ydon+/iNNQLuhRekQUa8Y8joS5j5Jlc2YO5nbc0pbU/GJ+lCX9xtYKwRwcyc5ohylN1RRmygZ39SbIWxrFKfi0uqWB/viXaug7KMDAYPB51KBpZSDHJmnM4XWWvcOW6DM1kEJ9qPF688Np37HaFyzI5m7R2/DmC5eZED47IPfbfJdlUWHb4I+nppihubRwmEmXayN8/UdReOkjuZ8cLvXKjI4FuixvbnzbYDFcOFVar48FAr2Fu4jS/k6Zg=="
+  "sig": "nTWZ2Zab/1D7sexCZOnRgLAYhlQ2nZzH70pyqX5mEYnLUE4n31+x216T2BjkdLhEauypZA2+NGsU7GeWDgzS391bD2uaXnb3wG22EQQxJ+cbD4KGgBD8dP/CjW6k5fC1X14k7TaAeiw2RIOiQTKuqgHsYHXXXYlne6u59p6HVJnBLCXIPt5rrcd1O7aQBhIVzSG9oa+4VHE7oecRXsAb/hhx99aHq7HqtlCjApwGOGFgdi/hk7sokDAxUsxixIN/DEXkQOieb0MocBofVf9nutYTC6Sp5+SPtQlbMjInCW5rb0eqoNEztbFS4D0t92d9DYIOJgTWNx7/o4nLbbRdbg=="
 }
