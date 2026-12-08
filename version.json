@@ -1,11 +1,11 @@
 {
-  "version": "8.11.2",
-  "note": "加了12个颜文字和2张内置图片表情；颜文字零体积，图片随包走；她聊天时会按心情挑一个发",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.11.2/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.11.2/AIniang.apk",
+  "version": "8.11.3",
+  "note": "开源流程打通：发版时自动把源码同步到 GitHub，没变化的文件会跳过",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.11.3/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.11.3/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.11.2/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.11.2/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.11.3/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.11.3/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "BJyhGzfR9yveT/LiqzzKQclNPMi31QEaWNMm2u6CPvIvQLO7YDsWs3fbLDj8Isf2RpBO6BQbdpD/7mRZZW5HhuJApBwaYMarUTm3zprmVjtX6lVTWtVaKSMzwk1F74hQXUHa1bt7HD37HLUxjjThCiqrPo8drn/6VVpLok9Gc1eTcyjWpcr6pNiF1vUgvB4v2b+l0CZk1yFkOoHl5Hz2B54c3pJH1K2t4+PgGBgXwkdGqR7nCdNxs48Qip0rUaITDFv1tpN8MDyKLnwDXqyigEHyX702aG7Sw6k2f/hWiZJ0e9FjqaNi2kMVrHOVfmNdLSz3eRDO+FXT9DfaPFc5jA=="
+  "sig": "d5Kdg3wJ/GkZTzbjipkuZgJwg/V4Fk3FuMLEqzrUld9zVqL+UT0r7RX3hPqYI+Qu/+7aJQH6fr7mmvdmk6OBNOjekuAoqvQg2xX3n66M7pC7/PywJbQtDR947LY0utf/HOe8oJl01JaH8swFiIQxdphEQmm4ghCcZ482FE+USqTZ/F9rBdFbx1EsRfBbx8XS7NaV25PccmQ0cC9TNX1ygDRK8CjlDaLwMzEjZZ7ZQzh2dtHj81Gpbk/sbH51csXndco7kWB2xOwiR2ptfBOdvEPqUQshMAXuQQRgMgarEpXSFwICuTAxCR9vLnQKAZPNjCYhrA6TW8PS3lU/QaivrQ=="
 }
