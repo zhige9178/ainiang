@@ -1,11 +1,11 @@
 {
-  "version": "8.10.9",
-  "note": "自动安装恢复成主路径；8.10.5 那次失败是那个包本身有问题，装上 8.10.6 之后更新就正常了",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.9/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.9/AIniang.apk",
+  "version": "8.11.0",
+  "note": "加表情包：内置8个文字表情，可以自己从相册加图（自动压到160px），她聊天时会按心情挑一个发；提示词里会告诉她有哪些可用",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.11.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.11.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.9/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.9/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.11.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.11.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "l/iNtdV1ly3tfzh1hMFTlop/monIeAh5qu0bA9XH8gMjCACNxe2nyC8JmD5JK5pyRXW2Z6EgpBcrfMNadS14xU8HAykMEhgOxwpi/1dYd5+Tfkq9WSJHvIdlVjJaN4jfBgq1Ot78ohuxOcfO3LmqYxwj7Tcr8BYd0yL8XaklrbYY9TD9wgkfJPzDU0XD1GsflGv9hV/9WrP90WtvDi69J2GSIkKJk/9/ZW7vDDffRTBMfgqzyjlSNynxxYhnBM4oBRotwhB7PgUKDlCV0o8hhb3bqWCOEyCcuxplhUELIn46MIzB153MLAiD0nx6k3+xT9v1q+h/0z5mheCvGiJPFA=="
+  "sig": "WtPSy4qs1BAyp+HaPjlJQkjDiugSOwpV+mUVl6oCkXQ2YyTjdI0HRj1Pb9tGIRzPKpij3V9g0SKBONbaW4o+9N14S+Ay1eyc+v5q7tuM9O85nQWFy1RjIT2x5qUKM84YQhRuYPfNfSRDyUhWQAlUlj1xUELX95Q3K8yDy8BfT7jint/wKbbp7B0+kH5zxN8ioFvaH9+Pe5DZoNY2WRRt/JGCMNX35fKiy6GcsN4tJg3eIvOKLiwwOsnS+6hG9rGUfUiuixZCjntk8YLJKzfRydiACUpbzjK34O0if6lMi7mzw+8PeN0Eitzr9PMa3aSG8LDXBlwGfPYeXkBPq+XJrA=="
 }
