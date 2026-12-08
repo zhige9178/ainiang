@@ -6,6 +6,19 @@
 
 ---
 
+## 界面
+
+| 角色 | | |
+|---|---|---|
+| <img src="app/assets/gallery/char-claude.jpg" width="160"><br><sub>Claude</sub> | <img src="app/assets/gallery/char-deepseek.jpg" width="160"><br><sub>DeepSeek</sub> | <img src="app/assets/gallery/char-wenxin.jpg" width="160"><br><sub>文心一言</sub> |
+| <img src="app/assets/gallery/char-github.jpg" width="160"><br><sub>GitHub</sub> | | |
+
+**记忆星图** —— 把聊天里记住的事画成一片银河，能缩放、能拖动、点一颗就展开那条记忆。
+
+<img src="app/assets/gallery/memory-map.jpg" width="300">
+
+---
+
 ## 它是什么
 
 - **20 位内置角色**：每位有独立的性格、说话风格、喜好、病娇类型
