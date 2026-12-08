@@ -1,11 +1,11 @@
 {
-  "version": "8.13.2",
-  "note": "起名字改成 App 自己的弹窗，不再是那个系统白框；图片表情的名字标签不再溢出",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.2/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.2/AIniang.apk",
+  "version": "8.13.3",
+  "note": "「去文件管理」现在直接跳「下载」目录，排最上面就是安装包；起名字换成 App 自己的弹窗，图片表情名字不再溢出",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.3/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.3/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.2/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.2/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.3/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.3/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "HodjP6KB6uX4PTxLF/rdDaSYCS/bnJGcCAfabPnzxX6RI6T0ORGDY7ovdzPuog1zUfQhtcGjhlWsRgl7u6oLQbxjFZmnYcFiqQnvGg6CXHx19JMCuhxiCYlMdn1g1r/vaMe5BKdZCewA8sAOnsUQROUi0jSK3SosDTRUd0rQry5ztSRrhopaq2gyPC+Uy5OAVemJIC+zU8nFpwluo22eDIcRmJMHaU07gWfjrsPU8P7jTzExK6BmFTKdHOuHKY6nEoJeD3Lm5Ha3uRRfp7aHANnpB9qiKS3CQZzDGYygxdey1JsqSgSXDGRcMq+w0AlPafoUX/LSBGnC3eed/STj1A=="
+  "sig": "QilvB4CD+UccjTF5H2ll9BBww1uwaldqHJ3uGPeBDfN5OD6RDbDBQEBejWanlK7cnv0hkK3bSZ54sehVa6/VMvAvL/fdxsXLiJ3xw9H1PNE3JfNAqphRn5UVO8zLR+KPKFTrxumPwiPksPMhr2zHvs5acPaBqvh+OPHTgiLeczYQaLvsNxNlsXE6OkSGyMboyO5aEx0nAa30dNi7uv1p8DWm/X/j7x0j7orfahFuZSsNwOhEtpMVkMXMBzAn/FzOyjo5C9lIJdfUMS3VfJdYtGg5l77bUK1NEFDMbAz8x3qjztbCjDdvV+BwrH16CSLrJJtK7JCWCXvjyFJglhvjVw=="
 }
