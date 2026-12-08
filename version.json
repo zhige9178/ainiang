@@ -1,11 +1,11 @@
 {
-  "version": "8.18.1",
-  "note": "修复一个会导致白屏的问题；功能与 8.18.0 一致",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.18.1/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.18.1/AIniang.apk",
+  "version": "8.19.0",
+  "note": "人设优先于去AI味；加四条反机器规则：不解释、不升华、情感落在身体上、允许说半句；删掉一刀切的逗号限制；情绪改成三维混合（累/烦/想亲近），带情绪的旧账会被想起来",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.19.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.19.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.18.1/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.18.1/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.19.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.19.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "MWHSxum9UfiXWU2aMGfNJZFde3iabyNaTX1UsZMAtlKLF98q453w5q+3A3quh7Wp8Wut0leOSVi9Y/M5wlT79Dj2Av6vckhviX2Q/BgLcBctEXKAxKmxkl8+pOQ7BwHHWzC+r8fmgTHv8WZb3NIINbL1FlqtoZuuJ6TWQD2j65IVvhDuEjtEpT4vpsB/O+HZ7PAedL6Y6aZd+CVZgMwQOJKmNW/FBKq8Dk1J4Vd3Kd2unE1hTL6Xm7H2u/Crp0syAgsWUVuZJMEOaPcxnx720lnc/ySdezy0l37oxOHPQfT9CRZWpj7a3eLzkRYAe/TkcRNJRuxtoQP3lMbffEYJZQ=="
+  "sig": "low8f9a7Dd4TvTCfToGe6rUlPmekLQpVSimKRSjo7uNcIAJyY+JpEuP421I98GhDzW+sUTIqx35dmoHZIxcnDbgDtk5U4xDuJu87sDqmkRMUtLLkSfcI81OvARrUzkLt3AJi35Zc1KKXeTQDGl0eq1uollfVgeVmC+81ZGTmJzcgJM6aLBVHaF386TT+cL4uIwzI/RxOGYPpnByze1V1XaXTp1J/YFqm/gJ+6cKekfSMLdXAttlava3xwiovJiJRaX5Dx4vXIdnC444bgffJ08vkVDjYsBKQzjUsXbqK4fb1rSQ5T6aTU2XrvBFnMTpSLoTfKp4EisYjLwcw3QaVKQ=="
 }
