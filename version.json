@@ -1,11 +1,11 @@
 {
-  "version": "8.7.2",
-  "note": "安装弹窗加「去文件管理」按钮：手机安装器报已安装更高版本时，可以从文件管理手动装；下载也留一份到公共下载目录",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.7.2/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.7.2/AIniang.apk",
+  "version": "8.7.3",
+  "note": "更新下载的包一定放在手机「下载」文件夹，装不上时打开文件管理器就能找到并点开安装；弹窗会直接告诉你文件名",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.7.3/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.7.3/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.7.2/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.7.2/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.7.3/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.7.3/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "0kBUkIER8Ibrp3zpDKvf+XzbrhFvsvjC4pMJqOiQGrYzu6exR2ScxwIetK3yXW6m3VWjKuohldAWbspxYV5CMHVswgM+crAh9o8Ux/jQHgW451M375YLPCWJCzzP9B85dOUItPocINFzY0IkghuVxH77ikZ7rfiWrPyb1WA4nUXrofV/iq3q7rJOuhzFeV8BTolypsqhbn6bXfwYQahctMRxZHp0iLMAho11rUFix3Gblk9+ml46vvk2T06JR5AOU4nECyScr70f5GVMDVzCEVIVSB0ZIcU+Xhn//xiWPkssG8jBZRXCKudhlZKyiy2Ktbaipbv36923/7X1kQJ/kg=="
+  "sig": "ErnX0r/JQCIqVVkkOLvTFXMfH4KW5Sj1QR0oPyP9gVK+7jfjRw/H5+du/6fXmvm2cinBTVz+PJghuveEWdboV+YQQZyuYkKaGNgY/PPpjkGKhvrlLeN/JfjvyFfpJIsjg6v57Pe9W5SfWPsPydDA5KDjDx3jbssm31ULb06ILRFoVywK4C6tOj1up1knBtXrAv3OB1S7jYUESMxL3ULQgNfxFo7xpAKBhd5wAGW64S4BCS5+57Lo6nSqmd4fu8RO6rkJeaJDOiO806oiMns32AYMKo9Kiu/b2EhfcDpH33o//zBKmO0cGkTSzNU+62KMuCe0OmAM/+/4Pu2iesZn3g=="
 }
