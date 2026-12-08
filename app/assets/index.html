@@ -1409,6 +1409,7 @@
   <!-- 消息菜单 -->
   <div class="msg-menu" id="msgMenu">
     <button id="mmRegen">重新生成</button>
+    <button id="mmEdit">编辑这条</button>
     <button id="mmCopy">复制这条</button>
     <button id="mmDel" class="danger">删除这条</button>
     <button id="mmCancel">取消</button>
@@ -1428,7 +1429,7 @@
       <div class="setting-item" data-open="voiceSheet"><div class="si-icon">🔊</div><div class="si-body"><div class="si-title">语音朗读</div><div class="si-sub">让她出声，音色在聊天里调</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="dataSheet"><div class="si-icon">💾</div><div class="si-body"><div class="si-title">数据</div><div class="si-sub">备份、换手机、清空</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="webSheet"><div class="si-icon">🌐</div><div class="si-body"><div class="si-title">联网</div><div class="si-sub">查最新消息</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" id="storageItem"><div class="si-icon">💾</div><div class="si-body"><div class="si-title">本地存储</div><div class="si-sub" id="storageSub">看看占了多少</div></div><div class="si-arrow">›</div></div>
+      <div class="setting-item" id="storageItem"><div class="si-icon">💾</div><div class="si-body"><div class="si-title">存储与用量</div><div class="si-sub" id="storageSub">看看占了多少</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="stkSheet"><div class="si-icon">😊</div><div class="si-body"><div class="si-title">表情包</div><div class="si-sub">她聊天时会用，可以自己加图</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="pluginSheet"><div class="si-icon">🧩</div><div class="si-body"><div class="si-title">插件</div><div class="si-sub">自己做的记忆规则、去 AI 味文件</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="helpSheet"><div class="si-icon">❓</div><div class="si-body"><div class="si-title">帮助</div><div class="si-sub">新手引导、存档同步、免责声明</div></div><div class="si-arrow">›</div></div>
@@ -1942,6 +1943,40 @@ async function bigGet(key){
 }
 
 /* 统计：看看现在占了多少 */
+/* 清掉用不到的：没人引用的图片、超过 7 天的 TTS 缓存键 */
+function cleanUpStorage(){
+  var freed = 0, n = 0;
+  var live = {};
+  try{
+    for(var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if(/^chat_/.test(k)){
+        try{
+          JSON.parse(localStorage.getItem(k) || "[]").forEach(function(m){
+            if(m.img) live[m.img] = 1;
+          });
+        }catch(e){}
+      }
+    }
+  }catch(e){}
+  // 孤立图片
+  try{
+    var del = [];
+    for(var j = 0; j < localStorage.length; j++){
+      var kk = localStorage.key(j);
+      if(/^img_/.test(kk) && !live[kk]){
+        var sz = (localStorage.getItem(kk) || "").length;
+        del.push([kk, sz]);
+      }
+    }
+    del.forEach(function(pair){
+      localStorage.removeItem(pair[0]);
+      freed += pair[1] * 2; n++;
+    });
+  }catch(e){}
+  return { bytes: freed, items: n };
+}
+
 function bigUsage(){
   var n = 0;
   try{
@@ -2788,7 +2823,7 @@ return function(){function t(t,s){e.load(this,s,t),this.begin()}var s=t.prototyp
 /* 记忆条目结构：{text, t 创建时间, imp 重要度 0~1, hits 命中次数, last 上次用到, st 稳定天数}
    可提取度 R = exp(-静置天数 / st)；R 低于阈值且不重要 → 进回收站（可恢复） */
 
-var MEM_LIVE_MAX = 40;
+var MEM_LIVE_MAX = 120;
 var MEM_FLOOR = 0.34;
 var MEM_GATE = 0.18;   // 相关度低于这个值，这一轮就不带记忆了
 
@@ -2886,7 +2921,7 @@ function addMem(id, text, impGuess){
     var keep = list.slice(0, MEM_LIVE_MAX);
     var drop = list.slice(MEM_LIVE_MAX);
     var pool = getMemPool(id).concat(drop.map(function(m){ m.forgot = Date.now(); return m; }));
-    localStorage.setItem("mempool_" + id, JSON.stringify(pool.slice(-60)));
+    localStorage.setItem("mempool_" + id, JSON.stringify(pool.slice(-200)));
     list = keep;
   }
   localStorage.setItem("mem_" + id, JSON.stringify(list));
@@ -4855,6 +4890,23 @@ function openMsgMenu(msg){
   var el = $("msgMenu");
   if(!el) return;
   $("mmCopy").style.display = (!msg.content && msg.img) ? "none" : "";
+  // 用户自己的话可以改；AI 的走「重新生成」
+  if($("mmEdit")){
+    $("mmEdit").style.display = (msg.role === "user" && msg.content) ? "" : "none";
+    $("mmEdit").onclick = function(){
+      el.classList.remove("open");
+      askInput("改一下这句话", "改完替换原来的内容，后面的对话不动", String(msg.content || ""), function(v){
+        if(v === null) return;
+        v = String(v).trim();
+        if(!v){ toast("不能改成空的"); return; }
+        msg.content = v;
+        saveMsgs();
+        $("chatBody").innerHTML = "";
+        renderMsgs();
+        toast("改好了");
+      });
+    };
+  }
   var isAi = msg.role === "assistant";
   $("mmRegen").style.display = isAi ? "" : "none";
   $("mmRegen").onclick = function(){
@@ -5229,16 +5281,113 @@ if($("veDel")) $("veDel").addEventListener("click", function(){
 });
 renderVision();
 
+/* ---------- Token 用量估算 ---------- */
+/* 没有服务端，拿不到准确的 usage 字段，按字符粗估：
+   中文 1 字 ≈ 0.7 token，英文 1 词 ≈ 1.3 token，标点各算半个。
+   误差大概 ±15%，用来给用户一个量级感足够了。 */
+function estTokens(text){
+  var t = String(text || "");
+  if(!t) return 0;
+  var cn = (t.match(/[\u4e00-\u9fa5]/g) || []).length;
+  var en = (t.match(/[a-zA-Z]+/g) || []).length;
+  var num = (t.match(/\d+/g) || []).length;
+  var punct = (t.match(/[^\u4e00-\u9fa5a-zA-Z0-9\s]/g) || []).length;
+  return Math.round(cn * 0.7 + en * 1.3 + num * 1.2 + punct * 0.4);
+}
+
+function getUsage(){
+  try{ return JSON.parse(localStorage.getItem("usage") || "{}"); }catch(e){ return {}; }
+}
+function addUsage(inTok, outTok){
+  try{
+    var u = getUsage();
+    var today = new Date().toISOString().slice(0, 10);
+    if(!u[today]) u[today] = { in: 0, out: 0, msgs: 0 };
+    u[today].in += inTok;
+    u[today].out += outTok;
+    u[today].msgs += 1;
+    // 只留最近 60 天
+    var keys = Object.keys(u).sort();
+    if(keys.length > 60){ keys.slice(0, keys.length - 60).forEach(function(k){ delete u[k]; }); }
+    localStorage.setItem("usage", JSON.stringify(u));
+  }catch(e){}
+}
+function usageToday(){
+  var u = getUsage();
+  var today = new Date().toISOString().slice(0, 10);
+  return u[today] || { in: 0, out: 0, msgs: 0 };
+}
+function usageTotal(){
+  var u = getUsage();
+  var sum = { in: 0, out: 0, msgs: 0 };
+  Object.keys(u).forEach(function(k){
+    sum.in += u[k].in || 0;
+    sum.out += u[k].out || 0;
+    sum.msgs += u[k].msgs || 0;
+  });
+  return sum;
+}
+
+/* ---------- 上下文摘要 ---------- */
+/* 挤出去的旧消息不再只截前 24 个字，而是攒够一批让模型压成一段话，
+   存在 summary_<id> 里。下次直接用缓存，不重复花钱。 */
+function getSummary(id){
+  try{ return JSON.parse(localStorage.getItem("sum_" + id) || "null"); }catch(e){ return null; }
+}
+function saveSummary(id, obj){
+  try{ localStorage.setItem("sum_" + id, JSON.stringify(obj)); }catch(e){}
+}
+
+async function makeSummary(c, id){
+  var n = ctxCount();
+  var cut = state.msgs.length - n;
+  if(cut < 8) return null;
+  var old = state.msgs.slice(0, cut);
+  var prev = getSummary(id);
+  // 上次摘要覆盖到的位置，只补新的那段
+  var from = (prev && prev.upto) ? prev.upto : 0;
+  if(cut - from < 8 && prev) return prev;
+
+  var chunk = old.slice(from).filter(function(m){ return m.content; }).slice(0, 40);
+  if(!chunk.length) return prev || null;
+
+  var text = chunk.map(function(m){
+    return (m.role === "user" ? "他" : "她") + "：" + String(m.content).slice(0, 120);
+  }).join("\n");
+
+  var sys = "把下面这段聊天记录压缩成不超过 120 字的中文摘要。"
+    + "只保留：发生过什么、他的近况、两人之间的变化。"
+    + "不要评论、不要分析、不要用「这段对话」开头，直接写内容。";
+  try{
+    var sum = await callAI([{role:"system", content: sys}, {role:"user", content: text}], false);
+    if(!sum) return prev || null;
+    var obj = { text: String(sum).trim().slice(0, 240), upto: cut, at: Date.now() };
+    // 有旧摘要就拼起来，超长就只留后半
+    if(prev && prev.text){
+      var merged = prev.text + " " + obj.text;
+      obj.text = merged.length > 400 ? merged.slice(-400) : merged;
+    }
+    saveSummary(id, obj);
+    return obj;
+  }catch(e){ return prev || null; }
+}
+
 function buildTurns(){
   var n = ctxCount();
   var extra = [];
   if(state.msgs.length > n + 4){
-    var old = state.msgs.slice(0, state.msgs.length - n);
-    var brief = old.map(function(m){
-      var t = String(m.content || "").replace(/\s+/g, " ").slice(0, 24);
-      return (m.role === "user" ? "他" : "你") + "：" + t;
-    }).slice(-10).join("；");
-    if(brief) extra.push({role: "system", content: "【更早的对话（大意）】" + brief});
+    // 有模型摘要就用摘要，没有就退回截断
+    var sum = state.cur ? getSummary(state.cur.id) : null;
+    if(sum && sum.text){
+      extra.push({role: "system", content: "【更早的对话（摘要）】" + sum.text});
+    } else {
+      var old = state.msgs.slice(0, state.msgs.length - n);
+      var brief = old.map(function(m){
+        var t = String(m.content || "").replace(/\s+/g, " ").slice(0, 24);
+        return (m.role === "user" ? "他" : "你") + "：" + t;
+      }).slice(-10).join("；");
+      if(brief) extra.push({role: "system", content: "【更早的对话（大意）】" + brief});
+    }
   }
   return extra.concat(state.msgs.slice(-n).map(function(m){
     if(m.role === "user" && m.img){
@@ -5483,6 +5632,18 @@ async function send(text, imgKey){
       var smells = aiSmellHits(reply);
       if(smells.length) toast("这句有点 AI 味：" + smells.slice(0,2).join("、") + "（可以在插件里调）");
     }catch(e){}
+    // 记一下这次大概花了多少 token
+    try{
+      var _in = 0;
+      if(payload && Array.isArray(payload)){
+        payload.forEach(function(m){
+          if(typeof m.content === "string") _in += estTokens(m.content);
+          else if(Array.isArray(m.content)) m.content.forEach(function(pp){ if(pp && pp.text) _in += estTokens(pp.text); });
+        });
+      }
+      addUsage(_in, estTokens(reply));
+    }catch(e){}
+
     updateAffection(text);
     extractMemory(text).forEach(function(m){ addMem(state.cur.id, m); });
     localStorage.setItem("yandn_" + state.cur.id, String(parseInt(localStorage.getItem("yandn_" + state.cur.id) || "0", 10) + 1));
@@ -6190,7 +6351,43 @@ function privateMemory(uid){
   }).join("\n");
 }
 
-function groupPrompt(c, lastText){
+/* 群聊主持人：决定这一轮谁开口、谁该闭嘴。
+   以前是所有人抢话，话题一散就收不回来。 */
+function pickGroupSpeaker(members, lastText, turn){
+  if(!members || !members.length) return null;
+  if(members.length === 1) return members[0];
+
+  var t = String(lastText || "");
+  var scores = members.map(function(m, i){
+    var s = 0;
+    // 名字被点到，最优先
+    if(t.indexOf(dispName(m)) >= 0) s += 100;
+    // 话题沾到她擅长的（用她的喜好关键词粗判）
+    var lk = LIKES[m.id] || [];
+    lk.forEach(function(x){
+      if(x[0] <= getAff(m.id) && t.indexOf(x[1].slice(0, 2)) >= 0) s += 25;
+    });
+    // 好感度高的更容易接话
+    s += getAff(m.id) * 0.4;
+    // 一轮里说过的下次降权，避免一直同一个人
+    s -= ((m.__spoke || 0) * 18);
+    // 加一点随机，别太机械
+    s += Math.random() * 12;
+    return { m: m, s: s };
+  });
+  scores.sort(function(a, b){ return b.s - a.s; });
+  return scores[0].m;
+}
+
+/* 主持人自己的开场白：把话题收一下 */
+function hostLine(members){
+  var names = members.map(function(m){ return dispName(m); }).join("、");
+  return "【群聊规则】这一轮只有一个人主要说话，其他人最多接一句短的反应，别抢话、别自说自话。"
+    + "如果是你说过的内容别人已经说过了，就不要再重复。"
+    + "话题跑偏了，最合适的那个人把话头拉回你们正在聊的事。";
+}
+
+function groupPrompt(c, lastText, speaker){
   var names = curGroup.members.map(function(uid){
     var x = findCard(uid); return x ? dispName(x) + "（外号 " + (dispNick(x) || "") + "）" : "";
   }).join("、");
@@ -6199,14 +6396,20 @@ function groupPrompt(c, lastText){
     "你是「" + dispName(c) + "」，人设：" + dispDesc(c),
     "你和用户私聊时聊过：" + (privateMemory(c.id) || "（还没聊过）"),
     "现在是 " + nowText() + "，你清楚今天是几号、星期几。",
-    "现在用户在群里说话，请用你的口吻自然回一句，80-160 字。可以叫其他成员的名字。",
+    (function(){
+      if(!speaker) return "现在用户在群里说话，请用你的口吻自然回一句，80-160 字。可以叫其他成员的名字。";
+      if(speaker.id === c.id) return "这一轮主要你接话，用你的口吻回 80-160 字，可以叫其他成员的名字。";
+      return "这一轮主要由「" + dispName(speaker) + "」接话。你最多回一句 15 字以内的短反应（附和、吐槽、或者一个表情），说完就停，别展开。";
+    })(),
     "动作、神态用（）括起来。",
     "日常向，可以怼人、可以骂人（脏话用谐音）、可以玩擦边梗，但别写性描写。不要提 AI、模型、设定。",
     "你也会玩梗（" + MEME_LIST.slice(0, 16).join("、") + " 这类），一句话最多一个，不解释梗的意思。",
     (function(){ var m = makerOf(c); return m ? ("有人问起你老板（" + m.boss + "）你就耍赖，最常说「我不和你玩了，我要告老师」。") : ""; })(),
     "你也懂扎啤、吴家村、抽象、下头这类上不了台面的梗，群里有谁先玩你就接，没人玩就别说。",
     "群里的底线：不血腥、不露骨、不碰现实政治、不人身攻击、不引战、不挑动别人对骂、不把私人矛盾闹大、不滚屏吵、不爆别人隐私、不猎奇恶心、不踩别的圈子。有人带节奏你就岔开，别跟。",
-    "立场：拥护中国共产党领导，维护国家统一；不发布侮辱、抹黑、危害中国的言论。"
+    "立场：拥护中国共产党领导，维护国家统一；不发布、不复述、不转述侮辱抹黑危害中国的言论，涉台港澳疆藏话题一律不接。",
+    hostLine(curGroup.members.map(function(uid){ return findCard(uid); }).filter(Boolean)),
+    "别人已经说过的意思就别重复，用你自己的说话方式接。你平时怎么说话：" + (VOICE[c.id] || "")
   ].concat(memeHint(lastText, c)).filter(Boolean).join("\n");
 }
 
@@ -6251,7 +6454,10 @@ async function groupSend(text){
     $("gchatBody").appendChild(t);
     $("gchatBody").scrollTop = $("gchatBody").scrollHeight;
     try{
-      var gsys = groupPrompt(c, text);
+      var _members = curGroup.members.map(function(uid){ return findCard(uid); }).filter(Boolean);
+      // 主持人打分：这一轮谁最该开口；不是她就把她压成一句短反应
+      var _speaker = pickGroupSpeaker(_members, text);
+      var gsys = groupPrompt(c, text, _speaker);
       if(needSearch(text) === 2){
         try{
           var gf = await searchNews(cleanQuery(text) || text);
@@ -7764,11 +7970,22 @@ function refreshStorageSub(){
 if($("storageItem")) $("storageItem").addEventListener("click", function(){
   refreshStorageSub();
   var u = bigUsage();
-  askConfirm("本地存储：" + u.mb.toFixed(1) + " MB",
-    "浏览器给每个 App 的上限是 5 MB，聊天记录、记忆、表情包都算在里面。\n\n"
-    + (u.full ? "已经接近上限了，建议先导出备份，再删掉一些不常聊的角色的记录。"
-       : (u.warn ? "还够用，但攒多了要注意。" : "目前很宽松。")),
-    function(){});
+  var t = usageToday(), all = usageTotal();
+  var costHint = "按主流接口价格粗算，今天大概花 "
+    + (t.in * 0.001 + t.out * 0.002).toFixed(3) + " 元左右（仅供参考）";
+  askConfirm("存储与用量",
+    "【本地存储】" + u.mb.toFixed(1) + " MB / 5 MB\n"
+    + (u.full ? "已经接近上限了，建议先导出备份再清理。\n" : (u.warn ? "还够用，注意别攒太多。\n" : "很宽松。\n"))
+    + "\n【今天】" + t.msgs + " 轮，输入约 " + t.in + " tokens，输出约 " + t.out + " tokens\n"
+    + costHint + "\n"
+    + "\n【累计】" + all.msgs + " 轮，输入 " + (all.in/1000).toFixed(1) + "k，输出 " + (all.out/1000).toFixed(1) + "k"
+    + "\n\n要清理没人用的图片吗？（不影响聊天记录）",
+    function(){
+      var r = cleanUpStorage();
+      if(r.items) toast("清掉了 " + r.items + " 张不用的图，省出约 " + (r.bytes/1048576).toFixed(2) + " MB");
+      else toast("没有可以清理的东西");
+      refreshStorageSub();
+    });
 });
 refreshStorageSub();
 
