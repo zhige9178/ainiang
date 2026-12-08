@@ -1,11 +1,11 @@
 {
-  "version": "8.14.0",
-  "note": "记忆检索照 Kurolace 的思路改：长记忆按句拆取最相关那句、这一轮不相关就不带记忆、第一名遥遥领先就只带一条、检索词加上她自己上一句",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.14.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.14.0/AIniang.apk",
+  "version": "8.15.1",
+  "note": "政治与涉华言论拦截补强：从21种说法里只拦得住9种，现在21种全拦；英文表述、分裂主张、辱华、领导人攻击都覆盖；提示词明确不为任何形式的诱导开口",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.15.1/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.15.1/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.14.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.14.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.15.1/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.15.1/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "A4oI+vmWDtDTOFJQx+qzgrV1k2QS4inRhbTH45mi9gHYzWyOhwiyvL9QtkKowysqXtxhfXeyOC6oXRqztB+a2shA0l7c1yECf5ZrlrLBswvayHDVuz5O6QNWR2t0yD0qYwbPLBb69TI+bP9gMUDbXqcvSWavOkBlbL3VmL1eomblGSNRBj9B+gMHNjcjUUNrWQhZ9snWvInYfbCo4D4rfi6SuD/uds+jwU08N+nKWc5QM0Z5DaXq1go582zJGlkSrCOaSRU/Dp3oJiy/xV0lkfIBvAbWfhMPH3ji/ClvL2kwNOGTVmq3mJbs7xfYcws3kXPUGXaUJfALK4cklI6d2g=="
+  "sig": "0p1Cfl8qDy8ryBgpYm9dej0NyPp/iLzyBvwFBVM60Iz32n8nF74L1bdfZGbW7QaVm/yDVpvSTu8vHL3RK/2/yyLz7VoKLDPoeKU//23i9eVLEKpjLH/xj06Kro2Ykvoo79Z0ZlH2bBynoIVEhQ5QAtEMjPtRMA+q2KkDdRZ1OMP8I91UkJCiaGDkXa+q9nR+3RvNF9SQg/Gny10SFnPl8BTHdrBN0wXI5sPM0qBjjPB2Git2n6TZoivVq5tCHG5R4oMqWyw0hAw7yr+1VMhjRPvzPcT2jE/8z18w7WCl2SbGwsAiZ3sjPX7av1V0FYsalusSqCcEGSy5wf1A21n9wg=="
 }
