@@ -7222,7 +7222,7 @@ function startSysUpdate(url, ver, backup){
       try{ fn = (Updater.lastFileName ? Updater.lastFileName() : "") || sysName; }catch(e){ fn = sysName; }
       $("updTxt").textContent = "马上弹出安装界面。\n\n"
         + "万一系统说「已安装相同版本」或者「已安装更高版本」，"
-        + "点「去文件管理」，到「下载」文件夹里找 " + fn + "，点它就能装。";
+        + "点「去文件管理」，会直接跳到「下载」，找 " + fn + "（一般排在最上面），点它就能装。";
       if($("updInstall")){
         $("updInstall").style.display = "";
         $("updInstall").className = "modal-ok";
@@ -7598,8 +7598,13 @@ if($("filePlugin")) $("filePlugin").onchange = function(){
 
 if($("updFolder")) $("updFolder").addEventListener("click", function(){
   if(!window.Updater || !Updater.openDownloadFolder) return;
-  try{ Updater.openDownloadFolder(); }catch(e){}
-  toast("在「下载」文件夹里找 " + (sysName || ("AI娘-" + (sysVer || "") + ".apk")));
+  var okk = false;
+  try{ okk = Updater.openDownloadFolder(); }catch(e){}
+  if(okk === false){
+    toast("自己开桌面的「文件管理」，进「下载」最上面那条");
+  } else {
+    toast("找 " + (sysName || ("AI娘-" + (sysVer || "") + ".apk")) + "，一般排在最上面");
+  }
 });
 
 if($("updClose")) $("updClose").addEventListener("click", function(){
