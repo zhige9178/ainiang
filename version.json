@@ -1,11 +1,11 @@
 {
-  "version": "8.13.4",
-  "note": "安装包每次用新文件名，绕开手机安装器按路径缓存旧包的问题；这就是「已安装更高版本」反复出现的根因",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.4/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.4/AIniang.apk",
+  "version": "8.14.0",
+  "note": "记忆检索照 Kurolace 的思路改：长记忆按句拆取最相关那句、这一轮不相关就不带记忆、第一名遥遥领先就只带一条、检索词加上她自己上一句",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.14.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.14.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.4/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.4/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.14.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.14.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "To+05SO6qf1UdzG5w+prgJ56fmY4sI5+we5nSpZxU+i6J0pN+1JV1dommwc/O2vEgtct5BqkR340vEYKkGuz/hcnWDjf+W6VeHsMI/o/17V1Zm6LKsho+JJoqGPM+rUCRnkkY6GivU9fMa6GWMmm/OR1M4w5shZRXkOLfQl4+TsUbVWRFQGQg6EbBYbWcm5sQxxZ22biwHs1cJmyxNpsPSF5ehGM4U1PMLY2PguOhZfh5jKxMnNsbKSmi4I/JQq67SrWU8slOUkioBPwxGdJ4gFgpGw2B/Yvngdjabpijt0r6FKMuuixmBL7C6/nCEWvpCjYXLnwK68f/kv/NaGDRQ=="
+  "sig": "A4oI+vmWDtDTOFJQx+qzgrV1k2QS4inRhbTH45mi9gHYzWyOhwiyvL9QtkKowysqXtxhfXeyOC6oXRqztB+a2shA0l7c1yECf5ZrlrLBswvayHDVuz5O6QNWR2t0yD0qYwbPLBb69TI+bP9gMUDbXqcvSWavOkBlbL3VmL1eomblGSNRBj9B+gMHNjcjUUNrWQhZ9snWvInYfbCo4D4rfi6SuD/uds+jwU08N+nKWc5QM0Z5DaXq1go582zJGlkSrCOaSRU/Dp3oJiy/xV0lkfIBvAbWfhMPH3ji/ClvL2kwNOGTVmq3mJbs7xfYcws3kXPUGXaUJfALK4cklI6d2g=="
 }
