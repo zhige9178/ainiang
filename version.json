@@ -1,8 +1,9 @@
 {
-  "version": "8.5.0",
-  "note": "安全加固版：密钥改用系统加密（导出也解不开）、关掉系统备份、更新包必须验签才装、网页抓取只允许 http/https、签名校验改成拿不到就拒绝",
-  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.5.0/AIniang.apk",
+  "version": "8.6.0",
+  "note": "复审整改：三条安装路径全部验签、抓网页加域名白名单、回调名校验补全拒绝分支、密钥箱三处缺陷修复且不再降级、版本文件加签名、交接文档去掉签名密码",
+  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.6.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://github.com/zhige9178/ainiang/releases/download/v8.5.0/AIniangTest.apk",
-  "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk"
+  "apk_test": "https://github.com/zhige9178/ainiang/releases/download/v8.6.0/AIniangTest.apk",
+  "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
+  "sig": "gN5O5PXvK4M5oBgw2F+AhqNyYHkGboCf8Wxvdb3/r4APesobEcY5UEMHsYUiBWUJedszkxOZWSLr3XgAJydzKeKK4Cj+ywZoWZqbCOPRltQRVSfohbFdqGeV7kGr0RAYYX4PwDYye/u6Z2Ugq91Fvwphr0JMXLy5PjQsJYeWlCLbnmbB9qQuHixWJKV/R9ulYHwRu7GWcnxwgdDWeSGUbBkZqOvY34DkI+MdCGFXfGE91/SjgwVyjeF4SxpRhQD84i3kOF52uUXlRhCGkBqJV6I9StoxT4HdIsKPGYb0tIOmpXYg3N1+3wKBrL+OW4jig9R7aQhkO4ujWRvuEoxjkw=="
 }
