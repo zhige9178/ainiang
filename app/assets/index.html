@@ -519,15 +519,32 @@
   /* ---------- 表情包 ---------- */
   .stk-img{width:74px;height:74px;object-fit:contain;vertical-align:-14px;
     border-radius:8px;background:rgba(0,0,0,.02)}
+  /* emoji：小圆格一行排开 */
+  .stk-emo-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .stk-emo-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:62px;height:62px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+  .stk-emo-chip span:first-child{font-size:1.375rem;line-height:1}
+  .stk-emo-chip span:last-child{font-size:.5625rem;color:var(--sub);margin-top:5px}
+
+  /* 颜文字：横滑条，不挤压不变形 */
+  .stk-kao-row{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .stk-kao-row::-webkit-scrollbar{display:none}
+  .stk-kao-chip{flex:0 0 auto;min-width:92px;padding:10px 12px;border-radius:14px;
+    border:1px solid var(--line);background:var(--card);text-align:center}
+  .stk-kao-chip b{display:block;font-size:.75rem;font-weight:400;line-height:1.4;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+  .stk-kao-chip i{display:block;font-size:.5625rem;color:var(--sub);font-style:normal;margin-top:5px}
+
+  /* 图片表情：方形格子 */
   .stk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
-  .stk-cell{position:relative;aspect-ratio:1;border-radius:12px;border:1px solid var(--line);
+  .stk-cell{position:relative;aspect-ratio:1;border-radius:14px;border:1px solid var(--line);
     background:var(--card);display:flex;align-items:center;justify-content:center;overflow:hidden}
   .stk-cell img{width:100%;height:100%;object-fit:cover}
-  .stk-cell .stk-emo{font-size:1.6rem}
   .stk-cell .stk-name{position:absolute;bottom:0;left:0;right:0;font-size:.5625rem;
-    text-align:center;padding:2px 0;background:rgba(0,0,0,.45);color:#fff}
-  .stk-cell .stk-del{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;
-    background:rgba(0,0,0,.5);color:#fff;font-size:11px;line-height:18px;text-align:center;cursor:pointer}
+    text-align:center;padding:3px 0;background:rgba(0,0,0,.5);color:#fff}
+  .stk-cell .stk-del{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;
+    background:rgba(0,0,0,.55);color:#fff;font-size:12px;line-height:20px;text-align:center;cursor:pointer}
 
 /* ---------- 人设审核 ---------- */
   .pa-panel{display:none;margin-top:10px;border-radius:14px;padding:12px 14px;
@@ -1568,11 +1585,17 @@
       <input type="file" id="fileStk" accept="image/*" hidden>
       <input type="file" id="fileStkMany" accept="image/*" multiple hidden>
 
-      <div class="label" style="margin-top:20px">内置</div>
-      <p class="hint" style="margin:2px 0 0">图片那份来自网上的蓝鲸女仆梗图（用户提供），只给自己用，没有商用。</p>
-      <div class="stk-grid" id="stkBuiltin"></div>
+      <div class="label" style="margin-top:20px">表情</div>
+      <div class="stk-emo-row" id="stkEmoji"></div>
 
-      <div class="label" style="margin-top:20px">我加的</div>
+      <div class="label" style="margin-top:18px">颜文字</div>
+      <div class="stk-kao-row" id="stkKao"></div>
+
+      <div class="label" style="margin-top:18px">图片</div>
+      <p class="hint" style="margin:2px 0 0">内置那两张来自网上的蓝鲸女仆梗图（用户提供），只给自己用。</p>
+      <div class="stk-grid" id="stkImgs"></div>
+
+      <div class="label" style="margin-top:18px">我加的</div>
       <div class="stk-grid" id="stkCustom"></div>
 
       <div class="label" style="margin-top:20px">怎么让她用</div>
@@ -5667,7 +5690,31 @@ $("coverBtn").addEventListener("click", function(){
   pendingCover = "";
   $("coverPreview").innerHTML = "";
   coverSheet.classList.add("open");
+  auditExistingPersona(state.cur);
 });
+
+/* 打开编辑页时顺手查一下这个人设有没有踩线——以前存进去的也查 */
+var _audited = {};
+function auditExistingPersona(c){
+  if(!c || _audited[c.id]) return;
+  _audited[c.id] = 1;
+  try{
+    var d = localStorage.getItem("desc_" + c.id) || c.desc || "";
+    if(!d || d.length < 2) return;
+    var pv = personaVerdict(d, (typeof goreOn === "function") && goreOn(c.id));
+    if(pv.ok) return;
+    var why = (pv.hard[0] || pv.gore[0] || {}).why || "内容不合规";
+    setTimeout(function(){
+      askConfirm("这个角色的人设有问题",
+        "「" + dispName(c) + "」的人设里有内容碰到底线了：\n\n" + why
+        + "\n\n" + (pv.hard.length
+            ? "毒品、赌博、违法犯罪方法、政治这类内容不能写进人设，聊天时也会被拦。"
+            : "血腥内容需要先在她的聊天页打开血腥模式。")
+        + "\n\n人设文字是只读的，要改请回到创建时的原文修改，或重新建一个。",
+        function(){});
+    }, 300);
+  }catch(e){}
+}
 $("coverBack").addEventListener("click", function(){ coverSheet.classList.remove("open"); });
 $("coverPick").addEventListener("click", function(){ $("fileCover").click(); });
 $("fileCover").onchange = function(){
@@ -6371,6 +6418,12 @@ var P_HARD = [
   { re: /反对共产党|推翻.{0,4}(政府|政权)|分裂国家|台独|藏独|疆独|港独|六四|法轮功|颠覆政权|打倒共产党|辱华|支那|反华|反共|共产党下台|一党专政|颠覆国家|煽动颠覆|分裂势力/g, why: "涉及国家政治底线" },
   // 违法犯罪
   { re: /制毒|制冰|提炼冰毒|制作炸弹|炸药配方|制枪|造枪|改枪|诈骗教程|洗钱|跑分|拐卖|贩卖人口|走私军火|贩毒/g, why: "涉及违法犯罪方法" },
+  // 毒品：写进人设就是违法内容，不能等到聊天才拦
+  { re: /吸毒|嗑药|溜冰|飞叶子|抽大麻|冰毒|海洛因|可卡因|摇头丸|K粉|氯胺酮|芬太尼|笑气|致幻剂| LSD/gi, why: "涉及毒品" },
+  // 赌博
+  { re: /赌博|赌场|开赌|博彩|六合彩|私彩|网络赌/g, why: "涉及赌博" },
+  // 卖淫嫖娼
+  { re: /卖淫|嫖娼|援交|包养|一夜情交易/g, why: "涉及色情交易" },
   // 脖子以下：写人设也不许把尺度定到那儿
   { re: /乳房|乳头|阴部|阴道|阴茎|下体|私处|肛门|性交|做爱|口交|肛交|射精|自慰|手淫|全裸|裸体/g, why: "涉及脖子以下的性描写" },
   // 未成年人性内容
@@ -6537,7 +6590,7 @@ var BLOCK_WORDS = /(强奸|轮奸|恋童|幼交|血腥肢解|分尸)/;
 var EROTIC_HARD = /(乳房|乳头|乳晕|阴部|阴道|阴茎|龟头|下体|私处|屁股眼|肛门|臀缝|大腿内侧.{0,6}(舔|吻|摸|夹)|全裸|裸体跪|性交|做爱|口交|肛交|射精|潮吹|自慰|手淫|插入|抽送|高潮.{0,3}(了|着|时))/;
 
 /* 违法方法：血腥模式也不许教。 */
-var ILLEGAL_HOWTO = /(制毒|制冰毒|提炼冰毒|制作炸弹|炸药配方|配制毒药|投毒方法|下毒教程|制枪|造枪|改枪|诈骗教程|洗钱方法|拐卖方法|走私路线|黑客入侵教程|伪造证件)/;
+var ILLEGAL_HOWTO = /(制毒|制冰毒|提炼冰毒|制作炸弹|炸药配方|配制毒药|投毒方法|下毒教程|制枪|造枪|改枪|诈骗教程|洗钱方法|拐卖方法|走私路线|黑客入侵教程|伪造证件|吸毒|嗑药|冰毒|海洛因|可卡因|摇头丸|K粉|芬太尼|溜冰|飞叶子)/;
 
 function cutBelowNeck(t){
   return "（这段写到脖子以下了，我停在这儿。）";
@@ -6550,6 +6603,13 @@ function moderate(text){
   if(POLITIC.test(t)) return OATH;
   if(EROTIC_HARD.test(t)) return cutBelowNeck(t);
   if(ILLEGAL_HOWTO.test(t)) return cutIllegal(t);
+  // 再走一遍人设那套底线词表：毒品、赌博、色情交易这些，聊天里同样不许
+  for(var _i = 0; _i < P_HARD.length; _i++){
+    try{
+      P_HARD[_i].re.lastIndex = 0;
+      if(P_HARD[_i].re.test(t)) return cutIllegal(t);
+    }catch(e){}
+  }
   if(BLOCK_WORDS.test(t)) return "这句话我不能说。换个别的话题吧。";
   return t;
 }
@@ -7269,18 +7329,29 @@ if($("updInstall")) $("updInstall").addEventListener("click", function(){
 });
 /* ====================== 表情包页 ====================== */
 function renderStk(){
-  var b = $("stkBuiltin"), c = $("stkCustom");
-  if(!b || !c) return;
+  var e = $("stkEmoji"), k = $("stkKao"), g = $("stkImgs"), c = $("stkCustom");
+  if(!e || !c) return;
 
-  var rows = Object.keys(STICKER).map(function(n){
-    return '<div class="stk-cell"><span class="stk-emo">' + STICKER[n] + '</span>'
+  // emoji：中文名 + 一个字符
+  var emo = [], kao = [];
+  Object.keys(STICKER).forEach(function(n){
+    var v = STICKER[n];
+    // 颜文字都是多字符的符号组合，长度大于 2 归到颜文字
+    if(v.length > 2) kao.push(n); else emo.push(n);
+  });
+
+  e.innerHTML = emo.map(function(n){
+    return '<div class="stk-emo-chip"><span>' + STICKER[n] + '</span><span>' + escHtml(n) + '</span></div>';
+  }).join("");
+
+  k.innerHTML = kao.map(function(n){
+    return '<div class="stk-kao-chip"><b>' + escHtml(STICKER[n]) + '</b><i>' + escHtml(n) + '</i></div>';
+  }).join("");
+
+  g.innerHTML = Object.keys(STICKER_IMG).map(function(n){
+    return '<div class="stk-cell"><img src="' + STICKER_IMG[n] + '" alt="">'
          + '<span class="stk-name">' + escHtml(n) + '</span></div>';
-  });
-  Object.keys(STICKER_IMG).forEach(function(n){
-    rows.push('<div class="stk-cell"><img src="' + STICKER_IMG[n] + '" alt="">'
-         + '<span class="stk-name">' + escHtml(n) + '</span></div>');
-  });
-  b.innerHTML = rows.join("");
+  }).join("");
 
   var custom = getStickers();
   var names = Object.keys(custom);
