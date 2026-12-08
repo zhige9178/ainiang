@@ -1,0 +1,34 @@
+# 构建产物
+*.apk
+*.aab
+*.ap_
+out/
+build.log
+
+# 密钥与证书（绝对不能提交）
+*.jks
+*.keystore
+*.key
+*.pem
+meta.key
+meta2.key
+*.pub
+
+# 本地配置
+*.conf
+.env
+local.properties
+
+# 依赖与缓存
+node_modules/
+__pycache__/
+*.pyc
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# 混淆前的备份
+.src_backup.html
