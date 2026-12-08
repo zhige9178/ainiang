@@ -1,11 +1,11 @@
 {
-  "version": "8.8.1",
-  "note": "两条硬边界：血腥模式也不能违反法律（不教任何可操作方法），色情尺度线画在脖子以上，两道都加了输出侧硬拦；写人设时同样生效",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.8.1/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.8.1/AIniang.apk",
+  "version": "8.9.0",
+  "note": "新增插件系统：可以导入自己做的记忆规则和去AI味文件，在我的里开关；插件跟内置冲突会先说明；插件动不了底线，带违规内容的插件直接拒绝导入",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.9.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.9.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.8.1/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.8.1/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.9.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.9.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "XKUuVRRWVAtMvC4QUwXzOlPrSRiW5Hk4Bv3GBS8zOvvoRAM32PALadapBTRsTT5FVeW6MFRRbMY2hArhsEAK7eq7aUzuL0PK2BmETNFbUYiCTPrI4GDNcxXHQhAa1MYI8xAjeDtJGY00plNWsr8WhU6cPIfTI4L288E70d7qrjN7CBcdoKz2JtUXBnQBvoFcCnfqv0cMFlglCVbs5GpEpdfRPCzLEBL2dXS2p2iWinvAnzzwuQ0myOCf5AO18X9TNf/ocVqxujrpPAAhEnzAvXOXzw9WriGe2mGxOSyREf/N7hSAavP4441fcARGC5ylq3Ge+iQsc2ESwYMQ/xnDrQ=="
+  "sig": "fNEIg2c8KYvYgvK5sOCA4LyklXws2ZYp2iRFzkzqQpb8u6pGJ81YqInN/AonawaYmeGaKpZspM1/bL0r7323criUy7Z7iIym6L5Mr42YRUNyN1SamvMEVXF3fVMP7qQwcCEmxl9IoMTHCEf/hC7viRm4+IUvvOKhz+QfI01bXXuRIaNQPAOHneipzj3YZIZFPeErcOUj9c6yiQjlNwCz6osaDimJYATqhJNoyoobmzeLts46/P5Pm6s6vCMCjyF412SdyD++t4/j4Dr1nGE7LSuNFi7PLB+9zv1Wy5VJrEGLWWF1oBLwq/W+BPLJt8zIrlUMffKCG/V0Sv6JhCT1EA=="
 }
