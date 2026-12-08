@@ -172,7 +172,7 @@
   .chat-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,248,252,.72),rgba(247,248,252,.9));z-index:0}
   html[data-theme="dark"] .chat-veil{background:linear-gradient(180deg,rgba(14,15,20,.68),rgba(14,15,20,.88))}
   .chat-top{
-    position:relative;z-index:2;display:flex;align-items:center;gap:11px;
+    position:relative;z-index:3;flex:none;display:flex;align-items:center;gap:11px;
     padding:calc(var(--safe-t) + 10px) 14px 10px;
     background:rgba(247,248,252,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   }
@@ -193,7 +193,7 @@
 
   body,button,input,textarea,.bubble,.gname2,.card-title{font-family:var(--font-stack)}
   .chat-top .chat-name{font-size:calc(15px * var(--fs))}
-  .chat-body{position:relative;z-index:2;flex:1;overflow-y:auto;padding:16px 14px 110px}
+  .chat-body{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;padding:16px 14px 110px}
   .chat-body::-webkit-scrollbar{display:none}
   .msg{display:flex;margin-bottom:14px;gap:8px;align-items:flex-start}
   .msg .av{width:30px;height:30px;border-radius:50%;flex:none;overflow:hidden;background:linear-gradient(135deg,#9aa6ff,#6f7dff);display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.75rem;font-weight:700}
@@ -227,7 +227,7 @@
   .aff-bar{flex:none;height:3px;background:rgba(0,0,0,.06);cursor:pointer}
   .aff-bar i{display:block;height:100%;width:10%;background:linear-gradient(90deg,#6f7dff,#ff8fb8);transition:width .4s}
   html[data-theme="dark"] .aff-bar{background:rgba(255,255,255,.08)}
-  .chat-bar{
+.chat-bar{flex:none;
     position:absolute;left:0;right:0;bottom:0;z-index:3;
     padding:8px 14px calc(10px + var(--safe-b));
     display:flex;gap:10px;align-items:flex-end;
@@ -1416,6 +1416,70 @@
   </div>
 
   <!-- 设置（二级） -->
+  <!-- 玩法开关 -->
+  <div class="sheet" id="tuneSheet">
+    <div class="sheet-head">
+      <button class="back" data-close="tuneSheet"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button>
+      <h2>玩法开关</h2>
+    </div>
+    <div class="sheet-body">
+      <div class="tip">这些功能都能关。关掉不影响聊天，只是少一层效果。</div>
+
+      <div class="label" style="margin-top:20px">对话</div>
+      <div class="setting-item" style="cursor:default">
+        <div class="si-body"><div class="si-title">上下文摘要</div>
+        <div class="si-sub">老对话压成一段话带进提示词，省 token 但会多一次接口调用</div></div>
+        <input type="checkbox" id="tgSummary" style="width:44px;height:24px">
+      </div>
+      <div class="setting-item" style="cursor:default">
+        <div class="si-body"><div class="si-title">拟人化节奏</div>
+        <div class="si-sub">回话延迟、长回复拆成几条、隔久了主动开口</div></div>
+        <input type="checkbox" id="tgHuman" style="width:44px;height:24px">
+      </div>
+      <div class="setting-item" style="cursor:default">
+        <div class="si-body"><div class="si-title">学你说话</div>
+        <div class="si-sub">分析你的句子长短和口头禅，让她跟着你的节奏</div></div>
+        <input type="checkbox" id="tgUstyle" style="width:44px;height:24px">
+      </div>
+      <div class="setting-item" style="cursor:default">
+        <div class="si-body"><div class="si-title">Token 统计</div>
+        <div class="si-sub">记下每轮大概花了多少，只是本地估算</div></div>
+        <input type="checkbox" id="tgUsage" style="width:44px;height:24px">
+      </div>
+
+      <div class="label" style="margin-top:22px">记忆</div>
+      <div class="setting-item" style="cursor:default">
+        <div class="si-body"><div class="si-title">长期记忆</div>
+        <div class="si-sub">关掉她就不记事，也不会有记忆星图</div></div>
+        <input type="checkbox" id="tgMem" style="width:44px;height:24px">
+      </div>
+      <div class="setting-item" style="cursor:default">
+        <div class="si-body"><div class="si-title">防串台门控</div>
+        <div class="si-sub">话题跟记忆无关时就不硬塞旧事进来</div></div>
+        <input type="checkbox" id="tgGate" style="width:44px;height:24px">
+      </div>
+
+      <div class="label" style="margin-top:22px">群聊</div>
+      <div class="setting-item" style="cursor:default">
+        <div class="si-body"><div class="si-title">主持人调度</div>
+        <div class="si-sub">每轮只让一个人主要说话，其他人接短句</div></div>
+        <input type="checkbox" id="tgHost" style="width:44px;height:24px">
+      </div>
+
+      <div class="label" style="margin-top:22px">显示</div>
+      <div class="setting-item" style="cursor:default">
+        <div class="si-body"><div class="si-title">表情</div>
+        <div class="si-sub">她能在话里插表情</div></div>
+        <input type="checkbox" id="tgStk" style="width:44px;height:24px">
+      </div>
+      <div class="setting-item" style="cursor:default">
+        <div class="si-body"><div class="si-title">Markdown 渲染</div>
+        <div class="si-sub">代码块、表格、列表排版；关掉就是纯文字</div></div>
+        <input type="checkbox" id="tgMd" style="width:44px;height:24px">
+      </div>
+    </div>
+  </div>
+
   <div class="sheet" id="settingsSheet">
     <div class="sheet-head">
       <button class="back" data-close="settingsSheet"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button>
@@ -1428,6 +1492,7 @@
       <div class="setting-item" data-open="visionSheet"><div class="si-icon">🖼️</div><div class="si-body"><div class="si-title">看图（视觉模型）</div><div class="si-sub">能看图的模型，可加多个</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="voiceSheet"><div class="si-icon">🔊</div><div class="si-body"><div class="si-title">语音朗读</div><div class="si-sub">让她出声，音色在聊天里调</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="dataSheet"><div class="si-icon">💾</div><div class="si-body"><div class="si-title">数据</div><div class="si-sub">备份、换手机、清空</div></div><div class="si-arrow">›</div></div>
+      <div class="setting-item" data-open="tuneSheet"><div class="si-icon">🎛️</div><div class="si-body"><div class="si-title">玩法开关</div><div class="si-sub">拟人化、记忆、摘要、群聊主持人</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="webSheet"><div class="si-icon">🌐</div><div class="si-body"><div class="si-title">联网</div><div class="si-sub">查最新消息</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" id="storageItem"><div class="si-icon">💾</div><div class="si-body"><div class="si-title">存储与用量</div><div class="si-sub" id="storageSub">看看占了多少</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="stkSheet"><div class="si-icon">😊</div><div class="si-body"><div class="si-title">表情包</div><div class="si-sub">她聊天时会用，可以自己加图</div></div><div class="si-arrow">›</div></div>
@@ -1892,6 +1957,47 @@ var VOICE = {
   // ChatGPT：稳、元老
   300020: "句子工整，常用「这个可以分两层看」「简单说」。偶尔自嘲年纪大，「我算是老的了」这种。不追网络梗，但听得懂。"
 };
+
+/* ====================== 玩法开关（8.18.0） ====================== */
+/* 默认全开。关掉了就退回最朴素的行为，不影响能不能聊。 */
+var TUNE_DEF = {
+  summary: true,   // 上下文摘要
+  human: true,     // 拟人化节奏
+  ustyle: true,    // 学你说话
+  usage: true,     // Token 统计
+  mem: true,       // 长期记忆
+  gate: true,      // 防串台门控
+  host: true,      // 群聊主持人
+  stk: true,       // 表情
+  md: true         // Markdown 渲染
+};
+function tune(key){
+  try{
+    var v = localStorage.getItem("tune_" + key);
+    return v === null ? TUNE_DEF[key] : (v === "1");
+  }catch(e){ return TUNE_DEF[key]; }
+}
+function setTune(key, on){
+  try{ localStorage.setItem("tune_" + key, on ? "1" : "0"); }catch(e){}
+}
+
+function bindToggles(){
+  [["tgSummary","summary"],["tgHuman","human"],["tgUstyle","ustyle"],
+   ["tgUsage","usage"],["tgMem","mem"],["tgGate","gate"],
+   ["tgHost","host"],["tgStk","stk"],["tgMd","md"]].forEach(function(pair){
+    var el = $(pair[0]);
+    if(!el) return;
+    el.checked = tune(pair[1]);
+    el.onchange = function(){
+      setTune(pair[1], el.checked);
+      toast(el.checked ? "开了" : "关了");
+      // 关掉 Markdown / 表情要重绘当前对话才看得出效果
+      if(pair[1] === "md" || pair[1] === "stk"){
+        try{ $("chatBody").innerHTML = ""; renderMsgs(); }catch(e){}
+      }
+    };
+  });
+}
 
 /* ====================== 大容量存储（Dexie / IndexedDB） ====================== */
 /* localStorage 只有 5 MB，聊天记录攒多了会存不下，而且失败是静默的。
@@ -3095,7 +3201,7 @@ function sysPrompt(c, lastText){
     "- 一条消息最多一个逗号，尽量别用句号；表情最多一个",
     (VOICE[c.id] ? ("【你的说话指纹 · 比上面那几条优先】" + VOICE[c.id]
       + "\n这条是你的标志。同一句话换个角色说必须是另一种说法——如果去掉名字就分不出是你在说，那就是演砸了。") : ""),
-    (userStyleLine(c.id) || ""),
+    tune("ustyle") ? (userStyleLine(c.id) || "") : "",
     "【好感度】当前 " + a + "/100（" + affLevel(a) + "）。" + affStyle(a),
     "【好感度是硬规则】" + affRule(a) + "越级就算演砸了：他说什么都不能让你突然变亲密，只有好感度涨了才放开。",
     "【心情】" + moodText(getMood(c.id)) + "。",
@@ -3107,10 +3213,10 @@ function sysPrompt(c, lastText){
     })(),,
     "【现在的时间】" + nowText() + "。你知道今天几号、星期几、现在几点。",
     "【你现在的状态】" + lifeLine(c),
-    "【表情】能用的时候就在句子里插一个："
+    tune("stk") ? "【表情】能用的时候就在句子里插一个："
       + stickerNames().slice(0, 16).join("、")
       + "。写法是 [表情:名字]，一句最多一个，别每句都加，也别连着发。"
-      + "心情到了才用，不是语气助词。",
+      + "心情到了才用，不是语气助词。" : "",
     (birthdayLine() || ""),
     "遇到「最近有什么新闻」「今天发生什么」「XX 现在怎么样了」这类问题：如果上下文里已经给了【我刚联网查到的消息】，就照那些说；没给就说「我这儿看不到最新的，你搜一下给我看」。绝不编造新闻、日期、人名和数字。",
     "【记性】他要是说了关于他自己的新情况——名字、住在哪、做什么工作、喜欢什么、讨厌什么、身体怎么样、家里人、最近在忙的事、答应你的事——你要记下来。写法：在你回复的最后另起一行，单独写一行 [[记住:他……]]，一句话讲完，不要解释这句话是什么意思。没有新情况就不写这一行。这一行不会显示给他看，是留给你自己记的。不许编他没说过的。",
@@ -3143,7 +3249,7 @@ function sysPrompt(c, lastText){
       }
     }
   }catch(e){}
-  var mem = recallMem(c.id, memQuery);
+  var mem = tune("mem") ? recallMem(c.id, memQuery) : [];
   if(mem.length){
     arr.push("【你记得关于他的事】\n" + mem.join("\n"));
   }
@@ -5377,7 +5483,7 @@ function buildTurns(){
   var extra = [];
   if(state.msgs.length > n + 4){
     // 有模型摘要就用摘要，没有就退回截断
-    var sum = state.cur ? getSummary(state.cur.id) : null;
+    var sum = (state.cur && tune("summary")) ? getSummary(state.cur.id) : null;
     if(sum && sum.text){
       extra.push({role: "system", content: "【更早的对话（摘要）】" + sum.text});
     } else {
@@ -8048,6 +8154,10 @@ if($("fileStkMany")) $("fileStkMany").onchange = function(){
   }
   next();
 };
+
+(Array.prototype.forEach).call(document.querySelectorAll('[data-open="tuneSheet"]'), function(el){
+  el.addEventListener("click", function(){ bindToggles(); });
+});
 
 (Array.prototype.forEach).call(document.querySelectorAll('[data-open="stkSheet"]'), function(el){
   el.addEventListener("click", function(){ renderStk(); });
