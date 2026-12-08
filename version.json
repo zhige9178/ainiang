@@ -1,11 +1,11 @@
 {
-  "version": "8.10.4",
-  "note": "好感度三档概率保持原样；新增：人设里写了亲密方式会自动抬高起始好感度，自建角色的病娇表现按人设来而不是套固定类型",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.4/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.4/AIniang.apk",
+  "version": "8.10.5",
+  "note": "亲密方式改成按关系程度取最大值：牵手22、拥抱32、亲吻52、恋人72、占有欲80、同床82，不累加；三档概率原样保留",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.5/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.5/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.4/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.4/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.5/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.5/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "cP1+CF6mE8XHly4jwsSw7qEkUMkxnHMulS3BLG/wZo6cAtNbjK+Ygibs9q8xjcOphTvBzX41K84N4GaLMd+SMQa7wb/9JuPQ5qFZD1RCKFtodHbjiOU9nnhbXvUPu5Ew6x4gCqVvegU/R/blpCj7/970zMO5jv8d6iGUrdpO8Zu3fqoq54HyPVkgKzrimnsIsnGLY02VB2hoJ42ntrAJvpuOWV51o+cmWsvdddKKJmOKX1VhKQhHolKMJO+fCbDuimQ+qEjWUSfLyhW2yrm1XF/J3vujFsJS2dmR+RGOv+l2k2XJwcXK6L8kb3GtYxNseZCKxc1XnJVR/jarweJjjA=="
+  "sig": "csQsmvutRWf5VOwKieRln6v++0OuRXp0Fpt/Zt8UqCrGf1kBMazWxvTfVU1Zn/wzlHQeRbYZTiKSasa/gkC5keBoGmDMkdDSl/KKwcJ3nrUxT2h4ENzV6VaIOVAtGsFcNTOj/wQA30SjSTUvnypvBtHOENZV+h50d7Pp5Lnfas9T9oPUD66W35p34Brd81KJGKIF2YQTYKf1pc/FE9+rNdPXXYMuby8vbdBePyLkKjdCZzhYH8lV4VWiNUCvcHDTD1Mk8DjCGxMne5BuxMoMd5gTYr2IJeNIPN/J+jtmX1a780U8IcZCV1pUSxHPJrM2BSgzunrqFN35HM9R1MOP8Q=="
 }
