@@ -1,11 +1,11 @@
 {
-  "version": "8.10.2",
-  "note": "自建角色现在也有喜好了：从你写的人设里自动抽（喜欢XX、沉迷XX），抽不够就用标签兜底；内置20个角色本来就是一人一套量身定的",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.2/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.2/AIniang.apk",
+  "version": "8.10.3",
+  "note": "自建角色可以自定义好感度：创建时填初始值，默认10；建好之后在好感度面板有滑块能直接调。自带20位没有这个入口，只能靠聊天涨",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.3/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.3/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.2/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.2/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.3/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.3/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "H7+gcoAiu3y3/xhHa9oESE519xfFsicJ4laLNx5+pNAKXtAvniz7zSl/7+uyBjAgzOIKQNZKA+HODUa75SbknG2thj4S5l3lVcCCEbN0dHWb8EX9a4y2RvMQ2iSg10HdF8Qcg6/erjR24eZ1kaoSsz9E9FqKb6DH5rApORZQ0tbC7yTaWU/xBNTV+/dCdedOzVvJ/b9DNJCoA2Ob6AKug6TN6OYUWnj5VPPV8iYA6s4VEdEJPp/6Kz6zOo5oAFPPa+dOnG3SC5OvbdWAlbpOToW+BLvEbpXf5Ei9qMCwuJHyW7+juHzwO9st7a3Aqb+ZppAO4jd1Di5S5uOql7Pgtg=="
+  "sig": "pZrhVZccrzZ+2UkQU4wFWsRKPdOOwrKtkeuAPESOMYptdP7ToYgvd9qLzWTxS6n4QeTfU8z90cTnQz3dOrDmjIxiz7SMvh3XbEW0VPF+VOavyN/Onywa/IO6QwuPD3ntsdizVRZUoRcielOj+8d9k4IUIUmd3yOpYbjWvzD75gZreoRGHiYUW6efpmQ4gvUAxfOhqs4YrBqBmKNMJ1wxpAxpURaU2x4O0+CD8PHD0r8MiaKFCejlaD1uqjPMRhfhyKvLD65YfEKCobFosZaRqN2ESz1ysCzp6qAcrN22MTNsNKe3zl5z5QO3cwxj+aq90V0yTWvTfQ2WL+hvq/NNnw=="
 }
