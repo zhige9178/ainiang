@@ -1,11 +1,11 @@
 {
-  "version": "8.9.1",
-  "note": "插件支持 zip 和纯文本了：zip 里放 plugin.json 加 prompt.txt/patterns.json，txt 整篇当说话规则；违规内容照样拒收",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.9.1/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.9.1/AIniang.apk",
+  "version": "8.10.0",
+  "note": "好感度界面改全屏，加了上涨曲线和喜好解锁清单；支持给自己设生日，生日当天所有角色都会给你过；新增角色卡导出导入和聊天长图导出",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.9.1/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.9.1/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "DbLYvViYd7QSXH6gjNdk5/8noB8gvwrYo/6UqQWiu/VejyD7XJSswIG63hspMz6mW+tcMs83ulprLX5lt5zLZ2veOE09SIIBIz0B3ABfRyroPqx7B2VyWNvY2Fqrj0bARBUdGct3rF3ptJQLKGPuKfTswkdpSi2aLqkuM3GYA/8CLQLG+FDag8xW3ZjR+HFSU5YydrvFfDW6pgue4fbn34ey9A2trtashK3K5C7DG/ep+TVo/8jVVbbu61oYW00pxLUsKJX2ZQxf2K21xkF6WuqsSKMkNOkHs+Ai1MBWIkHcmBkaIdFwVBwSAbHJmqymBtihUUofSM1iMFrEw44Tmw=="
+  "sig": "F+euA+wHHCxtf/Q60QHaY0G1oNuqd5kUyRTN7PlRTCkkePcNpAiV6B5zSM9aEs6Rm/P/yOPbiV3uKnjYsGwAnOZTh0LO2KUdq+S2V9/9lfRpP6Vlt1IxttjF/BpjJvBybOI5YzC8hpIrQPNMu9xrDNs/l0Z8Ox3A9OMuLc8zo/GDf9N99W2JT4QTKCBI+GrIu+OVUXwi7P5uzy+u5K2co7Zsh7NllVgaT8BZzJq7p7OGFhZD2Gv6gjJOIxsN+BjZ1cCFT+DRJAzvr2GvJnDdG4LprjUl2KvZwCnrnnb25ITDZVjLEjuIrI8/rU39Ea4uz2KR2rnIiz80owE0ahJY9Q=="
 }
