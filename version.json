@@ -1,11 +1,11 @@
 {
-  "version": "8.13.1",
-  "note": "词表补上毒品、赌博、色情交易，人设和聊天两个口子都拦；打开编辑页会回头检查已有角色的人设；表情包页重新排版，emoji 小圆格、颜文字横滑条",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.1/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.1/AIniang.apk",
+  "version": "8.13.2",
+  "note": "起名字改成 App 自己的弹窗，不再是那个系统白框；图片表情的名字标签不再溢出",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.2/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.2/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.1/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.1/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.2/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.2/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "GSCJMBJFAmuS5/yIAr50gsn47kn+BbOWwp+qvfWTioBuS17P6PT03ktVO9dXS2cpg0k9lTtPQ7StpTt+rMLBM/+dMHuCKFYLYr8lbK+SQw7iqTTuxHMnX0p+qRRI37atISFEUbVq1eSVAy65B39OejR5A2dkubFQckp1lJKvKrld/lOymFcLSKRuyOqYBRo1FDLBSbVnuKROedWaFlULTgX5dfMmMovH0ZFmMBIiDenIY9qpzrxhP2mcRyrIp6zxypVOTUjPwSEj4wv/ZSf6rwlz+Px+ebGtEr93JKqDzOnmwefv/3+X0xqiHCDjh1nPmg0YuAnHF9wMW+tppHYJ0A=="
+  "sig": "HodjP6KB6uX4PTxLF/rdDaSYCS/bnJGcCAfabPnzxX6RI6T0ORGDY7ovdzPuog1zUfQhtcGjhlWsRgl7u6oLQbxjFZmnYcFiqQnvGg6CXHx19JMCuhxiCYlMdn1g1r/vaMe5BKdZCewA8sAOnsUQROUi0jSK3SosDTRUd0rQry5ztSRrhopaq2gyPC+Uy5OAVemJIC+zU8nFpwluo22eDIcRmJMHaU07gWfjrsPU8P7jTzExK6BmFTKdHOuHKY6nEoJeD3Lm5Ha3uRRfp7aHANnpB9qiKS3CQZzDGYygxdey1JsqSgSXDGRcMq+w0AlPafoUX/LSBGnC3eed/STj1A=="
 }
