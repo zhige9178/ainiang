@@ -1,11 +1,11 @@
 {
-  "version": "8.7.5",
-  "note": "按复核意见改：抓网页只认 https、密钥只认两种前缀（无前缀不再当明文）、文档版本号与代码对齐、自用版/分享版权限分开写清、8.7.x 变更表补齐、旧整改报告标记为历史存档",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.7.5/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.7.5/AIniang.apk",
+  "version": "8.8.0",
+  "note": "自建角色人设加审核：违反底线的用红色波浪线标出并拦住不让存，血腥内容要开血腥模式才放行，可以点「AI帮我改」让模型改一版",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.8.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.8.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.7.5/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.7.5/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.8.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.8.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "X2l6edPiNhPsIvSwv+a/4KsInRm9EEIub07W0hXPnFQlTv++zRW6XYQ62irWMnBsiKde8IBqk7ZT9b7MP7X6kMWV5fEh92kT5NRnlLNHHnChLlaPLg0ca2wgvYyw5YHSIqaj+nV8WpMcUfAelBGEaWsaN1ioDA6S8P51u0BGLOv19kV8NKJJ5xPfFACan3U2utaJbGrYmlJA/Trc4GpxdGV0e6S0xl/ikxNAP8HNOThfxKxG9JYAv1VN1n/P6ARMmeysYx6P5FwT1IX3+HWOTN7nUVQ7TQHpnHReouKRt5eaUvr53DowuvsaGecDA7bmIy4EGj68Zgd+zwZACLLlFA=="
+  "sig": "rJTzKraR41ERt7rKoe91Cswlx9RGy83cqlWIqk/j1QAUrwXU2VY0B0yGegMKV5x/bOunPy3xtrDGIHPhTPE4G6/GfwQ7z30y6N1FcDQEHaIkj0qIkj+Yaom/FM2zeru4q/BrXEiLrgz4ecD++01jWL8AhEYLwHZP98tmz/bUA0Gg/qR7QNCkBSuwMnJ+K8++09eIHyRKwVlgkDtpdFMuKEHWbUcxQKaQ3fFK2dWfmAikaoGUt7j1Jl79m8uwmLVSzjQH3EsoD3w2l7vazSPklBW8KOsib14iKFK8QxNAqx7Pw5636XfhvaFIJgE9V2SoPbpCYELXDxBXtwVJlpz19g=="
 }
