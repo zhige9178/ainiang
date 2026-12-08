@@ -1,8 +1,8 @@
 {
-  "version": "8.4.2",
-  "note": "分不清版本时不再乱猜：旧版点更新只提示手动装一次，装上新版后自动分流。安装前还会校验包名，装错就删掉",
-  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.4.2/AIniang.apk",
+  "version": "8.5.0",
+  "note": "安全加固版：密钥改用系统加密（导出也解不开）、关掉系统备份、更新包必须验签才装、网页抓取只允许 http/https、签名校验改成拿不到就拒绝",
+  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.5.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://github.com/zhige9178/ainiang/releases/download/v8.4.2/AIniangTest.apk",
+  "apk_test": "https://github.com/zhige9178/ainiang/releases/download/v8.5.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk"
 }
