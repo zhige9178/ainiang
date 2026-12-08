@@ -1,11 +1,11 @@
 {
-  "version": "8.13.3",
-  "note": "「去文件管理」现在直接跳「下载」目录，排最上面就是安装包；起名字换成 App 自己的弹窗，图片表情名字不再溢出",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.3/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.3/AIniang.apk",
+  "version": "8.13.4",
+  "note": "安装包每次用新文件名，绕开手机安装器按路径缓存旧包的问题；这就是「已安装更高版本」反复出现的根因",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.4/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.4/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.3/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.3/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.4/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.4/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "QilvB4CD+UccjTF5H2ll9BBww1uwaldqHJ3uGPeBDfN5OD6RDbDBQEBejWanlK7cnv0hkK3bSZ54sehVa6/VMvAvL/fdxsXLiJ3xw9H1PNE3JfNAqphRn5UVO8zLR+KPKFTrxumPwiPksPMhr2zHvs5acPaBqvh+OPHTgiLeczYQaLvsNxNlsXE6OkSGyMboyO5aEx0nAa30dNi7uv1p8DWm/X/j7x0j7orfahFuZSsNwOhEtpMVkMXMBzAn/FzOyjo5C9lIJdfUMS3VfJdYtGg5l77bUK1NEFDMbAz8x3qjztbCjDdvV+BwrH16CSLrJJtK7JCWCXvjyFJglhvjVw=="
+  "sig": "To+05SO6qf1UdzG5w+prgJ56fmY4sI5+we5nSpZxU+i6J0pN+1JV1dommwc/O2vEgtct5BqkR340vEYKkGuz/hcnWDjf+W6VeHsMI/o/17V1Zm6LKsho+JJoqGPM+rUCRnkkY6GivU9fMa6GWMmm/OR1M4w5shZRXkOLfQl4+TsUbVWRFQGQg6EbBYbWcm5sQxxZ22biwHs1cJmyxNpsPSF5ehGM4U1PMLY2PguOhZfh5jKxMnNsbKSmi4I/JQq67SrWU8slOUkioBPwxGdJ4gFgpGw2B/Yvngdjabpijt0r6FKMuuixmBL7C6/nCEWvpCjYXLnwK68f/kv/NaGDRQ=="
 }
