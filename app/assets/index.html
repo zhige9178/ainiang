@@ -1840,6 +1840,126 @@ var VOICE = {
   300020: "句子工整，常用「这个可以分两层看」「简单说」。偶尔自嘲年纪大，「我算是老的了」这种。不追网络梗，但听得懂。"
 };
 
+/* ====================== 学用户怎么说话（8.13.0） ====================== */
+/* 每个角色单独记。聊够 6 条以上就开始分析，之后每 8 条用户消息更新一次。
+   目的：她跟着你的节奏说话，而不是永远用她那套。 */
+
+var USTYLE_EVERY = 8;
+
+function getMsgsQuick(id){
+  try{ return JSON.parse(localStorage.getItem("chat_" + id) || "[]"); }catch(e){ return []; }
+}
+
+function userStyleKey(id){ return "ustyle_" + id; }
+function getUserStyle(id){
+  try{ return JSON.parse(localStorage.getItem(userStyleKey(id)) || "null"); }catch(e){ return null; }
+}
+
+/* 分析最近 60 条用户消息，抽出能用来调语气的几个指标 */
+function analyzeUserStyle(id){
+  var all = getMsgsQuick(id).filter(function(m){ return m.role === "user"; });
+  if(all.length < 6) return null;
+  var msgs = all.slice(-60);
+  var texts = msgs.map(function(m){ return String(m.content || ""); }).filter(Boolean);
+  if(texts.length < 6) return null;
+
+  var joined = texts.join("");
+  var n = texts.length;
+
+  // 句长（按每条消息算）
+  var lens = texts.map(function(t){ return t.length; });
+  var avg = lens.reduce(function(a, b){ return a + b; }, 0) / n;
+  var shortCount = lens.filter(function(l){ return l <= 8; }).length;
+  var longCount = lens.filter(function(l){ return l >= 40; }).length;
+
+  // 标点习惯
+  var q = (joined.match(/[？?]/g) || []).length;
+  var ell = (joined.match(/…|\.{3,}/g) || []).length;
+  var ex = (joined.match(/[！!]/g) || []).length;
+  var comma = (joined.match(/[，,]/g) || []).length;
+  var period = (joined.match(/[。.]/g) || []).length;
+
+  // 情绪符号
+  var emoji = (joined.match(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu) || []).length;
+  var laugh = (joined.match(/哈哈+|hhh+|233+|笑死|xswl/g) || []).length;
+  var slang = (joined.match(/嘛|呗|啦|呀|哦|喔|诶|欸|嘿嘿|呜呜|emmm/gu) || []).length;
+
+  // 高频词：去掉单字和常见虚词
+  var stop = { "的":1,"了":1,"是":1,"我":1,"你":1,"他":1,"她":1,"在":1,"有":1,"和":1,"就":1,"都":1,"也":1,"不":1,"很":1,"这":1,"那":1,"吗":1,"呢":1,"吧":1,"啊":1,"一个":1,"什么":1,"怎么":1,"为什么":1,"可以":1,"没有":1,"我们":1,"你们":1,"他们":1,"这个":1,"那个":1,"还是":1,"就是":1 };
+  var freq = {};
+  var cn = joined.match(/[\u4e00-\u9fa5]{2,4}/g) || [];
+  cn.forEach(function(w){ if(!stop[w]) freq[w] = (freq[w] || 0) + 1; });
+  var words = Object.keys(freq).filter(function(w){ return freq[w] >= 2; })
+    .sort(function(a, b){ return freq[b] - freq[a]; }).slice(0, 6);
+
+  return {
+    n: n,
+    avg: Math.round(avg),
+    short: shortCount,
+    long: longCount,
+    q: q, ell: ell, ex: ex, comma: comma, period: period,
+    emoji: emoji, laugh: laugh, slang: slang,
+    words: words,
+    at: Date.now()
+  };
+}
+
+/* 够次数才更新，避免每条消息都算一遍 */
+function maybeUpdateUserStyle(id){
+  try{
+    var uCount = getMsgsQuick(id).filter(function(m){ return m.role === "user"; }).length;
+    if(uCount < 6) return;
+    var old = getUserStyle(id);
+    if(old && uCount - (old.n || 0) < USTYLE_EVERY) return;
+    var s = analyzeUserStyle(id);
+    if(s) localStorage.setItem(userStyleKey(id), JSON.stringify(s));
+  }catch(e){}
+}
+
+/* 把指标翻译成一句能进提示词的话 */
+function userStyleLine(id){
+  var s = getUserStyle(id);
+  if(!s || !s.n) return "";
+  var parts = [];
+  var r = function(x, total){ return total ? x / total : 0; };
+
+  // 句长
+  if(s.avg <= 8) parts.push("他打字很短，一条常常就几个字");
+  else if(s.avg <= 18) parts.push("他一次说一两句，不长不短");
+  else if(s.avg <= 40) parts.push("他会说完整的话，句子不算短");
+  else parts.push("他习惯一次说一大段");
+
+  if(r(s.short, s.n) > 0.5) parts.push("超过一半的消息不超过八个字");
+  if(r(s.long, s.n) > 0.25) parts.push("也常有长段");
+
+  // 标点
+  if(s.ell >= 3 && s.ell > s.period) parts.push("爱用省略号，语气偏软或留半句");
+  if(s.q >= 3 && s.q > s.ex) parts.push("常反问");
+  if(s.ex >= 4) parts.push("情绪外露，感叹号多");
+  if(s.period <= s.n * 0.3 && s.comma <= s.n * 0.5) parts.push("很少打标点");
+
+  // 情绪词
+  if(s.laugh >= 2) parts.push("常「哈哈」「笑死」");
+  if(s.emoji >= 3) parts.push("会用表情");
+  if(s.slang >= 4) parts.push("语气词多：嘛、呗、啦、呀这类");
+
+  // 高频词
+  if(s.words && s.words.length) parts.push("常说的词：" + s.words.slice(0, 4).join("、"));
+
+  if(!parts.length) return "";
+
+  return "【他是怎么说话的（你观察出来的，不是猜的）】"
+    + parts.join("；") + "。\n"
+    + "你要跟着他的节奏走：他短你就别长篇大论，他松你就别端，他爱用省略号你也可以。"
+    + "但别学他的话、别复读他的词，是学语气节奏，不是模仿。这一条不改你上面那套标志性说法，只调长短和松紧。";
+}
+
+/* 调试用：让她当场说说对这个人的印象 */
+function styleHintForDebug(id){
+  var l = userStyleLine(id);
+  return l || "还没聊够，观察不出来";
+}
+
 function likesOf(c, aff){
   var arr = LIKES[c.id] || [];
   return arr.filter(function(x){ return aff >= x[0]; });
@@ -2732,6 +2852,7 @@ function sysPrompt(c, lastText){
     "- 一条消息最多一个逗号，尽量别用句号；表情最多一个",
     (VOICE[c.id] ? ("【你的说话指纹 · 比上面那几条优先】" + VOICE[c.id]
       + "\n这条是你的标志。同一句话换个角色说必须是另一种说法——如果去掉名字就分不出是你在说，那就是演砸了。") : ""),
+    (userStyleLine(c.id) || ""),
     "【好感度】当前 " + a + "/100（" + affLevel(a) + "）。" + affStyle(a),
     "【好感度是硬规则】" + affRule(a) + "越级就算演砸了：他说什么都不能让你突然变亲密，只有好感度涨了才放开。",
     "【心情】" + moodText(getMood(c.id)) + "。",
@@ -2991,6 +3112,7 @@ function updateAffection(userText){
   var a = getAff(id);
   var delta = Math.random() < 0.75 ? 1 : 0;
   if(/喜欢|可爱|谢谢|爱你|想你|抱抱|乖|厉害|好看|漂亮/.test(userText)) delta += 1;
+  try{ maybeUpdateUserStyle(state.cur.id); }catch(e){}
   var liked = likeHit(state.cur, a, userText);
   if(liked) delta += 2;
   // 打情骂俏不算骂：笨蛋、傻瓜、傻、呆子这类不扣分
