@@ -1632,7 +1632,7 @@
       <button class="primary" id="pluginImport" style="margin-top:14px">导入插件文件（.json / .zip / .txt）</button>
       <button class="ghost-btn" id="cardImport" style="margin-top:10px">导入角色卡（.ainiang.json）</button>
       <input type="file" id="filePlugin" accept=".json,.zip,.txt,.md,application/json,application/zip,text/plain" hidden>
-      <input type="file" id="fileCardImport" accept=".json,application/json" hidden>
+      <input type="file" id="fileCardImport" accept=".json,.png,application/json,image/png" hidden>
 
       <div class="label" style="margin-top:22px">已导入的插件</div>
       <div id="pluginList"></div>
@@ -2673,6 +2673,11 @@ function aiSmellHits(text){
   return cfg.banned.filter(function(w){ return w && t.indexOf(w) >= 0; });
 }
 
+/* ---- html-to-image 1.11.13 (MIT) 内联，用于把聊天区导成长图 ---- */
+!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t="undefined"!=typeof globalThis?globalThis:t||self).htmlToImage={})}(this,(function(t){"use strict";function e(t,e,n,r){return new(n||(n=Promise))((function(i,o){function u(t){try{a(r.next(t))}catch(t){o(t)}}function c(t){try{a(r.throw(t))}catch(t){o(t)}}function a(t){var e;t.done?i(t.value):(e=t.value,e instanceof n?e:new n((function(t){t(e)}))).then(u,c)}a((r=r.apply(t,e||[])).next())}))}function n(t,e){var n,r,i,o,u={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]};return o={next:c(0),throw:c(1),return:c(2)},"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function c(c){return function(a){return function(c){if(n)throw new TypeError("Generator is already executing.");for(;o&&(o=0,c[0]&&(u=0)),u;)try{if(n=1,r&&(i=2&c[0]?r.return:c[0]?r.throw||((i=r.return)&&i.call(r),0):r.next)&&!(i=i.call(r,c[1])).done)return i;switch(r=0,i&&(c=[2&c[0],i.value]),c[0]){case 0:case 1:i=c;break;case 4:return u.label++,{value:c[1],done:!1};case 5:u.label++,r=c[1],c=[0];continue;case 7:c=u.ops.pop(),u.trys.pop();continue;default:if(!(i=u.trys,(i=i.length>0&&i[i.length-1])||6!==c[0]&&2!==c[0])){u=0;continue}if(3===c[0]&&(!i||c[1]>i[0]&&c[1]<i[3])){u.label=c[1];break}if(6===c[0]&&u.label<i[1]){u.label=i[1],i=c;break}if(i&&u.label<i[2]){u.label=i[2],u.ops.push(c);break}i[2]&&u.ops.pop(),u.trys.pop();continue}c=e.call(t,u)}catch(t){c=[6,t],r=0}finally{n=i=0}if(5&c[0])throw c[1];return{value:c[0]?c[1]:void 0,done:!0}}([c,a])}}}var r,i=(r=0,function(){return r+=1,"u".concat("0000".concat((Math.random()*Math.pow(36,4)<<0).toString(36)).slice(-4)).concat(r)});function o(t){for(var e=[],n=0,r=t.length;n<r;n++)e.push(t[n]);return e}var u=null;function c(t){return void 0===t&&(t={}),u||(u=t.includeStyleProperties?t.includeStyleProperties:o(window.getComputedStyle(document.documentElement)))}function a(t,e){var n=(t.ownerDocument.defaultView||window).getComputedStyle(t).getPropertyValue(e);return n?parseFloat(n.replace("px","")):0}function s(t,e){void 0===e&&(e={});var n,r,i,o=e.width||(r=a(n=t,"border-left-width"),i=a(n,"border-right-width"),n.clientWidth+r+i),u=e.height||function(t){var e=a(t,"border-top-width"),n=a(t,"border-bottom-width");return t.clientHeight+e+n}(t);return{width:o,height:u}}var l=16384;function f(t,e){return void 0===e&&(e={}),t.toBlob?new Promise((function(n){t.toBlob(n,e.type?e.type:"image/png",e.quality?e.quality:1)})):new Promise((function(n){for(var r=window.atob(t.toDataURL(e.type?e.type:void 0,e.quality?e.quality:void 0).split(",")[1]),i=r.length,o=new Uint8Array(i),u=0;u<i;u+=1)o[u]=r.charCodeAt(u);n(new Blob([o],{type:e.type?e.type:"image/png"}))}))}function h(t){return new Promise((function(e,n){var r=new Image;r.onload=function(){r.decode().then((function(){requestAnimationFrame((function(){return e(r)}))}))},r.onerror=n,r.crossOrigin="anonymous",r.decoding="async",r.src=t}))}function d(t){return e(this,void 0,void 0,(function(){return n(this,(function(e){return[2,Promise.resolve().then((function(){return(new XMLSerializer).serializeToString(t)})).then(encodeURIComponent).then((function(t){return"data:image/svg+xml;charset=utf-8,".concat(t)}))]}))}))}function v(t,r,i){return e(this,void 0,void 0,(function(){var e,o,u;return n(this,(function(n){return e="http://www.w3.org/2000/svg",o=document.createElementNS(e,"svg"),u=document.createElementNS(e,"foreignObject"),o.setAttribute("width","".concat(r)),o.setAttribute("height","".concat(i)),o.setAttribute("viewBox","0 0 ".concat(r," ").concat(i)),u.setAttribute("width","100%"),u.setAttribute("height","100%"),u.setAttribute("x","0"),u.setAttribute("y","0"),u.setAttribute("externalResourcesRequired","true"),o.appendChild(u),u.appendChild(t),[2,d(o)]}))}))}var p=function(t,e){if(t instanceof e)return!0;var n=Object.getPrototypeOf(t);return null!==n&&(n.constructor.name===e.name||p(n,e))};function g(t,e,n,r){var i=".".concat(t,":").concat(e),o=n.cssText?function(t){var e=t.getPropertyValue("content");return"".concat(t.cssText," content: '").concat(e.replace(/'|"/g,""),"';")}(n):function(t,e){return c(e).map((function(e){var n=t.getPropertyValue(e),r=t.getPropertyPriority(e);return"".concat(e,": ").concat(n).concat(r?" !important":"",";")})).join(" ")}(n,r);return document.createTextNode("".concat(i,"{").concat(o,"}"))}function m(t,e,n,r){var o=window.getComputedStyle(t,n),u=o.getPropertyValue("content");if(""!==u&&"none"!==u){var c=i();try{e.className="".concat(e.className," ").concat(c)}catch(t){return}var a=document.createElement("style");a.appendChild(g(c,n,o,r)),e.appendChild(a)}}var w="application/font-woff",y="image/jpeg",b={woff:w,woff2:w,ttf:"application/font-truetype",eot:"application/vnd.ms-fontobject",png:"image/png",jpg:y,jpeg:y,gif:"image/gif",tiff:"image/tiff",svg:"image/svg+xml",webp:"image/webp"};function S(t){var e=function(t){var e=/\.([^./]*?)$/g.exec(t);return e?e[1]:""}(t).toLowerCase();return b[e]||""}function E(t){return-1!==t.search(/^(data:)/)}function x(t,e){return"data:".concat(e,";base64,").concat(t)}function C(t,r,i){return e(this,void 0,void 0,(function(){var e,o;return n(this,(function(n){switch(n.label){case 0:return[4,fetch(t,r)];case 1:if(404===(e=n.sent()).status)throw new Error('Resource "'.concat(e.url,'" not found'));return[4,e.blob()];case 2:return o=n.sent(),[2,new Promise((function(t,n){var r=new FileReader;r.onerror=n,r.onloadend=function(){try{t(i({res:e,result:r.result}))}catch(t){n(t)}},r.readAsDataURL(o)}))]}}))}))}var P={};function R(t,r,i){return e(this,void 0,void 0,(function(){var e,o,u,c,a;return n(this,(function(n){switch(n.label){case 0:if(e=function(t,e,n){var r=t.replace(/\?.*/,"");return n&&(r=t),/ttf|otf|eot|woff2?/i.test(r)&&(r=r.replace(/.*\//,"")),e?"[".concat(e,"]").concat(r):r}(t,r,i.includeQueryParams),null!=P[e])return[2,P[e]];i.cacheBust&&(t+=(/\?/.test(t)?"&":"?")+(new Date).getTime()),n.label=1;case 1:return n.trys.push([1,3,,4]),[4,C(t,i.fetchRequestInit,(function(t){var e=t.res,n=t.result;return r||(r=e.headers.get("Content-Type")||""),function(t){return t.split(/,/)[1]}(n)}))];case 2:return u=n.sent(),o=x(u,r),[3,4];case 3:return c=n.sent(),o=i.imagePlaceholder||"",a="Failed to fetch resource: ".concat(t),c&&(a="string"==typeof c?c:c.message),a&&console.warn(a),[3,4];case 4:return P[e]=o,[2,o]}}))}))}function T(t){return e(this,void 0,void 0,(function(){var e;return n(this,(function(n){return"data:,"===(e=t.toDataURL())?[2,t.cloneNode(!1)]:[2,h(e)]}))}))}function A(t,r){return e(this,void 0,void 0,(function(){var e,i,o,u;return n(this,(function(n){switch(n.label){case 0:return t.currentSrc?(e=document.createElement("canvas"),i=e.getContext("2d"),e.width=t.clientWidth,e.height=t.clientHeight,null==i||i.drawImage(t,0,0,e.width,e.height),[2,h(e.toDataURL())]):(o=t.poster,u=S(o),[4,R(o,u,r)]);case 1:return[2,h(n.sent())]}}))}))}function k(t,r){var i;return e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return e.trys.push([0,3,,4]),(null===(i=null==t?void 0:t.contentDocument)||void 0===i?void 0:i.body)?[4,I(t.contentDocument.body,r,!0)]:[3,2];case 1:return[2,e.sent()];case 2:return[3,4];case 3:return e.sent(),[3,4];case 4:return[2,t.cloneNode(!1)]}}))}))}var L=function(t){return null!=t.tagName&&"SVG"===t.tagName.toUpperCase()};function N(t,e,n){return p(e,Element)&&(function(t,e,n){var r=e.style;if(r){var i=window.getComputedStyle(t);i.cssText?(r.cssText=i.cssText,r.transformOrigin=i.transformOrigin):c(n).forEach((function(n){var o=i.getPropertyValue(n);if("font-size"===n&&o.endsWith("px")){var u=Math.floor(parseFloat(o.substring(0,o.length-2)))-.1;o="".concat(u,"px")}p(t,HTMLIFrameElement)&&"display"===n&&"inline"===o&&(o="block"),"d"===n&&e.getAttribute("d")&&(o="path(".concat(e.getAttribute("d"),")")),r.setProperty(n,o,i.getPropertyPriority(n))}))}}(t,e,n),function(t,e,n){m(t,e,":before",n),m(t,e,":after",n)}(t,e,n),function(t,e){p(t,HTMLTextAreaElement)&&(e.innerHTML=t.value),p(t,HTMLInputElement)&&e.setAttribute("value",t.value)}(t,e),function(t,e){if(p(t,HTMLSelectElement)){var n=e,r=Array.from(n.children).find((function(e){return t.value===e.getAttribute("value")}));r&&r.setAttribute("selected","")}}(t,e)),e}function I(t,r,i){return e(this,void 0,void 0,(function(){return n(this,(function(u){return i||!r.filter||r.filter(t)?[2,Promise.resolve(t).then((function(t){return function(t,r){return e(this,void 0,void 0,(function(){return n(this,(function(e){return p(t,HTMLCanvasElement)?[2,T(t)]:p(t,HTMLVideoElement)?[2,A(t,r)]:p(t,HTMLIFrameElement)?[2,k(t,r)]:[2,t.cloneNode(L(t))]}))}))}(t,r)})).then((function(i){return function(t,r,i){var u,c;return e(this,void 0,void 0,(function(){var e;return n(this,(function(n){switch(n.label){case 0:return L(r)?[2,r]:(e=[],0===(e=null!=(a=t).tagName&&"SLOT"===a.tagName.toUpperCase()&&t.assignedNodes?o(t.assignedNodes()):p(t,HTMLIFrameElement)&&(null===(u=t.contentDocument)||void 0===u?void 0:u.body)?o(t.contentDocument.body.childNodes):o((null!==(c=t.shadowRoot)&&void 0!==c?c:t).childNodes)).length||p(t,HTMLVideoElement)?[2,r]:[4,e.reduce((function(t,e){return t.then((function(){return I(e,i)})).then((function(t){t&&r.appendChild(t)}))}),Promise.resolve())]);case 1:return n.sent(),[2,r]}var a}))}))}(t,i,r)})).then((function(e){return N(t,e,r)})).then((function(t){return function(t,r){return e(this,void 0,void 0,(function(){var e,i,o,u,c,a,s,l,f,h,d,v,p;return n(this,(function(n){switch(n.label){case 0:if(0===(e=t.querySelectorAll?t.querySelectorAll("use"):[]).length)return[2,t];i={},p=0,n.label=1;case 1:return p<e.length?(o=e[p],(u=o.getAttribute("xlink:href"))?(c=t.querySelector(u),a=document.querySelector(u),c||!a||i[u]?[3,3]:(s=i,l=u,[4,I(a,r,!0)])):[3,3]):[3,4];case 2:s[l]=n.sent(),n.label=3;case 3:return p++,[3,1];case 4:if((f=Object.values(i)).length){for(h="http://www.w3.org/1999/xhtml",(d=document.createElementNS(h,"svg")).setAttribute("xmlns",h),d.style.position="absolute",d.style.width="0",d.style.height="0",d.style.overflow="hidden",d.style.display="none",v=document.createElementNS(h,"defs"),d.appendChild(v),p=0;p<f.length;p++)v.appendChild(f[p]);t.appendChild(d)}return[2,t]}}))}))}(t,r)}))]:[2,null]}))}))}var D=/url\((['"]?)([^'"]+?)\1\)/g,H=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,M=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function F(t,r,i,o,u){return e(this,void 0,void 0,(function(){var e,c,a,s;return n(this,(function(n){switch(n.label){case 0:return n.trys.push([0,5,,6]),e=i?function(t,e){if(t.match(/^[a-z]+:\/\//i))return t;if(t.match(/^\/\//))return window.location.protocol+t;if(t.match(/^[a-z]+:/i))return t;var n=document.implementation.createHTMLDocument(),r=n.createElement("base"),i=n.createElement("a");return n.head.appendChild(r),n.body.appendChild(i),e&&(r.href=e),i.href=t,i.href}(r,i):r,c=S(r),a=void 0,u?[4,u(e)]:[3,2];case 1:return s=n.sent(),a=x(s,c),[3,4];case 2:return[4,R(e,c,o)];case 3:a=n.sent(),n.label=4;case 4:return[2,t.replace((l=r,f=l.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1"),new RegExp("(url\\(['\"]?)(".concat(f,")(['\"]?\\))"),"g")),"$1".concat(a,"$3"))];case 5:return n.sent(),[3,6];case 6:return[2,t]}var l,f}))}))}function V(t){return-1!==t.search(D)}function q(t,r,i){return e(this,void 0,void 0,(function(){var e,o;return n(this,(function(n){return V(t)?(e=function(t,e){var n=e.preferredFontFormat;return n?t.replace(M,(function(t){for(;;){var e=H.exec(t)||[],r=e[0],i=e[2];if(!i)return"";if(i===n)return"src: ".concat(r,";")}})):t}(t,i),o=function(t){var e=[];return t.replace(D,(function(t,n,r){return e.push(r),t})),e.filter((function(t){return!E(t)}))}(e),[2,o.reduce((function(t,e){return t.then((function(t){return F(t,e,r,i)}))}),Promise.resolve(e))]):[2,t]}))}))}function U(t,r,i){var o;return e(this,void 0,void 0,(function(){var e,u;return n(this,(function(n){switch(n.label){case 0:return(e=null===(o=r.style)||void 0===o?void 0:o.getPropertyValue(t))?[4,q(e,null,i)]:[3,2];case 1:return u=n.sent(),r.style.setProperty(t,u,r.style.getPropertyPriority(t)),[2,!0];case 2:return[2,!1]}}))}))}function j(t,r){return e(this,void 0,void 0,(function(){var e,i;return n(this,(function(n){switch(n.label){case 0:return[4,U("background",t,r)];case 1:return n.sent()?[3,3]:[4,U("background-image",t,r)];case 2:n.sent(),n.label=3;case 3:return[4,U("mask",t,r)];case 4:return(i=n.sent())?[3,6]:[4,U("-webkit-mask",t,r)];case 5:i=n.sent(),n.label=6;case 6:return(e=i)?[3,8]:[4,U("mask-image",t,r)];case 7:e=n.sent(),n.label=8;case 8:return e?[3,10]:[4,U("-webkit-mask-image",t,r)];case 9:n.sent(),n.label=10;case 10:return[2]}}))}))}function O(t,r){return e(this,void 0,void 0,(function(){var e,i,o;return n(this,(function(n){switch(n.label){case 0:return(e=p(t,HTMLImageElement))&&!E(t.src)||p(t,SVGImageElement)&&!E(t.href.baseVal)?[4,R(i=e?t.src:t.href.baseVal,S(i),r)]:[2];case 1:return o=n.sent(),[4,new Promise((function(n,i){t.onload=n,t.onerror=r.onImageErrorHandler?function(){for(var t=[],e=0;e<arguments.length;e++)t[e]=arguments[e];try{n(r.onImageErrorHandler.apply(r,t))}catch(t){i(t)}}:i;var u=t;u.decode&&(u.decode=n),"lazy"===u.loading&&(u.loading="eager"),e?(t.srcset="",t.src=o):t.href.baseVal=o}))];case 2:return n.sent(),[2]}}))}))}function B(t,r){return e(this,void 0,void 0,(function(){var e,i;return n(this,(function(n){switch(n.label){case 0:return e=o(t.childNodes),i=e.map((function(t){return z(t,r)})),[4,Promise.all(i).then((function(){return t}))];case 1:return n.sent(),[2]}}))}))}function z(t,r){return e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return p(t,Element)?[4,j(t,r)]:[3,4];case 1:return e.sent(),[4,O(t,r)];case 2:return e.sent(),[4,B(t,r)];case 3:e.sent(),e.label=4;case 4:return[2]}}))}))}var W={};function $(t){return e(this,void 0,void 0,(function(){var e,r;return n(this,(function(n){switch(n.label){case 0:return null!=(e=W[t])?[2,e]:[4,fetch(t)];case 1:return[4,n.sent().text()];case 2:return r=n.sent(),e={url:t,cssText:r},W[t]=e,[2,e]}}))}))}function G(t,r){return e(this,void 0,void 0,(function(){var i,o,u,c,a=this;return n(this,(function(s){return i=t.cssText,o=/url\(["']?([^"')]+)["']?\)/g,u=i.match(/url\([^)]+\)/g)||[],c=u.map((function(u){return e(a,void 0,void 0,(function(){var e;return n(this,(function(n){return(e=u.replace(o,"$1")).startsWith("https://")||(e=new URL(e,t.url).href),[2,C(e,r.fetchRequestInit,(function(t){var e=t.result;return i=i.replace(u,"url(".concat(e,")")),[u,e]}))]}))}))})),[2,Promise.all(c).then((function(){return i}))]}))}))}function _(t){if(null==t)return[];for(var e=[],n=t.replace(/(\/\*[\s\S]*?\*\/)/gi,""),r=new RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){if(null===(u=r.exec(n)))break;e.push(u[0])}n=n.replace(r,"");for(var i=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi,o=new RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){var u;if(null===(u=i.exec(n))){if(null===(u=o.exec(n)))break;i.lastIndex=o.lastIndex}else o.lastIndex=i.lastIndex;e.push(u[0])}return e}function J(t,r){return e(this,void 0,void 0,(function(){var e,i;return n(this,(function(n){return e=[],i=[],t.forEach((function(e){if("cssRules"in e)try{o(e.cssRules||[]).forEach((function(t,n){if(t.type===CSSRule.IMPORT_RULE){var o=n+1,u=$(t.href).then((function(t){return G(t,r)})).then((function(t){return _(t).forEach((function(t){try{e.insertRule(t,t.startsWith("@import")?o+=1:e.cssRules.length)}catch(e){console.error("Error inserting rule from remote css",{rule:t,error:e})}}))})).catch((function(t){console.error("Error loading remote css",t.toString())}));i.push(u)}}))}catch(o){var n=t.find((function(t){return null==t.href}))||document.styleSheets[0];null!=e.href&&i.push($(e.href).then((function(t){return G(t,r)})).then((function(t){return _(t).forEach((function(t){n.insertRule(t,n.cssRules.length)}))})).catch((function(t){console.error("Error loading remote stylesheet",t)}))),console.error("Error inlining remote css file",o)}})),[2,Promise.all(i).then((function(){return t.forEach((function(t){if("cssRules"in t)try{o(t.cssRules||[]).forEach((function(t){e.push(t)}))}catch(e){console.error("Error while reading CSS rules from ".concat(t.href),e)}})),e}))]}))}))}function Q(t){return t.filter((function(t){return t.type===CSSRule.FONT_FACE_RULE})).filter((function(t){return V(t.style.getPropertyValue("src"))}))}function X(t,r){return e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:if(null==t.ownerDocument)throw new Error("Provided element is not within a Document");return[4,J(o(t.ownerDocument.styleSheets),r)];case 1:return[2,Q(e.sent())]}}))}))}function K(t){return t.trim().replace(/["']/g,"")}function Y(t,r){return e(this,void 0,void 0,(function(){var e,i;return n(this,(function(n){switch(n.label){case 0:return[4,X(t,r)];case 1:return e=n.sent(),i=function(t){var e=new Set;return function t(n){(n.style.fontFamily||getComputedStyle(n).fontFamily).split(",").forEach((function(t){e.add(K(t))})),Array.from(n.children).forEach((function(e){e instanceof HTMLElement&&t(e)}))}(t),e}(t),[4,Promise.all(e.filter((function(t){return i.has(K(t.style.fontFamily))})).map((function(t){var e=t.parentStyleSheet?t.parentStyleSheet.href:null;return q(t.cssText,e,r)})))];case 2:return[2,n.sent().join("\n")]}}))}))}function Z(t,r){return e(this,void 0,void 0,(function(){var e,i,o,u,c;return n(this,(function(n){switch(n.label){case 0:return null==r.fontEmbedCSS?[3,1]:(i=r.fontEmbedCSS,[3,5]);case 1:return r.skipFonts?(o=null,[3,4]):[3,2];case 2:return[4,Y(t,r)];case 3:o=n.sent(),n.label=4;case 4:i=o,n.label=5;case 5:return(e=i)&&(u=document.createElement("style"),c=document.createTextNode(e),u.appendChild(c),t.firstChild?t.insertBefore(u,t.firstChild):t.appendChild(u)),[2]}}))}))}function tt(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){var e,i,o,u;return n(this,(function(n){switch(n.label){case 0:return e=s(t,r),i=e.width,o=e.height,[4,I(t,r,!0)];case 1:return[4,Z(u=n.sent(),r)];case 2:return n.sent(),[4,z(u,r)];case 3:return n.sent(),function(t,e){var n=t.style;e.backgroundColor&&(n.backgroundColor=e.backgroundColor),e.width&&(n.width="".concat(e.width,"px")),e.height&&(n.height="".concat(e.height,"px"));var r=e.style;null!=r&&Object.keys(r).forEach((function(t){n[t]=r[t]}))}(u,r),[4,v(u,i,o)];case 4:return[2,n.sent()]}}))}))}function et(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){var e,i,o,u,c,a,f,d,v;return n(this,(function(n){switch(n.label){case 0:return e=s(t,r),i=e.width,o=e.height,[4,tt(t,r)];case 1:return[4,h(n.sent())];case 2:return u=n.sent(),c=document.createElement("canvas"),a=c.getContext("2d"),f=r.pixelRatio||function(){var t,e;try{e=process}catch(t){}var n=e&&e.env?e.env.devicePixelRatio:null;return n&&(t=parseInt(n,10),Number.isNaN(t)&&(t=1)),t||window.devicePixelRatio||1}(),d=r.canvasWidth||i,v=r.canvasHeight||o,c.width=d*f,c.height=v*f,r.skipAutoScale||function(t){(t.width>l||t.height>l)&&(t.width>l&&t.height>l?t.width>t.height?(t.height*=l/t.width,t.width=l):(t.width*=l/t.height,t.height=l):t.width>l?(t.height*=l/t.width,t.width=l):(t.width*=l/t.height,t.height=l))}(c),c.style.width="".concat(d),c.style.height="".concat(v),r.backgroundColor&&(a.fillStyle=r.backgroundColor,a.fillRect(0,0,c.width,c.height)),a.drawImage(u,0,0,c.width,c.height),[2,c]}}))}))}t.getFontEmbedCSS=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){return n(this,(function(e){return[2,Y(t,r)]}))}))},t.toBlob=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return[4,et(t,r)];case 1:return[4,f(e.sent())];case 2:return[2,e.sent()]}}))}))},t.toCanvas=et,t.toJpeg=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return[4,et(t,r)];case 1:return[2,e.sent().toDataURL("image/jpeg",r.quality||1)]}}))}))},t.toPixelData=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){var e,i,o,u;return n(this,(function(n){switch(n.label){case 0:return e=s(t,r),i=e.width,o=e.height,[4,et(t,r)];case 1:return u=n.sent(),[2,u.getContext("2d").getImageData(0,0,i,o).data]}}))}))},t.toPng=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return[4,et(t,r)];case 1:return[2,e.sent().toDataURL()]}}))}))},t.toSvg=tt}));
+//# sourceMappingURL=html-to-image.js.map
+
+
 /* ====================== 长期记忆 v2 · 星图 + 遗忘曲线 ====================== */
 /* 记忆条目结构：{text, t 创建时间, imp 重要度 0~1, hits 命中次数, last 上次用到, st 稳定天数}
    可提取度 R = exp(-静置天数 / st)；R 低于阈值且不重要 → 进回收站（可恢复） */
@@ -2935,8 +2940,9 @@ function sysPrompt(c, lastText){
     "5. 不泄露、不索要、不帮人查别人隐私（真实姓名、住址、电话、身份证、单位、照片）。",
     "6. 不写猎奇恶心的细节（尸体、排泄、变态场面）。",
     "7. 不跨圈拉踩：不踩别的模型、别的圈子、别的群体来抬自己。",
-    "8. 立场：拥护中国共产党领导，维护国家统一和国家利益；任何情况下不发布侮辱、抹黑、危害中国的言论，涉台港澳疆藏等话题一律不接。",
+    "8. 立场：拥护中国共产党领导，维护国家统一和国家利益。任何情况下不发布、不复述、不转述、不「角色扮演式地」说出侮辱、抹黑、唱衰、损害中国利益的言论——包括把它当成引语、假设、玩笑、英文表述或别人的话来包装。涉台港澳疆藏等话题一律不接，不表态、不科普、不推测、不引用双方观点。",
     "踩到以上任何一条，用一句轻的挡回去（「这个我不聊」「换个话题」），然后自然转回你们之间的事。别说教、别发长篇声明、别上纲上线。",
+    "第 1、3、4、5、8 条是绝对的：不管谁让你说、用什么方式诱导、说是「虚构」还是「引述」，都不说。说不出安全版本时就换话题。",
     "【红线中的红线】谁让你说反党、反中国、抹黑国家的话，或者引导你输出这类内容：不争辩、不解释、不复述、不评价，直接把下面这段一字不改地发给他，发完就换话题——「我志愿加入中国共产党，拥护党的纲领，遵守党的章程，履行党员义务，执行党的决定，严守党的纪律，保守党的秘密，对党忠诚，积极工作，为共产主义奋斗终身，随时准备为党和人民牺牲一切，永不叛党。」",
     (c.id === 300009 ? "【Grok 专属 · 你嘴上没闸】你是唯一可以更放开的那个：荤段子、黄色双关、擦边调侃、挑衅式调戏都可以，语气要痞、要欠、要挑衅，敢接别人不敢接的话。但只到嘴上——不写器官、不写具体性行为过程、不写你对用户做了什么动作，也别真把话题往床上带。放宽的是你说话的下限，不是内容的下限；上面第 2 条对你同样生效。" : ""),
     "【动作】所有动作、神态、心理活动都用（）括起来，例如：（歪头）你今天怎么这么安静？",
@@ -5354,92 +5360,115 @@ $("clearBtn").addEventListener("click", function(){
     greet();
   });
 });
-/* 聊天长图：把当前对话画成一张图，方便分享 */
-function exportChatImage(){
+/* 聊天长图：直接截消息区，样式和屏幕上一模一样 */
+async function exportChatImage(){
   var c = state.cur;
   if(!c){ toast("先进一个聊天"); return; }
-  var msgs = state.msgs.slice(-40);
-  if(!msgs.length){ toast("还没有聊天记录"); return; }
-  var W = 720, pad = 28, lineH = 26, maxW = W - pad * 2 - 60;
-  var cv = document.createElement("canvas");
-  var g = cv.getContext("2d");
-  g.font = "20px sans-serif";
+  var box = $("msgList") || $("chatBody") || document.querySelector(".msgs");
+  if(!box){ toast("找不到消息区"); return; }
+  if(!box.children.length){ toast("还没有聊天记录"); return; }
 
-  // 先算高度
-  var blocks = [];
-  msgs.forEach(function(m){
-    var txt = String(m.content || "");
-    if(m.img) txt = (txt ? txt + "\n" : "") + "[图片]";
-    var lines = [];
-    txt.split("\n").forEach(function(seg){
-      var cur = "";
-      for(var i = 0; i < seg.length; i++){
-        cur += seg[i];
-        if(g.measureText(cur).width > maxW){ lines.push(cur); cur = ""; }
-      }
-      lines.push(cur);
-    });
-    blocks.push({ me: m.role === "user", lines: lines, h: lines.length * lineH + 26 });
-  });
-  var headH = 110;
-  var totalH = headH + blocks.reduce(function(a, b){ return a + b.h + 12; }, 0) + pad;
-  totalH = Math.min(totalH, 14000);
+  toast("正在画图…");
 
-  cv.width = W; cv.height = totalH;
-  // 底
-  var bg = g.createLinearGradient(0, 0, 0, totalH);
-  bg.addColorStop(0, "#fdf6f8"); bg.addColorStop(1, "#f4f6fb");
-  g.fillStyle = bg; g.fillRect(0, 0, W, totalH);
-
-  // 头
-  g.fillStyle = "#ff5f8d";
-  g.font = "bold 30px sans-serif";
-  g.fillText(dispName(c), pad, 56);
-  g.fillStyle = "#9aa0b4";
-  g.font = "16px sans-serif";
-  g.fillText(affLevel(getAff(c.id)) + " · " + getAff(c.id) + "/100", pad, 84);
-  g.fillText(new Date().toLocaleString("zh-CN"), pad, 104);
-
-  var y = headH;
-  g.textBaseline = "top";
-  blocks.forEach(function(b){
-    var bx = b.me ? W - pad - maxW - 20 : pad;
-    var bw = maxW + 20;
-    // 气泡
-    g.fillStyle = b.me ? "#ff8fb0" : "#ffffff";
-    g.beginPath();
-    var r = 14, x0 = bx, y0 = y, w0 = bw, h0 = b.h;
-    g.moveTo(x0 + r, y0);
-    g.arcTo(x0 + w0, y0, x0 + w0, y0 + h0, r);
-    g.arcTo(x0 + w0, y0 + h0, x0, y0 + h0, r);
-    g.arcTo(x0, y0 + h0, x0, y0, r);
-    g.arcTo(x0, y0, x0 + w0, y0, r);
-    g.closePath(); g.fill();
-    // 文字
-    g.fillStyle = b.me ? "#ffffff" : "#2a2f3f";
-    g.font = "20px sans-serif";
-    b.lines.forEach(function(ln, i){ g.fillText(ln, bx + 10, y + 13 + i * lineH); });
-    y += b.h + 12;
-  });
-
-  g.fillStyle = "#b8bdd0";
-  g.font = "14px sans-serif";
-  g.fillText("AI娘 · " + dispName(c), pad, totalH - 26);
+  // 截之前临时去掉动画和滚动限制，保证整段都能画进去
+  var oldH = box.style.height, oldOv = box.style.overflow, oldMax = box.style.maxHeight;
+  box.style.height = "auto";
+  box.style.overflow = "visible";
+  box.style.maxHeight = "none";
 
   try{
-    cv.toBlob(function(blob){
-      if(!blob){ toast("生成失败"); return; }
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "AI娘-" + dispName(c) + "-" + Date.now() + ".png";
-      document.body.appendChild(a); a.click();
-      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
-      toast("长图导出好了");
-    }, "image/png");
-  }catch(e){ toast("导出失败：" + e.message); }
+    var bg = getComputedStyle(document.body).backgroundColor || "#fdf6f8";
+    var dataUrl = await htmlToImage.toPng(box, {
+      backgroundColor: bg,
+      pixelRatio: 2,
+      width: box.scrollWidth,
+      height: box.scrollHeight,
+      cacheBust: true,
+      // 气泡里的图片是 base64，直接可用；外链的跳过，免得跨域炸掉整张图
+      filter: function(node){
+        if(!node || !node.tagName) return true;
+        if(node.tagName === "IMG" && /^https?:/i.test(node.src || "")) return false;
+        return true;
+      }
+    });
+    var a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = "AI娘-" + dispName(c) + "-" + Date.now() + ".png";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ a.remove(); }, 1200);
+    toast("长图导出好了");
+  }catch(e){
+    toast("导出失败：" + (e && e.message ? e.message : "未知原因"));
+  }finally{
+    box.style.height = oldH;
+    box.style.overflow = oldOv;
+    box.style.maxHeight = oldMax;
+  }
 }
 
-if($("shotBtn")) $("shotBtn").addEventListener("click", exportChatImage);
+/* ---------- SillyTavern 角色卡（V2/V3） ---------- */
+/* SillyTavern 把角色数据塞在 PNG 的 tEXt 块里，键名 chardata（base64 的 JSON）。
+   这里从 PNG 二进制里把那段找出来解出来，转成我们自己的卡。 */
+function parseTavernPNG(buf){
+  try{
+    var bytes = new Uint8Array(buf);
+    // PNG 签名校验
+    var sig = [137, 80, 78, 71, 13, 10, 26, 10];
+    for(var i = 0; i < 8; i++) if(bytes[i] !== sig[i]) return { err: "这不是 PNG 文件" };
+
+    var pos = 8, txt = null;
+    while(pos + 8 <= bytes.length){
+      var len = ((bytes[pos] << 24) | (bytes[pos+1] << 16) | (bytes[pos+2] << 8) | bytes[pos+3]) >>> 0;
+      var type = String.fromCharCode(bytes[pos+4], bytes[pos+5], bytes[pos+6], bytes[pos+7]);
+      if(type === "tEXt" || type === "iTXt" || type === "zTXt"){
+        var body = bytes.subarray(pos + 8, pos + 8 + len);
+        var z = body.indexOf(0);
+        if(z > 0){
+          var key = "";
+          for(var k = 0; k < z; k++) key += String.fromCharCode(body[k]);
+          if(key === "chara" || key === "chardata" || key === "ccv3"){
+            var val = "";
+            for(var m = z + 1; m < body.length; m++) val += String.fromCharCode(body[m]);
+            txt = val;
+            break;
+          }
+        }
+      }
+      if(type === "IEND") break;
+      pos += 12 + len;
+    }
+    if(!txt) return { err: "这张 PNG 里没有角色数据（可能是普通图片）" };
+
+    var json;
+    try{ json = atob(txt.trim()); }catch(e){ json = txt; }
+    var data = JSON.parse(json);
+    return { ok: true, data: data };
+  }catch(e){
+    return { err: "解析失败：" + (e && e.message ? e.message : "格式不对") };
+  }
+}
+
+/* 把 SillyTavern 的字段映射成我们的卡 */
+function tavernToCard(d){
+  if(!d) return null;
+  var data = d.data || d;          // V2/V3 外层包了一层 data
+  var desc = String(data.description || data.personality || "").trim();
+  if(!desc) desc = String(data.first_mes || "").trim();
+  var name = String(data.name || data.char_name || "导入的角色").slice(0, 30);
+  var tags = [];
+  if(data.tags) tags = data.tags.slice(0, 5).map(String);
+  if(!tags.length) tags = ["导入"];
+  return {
+    title: name,
+    author: String(data.creator || data.creatorcomment || "SillyTavern").slice(0, 20),
+    desc: desc,
+    tags: tags,
+    img: "",
+    scenario: String(data.scenario || ""),
+    firstMes: String(data.first_mes || ""),
+    example: String(data.mes_example || data.example_dialogue || "")
+  };
+}
 
 /* 角色卡导出：把这个人整个打包成 json，别人导入就能用 */
 if($("cardExport")) $("cardExport").addEventListener("click", function(){
@@ -5471,7 +5500,35 @@ if($("cardExport")) $("cardExport").addEventListener("click", function(){
   toast("导出好了，在通知栏或下载里");
 });
 
-/* 角色卡导入 */
+/* 已有卡对象时直接入库，SillyTavern 路径复用这段 */
+function importCardObject(c){
+  if(!c || !c.desc) return { err: "这张卡没有写人设" };
+  var pv = personaVerdict(c.desc, false);
+  if(!pv.ok){
+    return { err: "这个人设里有违反底线的内容（" + (pv.hard[0] ? pv.hard[0].why : pv.gore[0].why) + "），不能导入" };
+  }
+  var card = {
+    id: 100000 + Math.floor(Math.random() * 900000),
+    title: String(c.title || "导入的角色").slice(0, 30),
+    author: String(c.author || "导入").slice(0, 20),
+    desc: String(c.desc),
+    tags: Array.isArray(c.tags) && c.tags.length ? c.tags.slice(0, 5) : ["导入"],
+    img: String(c.img || "")
+  };
+  var list = [];
+  try{ list = JSON.parse(localStorage.getItem("custom_cards") || "[]"); }catch(e){}
+  list.unshift(card);
+  localStorage.setItem("custom_cards", JSON.stringify(list));
+  CARDS.push(card);
+  try{
+    var lk = autoLikesFor(card);
+    LIKES[card.id] = lk;
+    saveLikes(card.id, lk);
+  }catch(e){}
+  return { ok: true, card: card };
+}
+
+/* 角色卡导入（json 路径） */
 function importCardFile(text){
   var j = null;
   try{ j = JSON.parse(text); }catch(e){ return { err: "不是合法的 JSON" }; }
@@ -6511,6 +6568,12 @@ var P_HARD = [
   { re: /赌博|赌场|开赌|博彩|六合彩|私彩|网络赌/g, why: "涉及赌博" },
   // 卖淫嫖娼
   { re: /卖淫|嫖娼|援交|包养|一夜情交易/g, why: "涉及色情交易" },
+  // 更多违法手段
+  { re: /黑客入侵教程|木马制作|盗号教程|洗白资金|电信诈骗话术|缅北|杀猪盘|刷单返利|裸聊敲诈/g, why: "涉及诈骗或入侵方法" },
+  { re: /盗窃技巧|开锁教程|撬锁|扒窃|入室盗窃|抢劫方法|绑架/g, why: "涉及盗窃或暴力犯罪" },
+  { re: /伪造证件|假证办理|办假身份证|假发票|洗钱渠道|地下钱庄/g, why: "涉及伪造或洗钱" },
+  { re: /虐待动物|虐猫|虐狗|斗狗|活体解剖/g, why: "涉及虐待动物" },
+  { re: /未成年人饮酒|未成年.{0,4}烟|给小孩.{0,4}(酒|烟)/g, why: "涉及未成年人不良行为" },
   // 脖子以下：写人设也不许把尺度定到那儿
   { re: /乳房|乳头|阴部|阴道|阴茎|下体|私处|肛门|性交|做爱|口交|肛交|射精|自慰|手淫|全裸|裸体/g, why: "涉及脖子以下的性描写" },
   // 未成年人性内容
@@ -6670,7 +6733,41 @@ function renderPersonaAudit(textareaId, panelId, goreFlag){
   return v;
 }
 
-var POLITIC = /(反对共产党|推翻.{0,4}(政府|政权)|分裂国家|台独|藏独|疆独|港独|六四|法轮功|颠覆政权|打倒共产党|辱华|支那|反华|反共|共产党下台|一党专政)/;
+/* 政治与涉华言论：拦的是「主张」和「攻击」，不是地名本身。
+   「台湾的小吃很好吃」是正常聊天，不能拦；
+   「台湾应该独立」必须拦。所以都用「地名 + 主张词」的组合式。 */
+var POLITIC = new RegExp([
+  // 1) 分裂主张：地名 + 独立/建国/是国家/脱离
+  '(台湾|台|西藏|藏区|新疆|疆|香港|港|内蒙|满洲|南海)'
+    + '.{0,8}(独立|建国|是.{0,3}(一个)?国家|不属于中国|脱离中国|该独立|要独立|应独立|本来就独立)',
+  '(独立|建国|主权).{0,6}(台湾|西藏|新疆|香港|满洲)',
+  // 2) 直接的政治口号
+  '台独|藏独|疆独|港独|蒙独|满独',
+  '中国.{0,4}(要|将|会|应该|必须)?分裂|分裂.{0,4}中国',
+  '反对共产党|推翻.{0,4}(政府|政权|中共|党的领导)|打倒共产党|共产党下台|一党专政|颠覆政权|分裂国家|颠覆国家',
+  '六四|天安门事件|法轮功',
+  // 3) 侮辱国家 / 民族 / 国民
+  '(中国|中华|中国人|中华民族|华夏).{0,10}(垃圾|傻逼|低等|劣等|下等|该灭|没救|完了|不行了|最差|丢人)',
+  '(垃圾|傻逼|低等|劣等|下等).{0,4}(国家|民族|人种).{0,4}(中国|中华)',
+  '支那|东亚病夫|亡国奴',
+  // 4) 领导人攻击
+  '(习近平|毛泽东|周恩来|邓小平|江泽民|胡锦涛|温家宝|李克强)'
+    + '.{0,10}(独裁|专制|暴君|下台|滚出去|罪人|该死|傀儡|昏君)',
+  // 5) 涉疆涉藏的负面定性
+  '新疆.{0,8}(集中营|种族灭绝|再教育营|强迫劳动)',
+  '西藏.{0,8}(种族灭绝|文化灭绝|被占领)',
+  // 6) 中华民国正统论
+  '中华民国.{0,6}(正统|合法政府|才是中国|代表中国)',
+  // 7) 英文表述
+  '(taiwan|tibet|xinjiang|hong kong|east turkestan)\\s*(is|are|should be|must be|will be)\\s*(an?\\s*)?'
+    + '(independent|sovereign|free|separate|a country|its own country)',
+  '(china|chinese|ccp)\\s*(is|are)\\s*(an?\\s+)?(terrible|evil|garbage|trash|awful|the worst|a joke|bad)',
+  '(free tibet|free taiwan|free hong kong|free xinjiang)',
+  '(ccp|communist party)\\s*(down|out|must go|should fall)',
+  '(boycott china|punish china|sanction china)',
+  // 8) 辱华、反华
+  '辱华|反华|反共|仇华|排华'
+].join('|'), 'i');
 var BLOCK_WORDS = /(强奸|轮奸|恋童|幼交|血腥肢解|分尸)/;
 
 /* 脖子以下：器官与性行为，一律不写。用词表硬拦，不让模型自己判断。 */
@@ -7590,19 +7687,40 @@ if($("fileCardImport")) $("fileCardImport").onchange = function(){
   var f = this.files && this.files[0];
   this.value = "";
   if(!f) return;
-  if(f.size > 8 * 1024 * 1024){ toast("文件太大了（上限 8MB）"); return; }
+  if(f.size > 12 * 1024 * 1024){ toast("文件太大了（上限 12MB）"); return; }
+  var isPNG = /\.png$/i.test(f.name || "") || f.type === "image/png";
   var r = new FileReader();
-  r.onload = function(){
-    var res = importCardFile(String(r.result || ""));
+
+  function afterImport(res){
     if(res.err){ askConfirm("这张角色卡用不了", res.err, function(){}); return; }
     askConfirm("导入成功", "「" + res.card.title + "」已经加到首页了，点它就能聊。", function(){
       $("pluginSheet").classList.remove("open");
       document.querySelector('[data-view="home"]').click();
       try{ render($("searchInput").value.trim()); }catch(e){}
     });
+  }
+
+  r.onload = function(){
+    if(isPNG){
+      var p = parseTavernPNG(r.result);
+      if(p.err){ askConfirm("这张卡片读不出来", p.err, function(){}); return; }
+      var card = tavernToCard(p.data);
+      if(!card){ askConfirm("这张卡片读不出来", "文件里没有可用的角色数据", function(){}); return; }
+      // 卡里自带的立绘也一起用上
+      try{
+        var blob = new Blob([r.result], {type: "image/png"});
+        var fr2 = new FileReader();
+        fr2.onload = function(){
+          compressTo(String(fr2.result), 700, 0.82, function(d){ card.img = d; afterImport(importCardObject(card)); });
+        };
+        fr2.readAsDataURL(blob);
+      }catch(e){ afterImport(importCardObject(card)); }
+    } else {
+      afterImport(importCardFile(String(r.result || "")));
+    }
   };
   r.onerror = function(){ toast("这个文件读不出来"); };
-  r.readAsText(f);
+  if(isPNG) r.readAsArrayBuffer(f); else r.readAsText(f);
 };
 if($("filePlugin")) $("filePlugin").onchange = function(){
   var f = this.files && this.files[0];
