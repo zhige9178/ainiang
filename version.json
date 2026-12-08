@@ -1,9 +1,11 @@
 {
-  "version": "8.6.2",
-  "note": "元数据签名改双钥匙：主钥匙丢了或漏了可以切备用钥匙，用户不用重装；文档同步为同一份",
-  "apk": "https://github.com/zhige9178/ainiang/releases/download/v8.6.2/AIniang.apk",
+  "version": "8.7.1",
+  "note": "安装包从 6.3MB 减到 2.5MB（字体子集化），下载快一倍多；更新走国内加速镜像，失败自动换直连",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.7.1/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.7.1/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://github.com/zhige9178/ainiang/releases/download/v8.6.2/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.7.1/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.7.1/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "yu2bdfVCdLJ1d1RuGlAeirDEmIdPOmUMyvova8rUtl2y7IT/XAbpvG9bFnNRUxXkq/tdb1n905fx8HekmhnYC5bD5mUr9GXtCBzjQAa9C4cpxQt2njTJiEJrDUZGhDyqcJcO8tSjBhnudrNe0uiXYsEMIpkMU42fyiGMQ/tosJeKXCkKTEXFzsKwQzu/0nsQ1gSeCb7XJnvgsoSKN+liEKv+8ZFcuz63MapbBy5x5/ws1PRh6WZqrg7Awomq/et3AtD7V3iVa2LzvEk01uFKjouBuKU32qGCqnBspZVqP/j1rsXQ74CW6xEj3/ow+4AWdtpjIZXBZ2ckSbbHlwYnbA=="
+  "sig": "Gh1r1Tr+p1v4zngoDtLNVdNJ4udKOeGETfOK4j0LFM6MnB0aEnUhyhaT5gRZSfNRwpeWSQRftrh+TIl325vG2mJ4LRlV7FAEpjxKt4I6rRIMTCd9hFnveRdh3z90Eel/RfXsKN8Y3vGvvTNQcH1sBPC7nM3OTskqVIBkbBnzPW3QtVg1FQ3QrotiUNNX7vevHWnPvHgfWt5N17FoCW283oRefwo/PYvvvuzPd28PVElXTf/2rc20BdzqHIVSqfqJsj9nmJQ8XPOSO71okN6asFLW1IzXjR8Ss9ztoItdLw8CzV+DBrAdLTxFKgYZ+Zs1AOGGckIiARH058vJLgrazg=="
 }
