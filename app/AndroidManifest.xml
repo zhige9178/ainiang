@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 这是自用版（com.ainiang.chat）的清单，6 条权限。
+     对外发布的分享版由 build-clean.sh 生成：换包名 com.ainiang.chat.share，
+     并删掉 MANAGE_EXTERNAL_STORAGE / READ_EXTERNAL_STORAGE / WRITE_EXTERNAL_STORAGE 三条，
+     只剩 INTERNET、ACCESS_NETWORK_STATE、REQUEST_INSTALL_PACKAGES。
+     检查对外版权限请用 aapt dump permissions 看打包出来的 APK，不要看这个文件。 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.ainiang.chat"
+    android:versionCode="900081102"
+    android:versionName="8.11.2">
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="33" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <application
+        android:label="AI娘·测试"
+        android:icon="@drawable/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:usesCleartextTraffic="true"
+        android:hardwareAccelerated="true"
+        android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <provider
+            android:name=".MainActivity$ApkProvider"
+            android:authorities="com.ainiang.chat.updater"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>
