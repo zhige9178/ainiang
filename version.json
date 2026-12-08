@@ -1,11 +1,11 @@
 {
-  "version": "8.9.0",
-  "note": "新增插件系统：可以导入自己做的记忆规则和去AI味文件，在我的里开关；插件跟内置冲突会先说明；插件动不了底线，带违规内容的插件直接拒绝导入",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.9.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.9.0/AIniang.apk",
+  "version": "8.9.1",
+  "note": "插件支持 zip 和纯文本了：zip 里放 plugin.json 加 prompt.txt/patterns.json，txt 整篇当说话规则；违规内容照样拒收",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.9.1/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.9.1/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.9.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.9.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.9.1/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.9.1/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "fNEIg2c8KYvYgvK5sOCA4LyklXws2ZYp2iRFzkzqQpb8u6pGJ81YqInN/AonawaYmeGaKpZspM1/bL0r7323criUy7Z7iIym6L5Mr42YRUNyN1SamvMEVXF3fVMP7qQwcCEmxl9IoMTHCEf/hC7viRm4+IUvvOKhz+QfI01bXXuRIaNQPAOHneipzj3YZIZFPeErcOUj9c6yiQjlNwCz6osaDimJYATqhJNoyoobmzeLts46/P5Pm6s6vCMCjyF412SdyD++t4/j4Dr1nGE7LSuNFi7PLB+9zv1Wy5VJrEGLWWF1oBLwq/W+BPLJt8zIrlUMffKCG/V0Sv6JhCT1EA=="
+  "sig": "DbLYvViYd7QSXH6gjNdk5/8noB8gvwrYo/6UqQWiu/VejyD7XJSswIG63hspMz6mW+tcMs83ulprLX5lt5zLZ2veOE09SIIBIz0B3ABfRyroPqx7B2VyWNvY2Fqrj0bARBUdGct3rF3ptJQLKGPuKfTswkdpSi2aLqkuM3GYA/8CLQLG+FDag8xW3ZjR+HFSU5YydrvFfDW6pgue4fbn34ey9A2trtashK3K5C7DG/ep+TVo/8jVVbbu61oYW00pxLUsKJX2ZQxf2K21xkF6WuqsSKMkNOkHs+Ai1MBWIkHcmBkaIdFwVBwSAbHJmqymBtihUUofSM1iMFrEw44Tmw=="
 }
