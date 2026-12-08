@@ -1240,30 +1240,43 @@ public class MainActivity extends Activity {
             return sysFileName == null ? "" : sysFileName;
         }
 
-        /** 让系统文件管理器打开下载目录，装不上时手动点 */
+        /** 直接跳到「下载」目录。三层兜底，尽量让用户一眼看到安装包 */
         @JavascriptInterface
         public boolean openDownloadFolder() {
+            // 1) 标准的系统文件选择器，直接定位到 Download
             try {
                 Intent i = new Intent(Intent.ACTION_VIEW);
-                i.setDataAndType(Uri.parse("content://com.android.externalstorage.documents/root/primary"),
-                        "vnd.android.document/root");
-                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                i.setDataAndType(
+                        Uri.parse("content://com.android.externalstorage.documents/document/primary%3ADownload"),
+                        "vnd.android.document/directory");
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
                 startActivity(i);
+                state = "已在下载目录";
                 return true;
-            } catch (Exception e) {
-                try {
-                    Intent i2 = new Intent(Intent.ACTION_VIEW);
-                    i2.setDataAndType(
-                            Uri.parse("content://com.android.externalstorage.documents/document/primary%3ADownload"),
-                            "vnd.android.document/directory");
-                    i2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                    startActivity(i2);
-                    return true;
-                } catch (Exception e2) {
-                    state = "打不开文件管理器";
-                    return false;
-                }
-            }
+            } catch (Exception e1) {}
+
+            // 2) 系统下载管理器：它列的就是下载过的文件，装包一定在里面
+            try {
+                Intent i2 = new Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS);
+                i2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(i2);
+                state = "已打开「下载」";
+                return true;
+            } catch (Exception e2) {}
+
+            // 3) 再不行就给文件管理器根目录，至少别卡在原地
+            try {
+                Intent i3 = new Intent(Intent.ACTION_VIEW);
+                i3.setDataAndType(Uri.parse("content://com.android.externalstorage.documents/root/primary"),
+                        "vnd.android.document/root");
+                i3.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(i3);
+                state = "已打开文件管理器";
+                return true;
+            } catch (Exception e3) {}
+
+            state = "打不开文件管理器，去桌面上的「文件管理」自己找下载目录";
+            return false;
         }
 
         /** 查系统下载器的进度：返回 "百分比|状态" */
