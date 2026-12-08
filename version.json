@@ -1,11 +1,11 @@
 {
-  "version": "8.10.3",
-  "note": "自建角色可以自定义好感度：创建时填初始值，默认10；建好之后在好感度面板有滑块能直接调。自带20位没有这个入口，只能靠聊天涨",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.3/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.3/AIniang.apk",
+  "version": "8.10.4",
+  "note": "好感度三档概率保持原样；新增：人设里写了亲密方式会自动抬高起始好感度，自建角色的病娇表现按人设来而不是套固定类型",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.4/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.4/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.3/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.3/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.4/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.4/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "pZrhVZccrzZ+2UkQU4wFWsRKPdOOwrKtkeuAPESOMYptdP7ToYgvd9qLzWTxS6n4QeTfU8z90cTnQz3dOrDmjIxiz7SMvh3XbEW0VPF+VOavyN/Onywa/IO6QwuPD3ntsdizVRZUoRcielOj+8d9k4IUIUmd3yOpYbjWvzD75gZreoRGHiYUW6efpmQ4gvUAxfOhqs4YrBqBmKNMJ1wxpAxpURaU2x4O0+CD8PHD0r8MiaKFCejlaD1uqjPMRhfhyKvLD65YfEKCobFosZaRqN2ESz1ysCzp6qAcrN22MTNsNKe3zl5z5QO3cwxj+aq90V0yTWvTfQ2WL+hvq/NNnw=="
+  "sig": "cP1+CF6mE8XHly4jwsSw7qEkUMkxnHMulS3BLG/wZo6cAtNbjK+Ygibs9q8xjcOphTvBzX41K84N4GaLMd+SMQa7wb/9JuPQ5qFZD1RCKFtodHbjiOU9nnhbXvUPu5Ew6x4gCqVvegU/R/blpCj7/970zMO5jv8d6iGUrdpO8Zu3fqoq54HyPVkgKzrimnsIsnGLY02VB2hoJ42ntrAJvpuOWV51o+cmWsvdddKKJmOKX1VhKQhHolKMJO+fCbDuimQ+qEjWUSfLyhW2yrm1XF/J3vujFsJS2dmR+RGOv+l2k2XJwcXK6L8kb3GtYxNseZCKxc1XnJVR/jarweJjjA=="
 }
