@@ -1,11 +1,11 @@
 {
-  "version": "8.16.0",
-  "note": "接入四个库并按需用法去重：marked 渲染代码块和表格、Dexie 做本地存储镜像并加用量提示、Hammer 接管星图手势、Typed 做分数滚动；any-touch 和 wa-sqlite 与它们重复已剔除",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.16.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.16.0/AIniang.apk",
+  "version": "8.17.0",
+  "note": "补齐七项：上下文摘要、Token统计、消息编辑、存储清理、记忆扩容到120条、群聊主持人；语音输入按你说的不做",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.17.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.17.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.16.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.16.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.17.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.17.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "C7rOaMeGk6iYI1ZSn5Mf76mX21NCjL5tZpsIoNwElvYVs60eeAdLOqEKaUB9Eioq8cy/U79iPOezSbPAHhbnS+EG32JuJP1wfrRiNwplisahmivd5bWU6gY7hRrNp6RO4slwjQA+LvK4Wp+Kqu4Lp5ErvxtOTgzflqOFLwVVuq0JIpwiR7RAmR+2Tu4xVRGhymzul31E658FMnTG6hlPMhGwtK3pH8t7vPU6R0sz2X4702KYhX5DwFWroL9iuqnzsmHpEHI/gmONpjWnpFp8DQn+v8NFpxz6BJD6+djcE+d2NBQ5IqPevt/iiIuW6Gjhof2o4A5qwbavkNO+XnyZEA=="
+  "sig": "BLe8Ad5K6QiXVvG1pvdJsS2eWF4HYVtqfJQwySlPW3ZPM8MyoTv7N3qZxr2IDowXflbIbkQZGckRJHhTdjQhoJoe7Udt24yt0/f/QktB8FgE0U2IWWSe0j9daOsjtYv+QjUPMIVKqo4xvwLhiv+Tp86VYFUUbyRr6wlfdYf7n5Zv+09AmbhtJiVO4ya1cjnhZoUEW55vF525p9Cz4VAhpdBWxICwUQRg/wO9HAwmFWgIDAgdGU9GiKPT/xI0Z2ayaUH2+K0kdZyZL+V9BfsP25xJzN4CMNTnM8lJm+yrvNSWn3JX9khxLZjquUYG3PjtwdKzg/Zfid5Ep7HSZyLnbg=="
 }
