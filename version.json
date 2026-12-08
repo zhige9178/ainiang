@@ -1,11 +1,11 @@
 {
-  "version": "8.17.0",
-  "note": "补齐七项：上下文摘要、Token统计、消息编辑、存储清理、记忆扩容到120条、群聊主持人；语音输入按你说的不做",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.17.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.17.0/AIniang.apk",
+  "version": "8.18.0",
+  "note": "加「玩法开关」页面：拟人化、记忆、摘要、学你说话、群聊主持人、表情、Markdown、Token统计都能单独开关；修了聊天页顶栏被消息挤出去的布局问题",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.18.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.18.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.17.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.17.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.18.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.18.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "BLe8Ad5K6QiXVvG1pvdJsS2eWF4HYVtqfJQwySlPW3ZPM8MyoTv7N3qZxr2IDowXflbIbkQZGckRJHhTdjQhoJoe7Udt24yt0/f/QktB8FgE0U2IWWSe0j9daOsjtYv+QjUPMIVKqo4xvwLhiv+Tp86VYFUUbyRr6wlfdYf7n5Zv+09AmbhtJiVO4ya1cjnhZoUEW55vF525p9Cz4VAhpdBWxICwUQRg/wO9HAwmFWgIDAgdGU9GiKPT/xI0Z2ayaUH2+K0kdZyZL+V9BfsP25xJzN4CMNTnM8lJm+yrvNSWn3JX9khxLZjquUYG3PjtwdKzg/Zfid5Ep7HSZyLnbg=="
+  "sig": "KEt0sV6eNyZPmdeM3zks4uYfSwqgWbxOtlbT0uezd/hjJGgwlcHXdix64MjGLrrN/wMcaJreSDCJAuLIz/5Jzl548lKkUNrKVgpY67rHiRQmS6H4NN2zYijWycjtrxcW9dfjuiGIAuv+F4brnhMzBFJH3JMwJkFYD0RHheB8B3erGWBvagM/XXmj8/uiIlcFUpZi/eCIDKiBOh5VvKYHlnUkEYCsA9UEQouIhKNG+gXCmJwbuXkjdhRyzZNCNWEkToRGCK4fc40xXtK4kuwNZlZdme7hMXw7/Uc85BicxQaqBhkqVLxlcpbHqbdtUqZlaXFrRUgRjC0oqGY1G1tbWA=="
 }
