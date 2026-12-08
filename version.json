@@ -1,11 +1,11 @@
 {
-  "version": "8.13.0",
-  "note": "每个角色会记住你怎么说话：句长、标点习惯、爱用的词，聊够六条开始分析，之后跟着你的节奏走",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.0/AIniang.apk",
+  "version": "8.13.1",
+  "note": "词表补上毒品、赌博、色情交易，人设和聊天两个口子都拦；打开编辑页会回头检查已有角色的人设；表情包页重新排版，emoji 小圆格、颜文字横滑条",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.1/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.1/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.13.1/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.13.1/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "u/tRh+XMZ6+oxoK1H0G97GLc779Fy5rJRfXcHmSwbdjAzLe7RI0A0chTnAnxbw6gan+2MKM46shI3ybKM3qbp0menFSi3LCdZ2Xa65e3Ty8QGB1HLGbfTkIcP9Dgn51xCtXZCtHvRusj18jkaaqKJH/+zV7XVzXo0fgHS7VGxnh5pYTOTVGFXjj1SVEk0AkoO0aaSdE4ZbOZ6I1oqjTAsUCKox9CTypnw9w78S4qTgeB7aa3Ba6ueflecgYJJhhFSzQwK8CsVlMLSO0aayl5bLjEUsvQxsm7ryPcoe/VO5iQzR1m6iW3RkPeHHFvYu28g8QhV4Na1tzhcjz0Uh7d1A=="
+  "sig": "GSCJMBJFAmuS5/yIAr50gsn47kn+BbOWwp+qvfWTioBuS17P6PT03ktVO9dXS2cpg0k9lTtPQ7StpTt+rMLBM/+dMHuCKFYLYr8lbK+SQw7iqTTuxHMnX0p+qRRI37atISFEUbVq1eSVAy65B39OejR5A2dkubFQckp1lJKvKrld/lOymFcLSKRuyOqYBRo1FDLBSbVnuKROedWaFlULTgX5dfMmMovH0ZFmMBIiDenIY9qpzrxhP2mcRyrIp6zxypVOTUjPwSEj4wv/ZSf6rwlz+Px+ebGtEr93JKqDzOnmwefv/3+X0xqiHCDjh1nPmg0YuAnHF9wMW+tppHYJ0A=="
 }
