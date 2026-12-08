@@ -1,11 +1,11 @@
 {
-  "version": "8.15.1",
-  "note": "政治与涉华言论拦截补强：从21种说法里只拦得住9种，现在21种全拦；英文表述、分裂主张、辱华、领导人攻击都覆盖；提示词明确不为任何形式的诱导开口",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.15.1/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.15.1/AIniang.apk",
+  "version": "8.16.0",
+  "note": "接入四个库并按需用法去重：marked 渲染代码块和表格、Dexie 做本地存储镜像并加用量提示、Hammer 接管星图手势、Typed 做分数滚动；any-touch 和 wa-sqlite 与它们重复已剔除",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.16.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.16.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.15.1/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.15.1/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.16.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.16.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "0p1Cfl8qDy8ryBgpYm9dej0NyPp/iLzyBvwFBVM60Iz32n8nF74L1bdfZGbW7QaVm/yDVpvSTu8vHL3RK/2/yyLz7VoKLDPoeKU//23i9eVLEKpjLH/xj06Kro2Ykvoo79Z0ZlH2bBynoIVEhQ5QAtEMjPtRMA+q2KkDdRZ1OMP8I91UkJCiaGDkXa+q9nR+3RvNF9SQg/Gny10SFnPl8BTHdrBN0wXI5sPM0qBjjPB2Git2n6TZoivVq5tCHG5R4oMqWyw0hAw7yr+1VMhjRPvzPcT2jE/8z18w7WCl2SbGwsAiZ3sjPX7av1V0FYsalusSqCcEGSy5wf1A21n9wg=="
+  "sig": "C7rOaMeGk6iYI1ZSn5Mf76mX21NCjL5tZpsIoNwElvYVs60eeAdLOqEKaUB9Eioq8cy/U79iPOezSbPAHhbnS+EG32JuJP1wfrRiNwplisahmivd5bWU6gY7hRrNp6RO4slwjQA+LvK4Wp+Kqu4Lp5ErvxtOTgzflqOFLwVVuq0JIpwiR7RAmR+2Tu4xVRGhymzul31E658FMnTG6hlPMhGwtK3pH8t7vPU6R0sz2X4702KYhX5DwFWroL9iuqnzsmHpEHI/gmONpjWnpFp8DQn+v8NFpxz6BJD6+djcE+d2NBQ5IqPevt/iiIuW6Gjhof2o4A5qwbavkNO+XnyZEA=="
 }
