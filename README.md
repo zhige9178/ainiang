@@ -138,8 +138,10 @@ tools/
 └── obf.js                     terser minification
 
 docs/
-├── 交接手册.md                 full technical handbook (Chinese)
-└── 已知问题.md                 known issues, honest list (Chinese)
+├── handbook-en.md              full technical handbook (English)
+├── known-issues-en.md          known issues, honest list (English)
+├── 交接手册.md                 same handbook (Chinese)
+└── 已知问题.md                 same issues (Chinese)
 ```
 
 ---
@@ -158,7 +160,7 @@ docs/
 
 ## Known issues
 
-See [docs/已知问题.md](docs/已知问题.md) (Chinese). The short version:
+See [docs/known-issues-en.md](docs/known-issues-en.md). The short version:
 
 - In-app update fails on some ROMs — falls back to opening the Downloads folder
 - Content filter is single-layer frontend regex
