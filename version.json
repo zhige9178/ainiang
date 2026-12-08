@@ -1,11 +1,11 @@
 {
-  "version": "8.10.8",
-  "note": "更新流程定型：下载完直接引导去文件管理点安装，那条路你验证过能成；自动安装降级成次要选项，不再因为它失败而卡住",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.8/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.8/AIniang.apk",
+  "version": "8.10.9",
+  "note": "自动安装恢复成主路径；8.10.5 那次失败是那个包本身有问题，装上 8.10.6 之后更新就正常了",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.9/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.9/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.8/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.8/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.10.9/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.10.9/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "EdzGGi4nvpAv+c5ghptwLHxyjOAer/lVxqZIOrY0X49G6HHe8oLCJSJrqU0hL32EiJDs6D3OXxNtIZ2Sd0oPagZf2SyKQuSroAEqitFsmTCIuPlSop4IkqalwHXFjf0+656Inl5IuM1d3gKAl1Tp2XKyxVpDn2ikJq9/kizxylS8zgt9kMfMxNj0HQrVl9Zt1WRL31hGxXnWq2DxFNKqlJvgz8C3pm3V/SFrSUT8B/PKtK0WVkAWGctTAw2eHwzNokDDGIMezkFy0BmUslQl6jOypg0INlxrJmUMw0d/kK18w5dxwA37d4SReYxbE6Is3IKV3LCLjBmg2ZRVqbb7ww=="
+  "sig": "l/iNtdV1ly3tfzh1hMFTlop/monIeAh5qu0bA9XH8gMjCACNxe2nyC8JmD5JK5pyRXW2Z6EgpBcrfMNadS14xU8HAykMEhgOxwpi/1dYd5+Tfkq9WSJHvIdlVjJaN4jfBgq1Ot78ohuxOcfO3LmqYxwj7Tcr8BYd0yL8XaklrbYY9TD9wgkfJPzDU0XD1GsflGv9hV/9WrP90WtvDi69J2GSIkKJk/9/ZW7vDDffRTBMfgqzyjlSNynxxYhnBM4oBRotwhB7PgUKDlCV0o8hhb3bqWCOEyCcuxplhUELIn46MIzB153MLAiD0nx6k3+xT9v1q+h/0z5mheCvGiJPFA=="
 }
