@@ -542,7 +542,8 @@
     background:var(--card);display:flex;align-items:center;justify-content:center;overflow:hidden}
   .stk-cell img{width:100%;height:100%;object-fit:cover}
   .stk-cell .stk-name{position:absolute;bottom:0;left:0;right:0;font-size:.5625rem;
-    text-align:center;padding:3px 0;background:rgba(0,0,0,.5);color:#fff}
+    text-align:center;padding:3px 4px;background:rgba(0,0,0,.55);color:#fff;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .stk-cell .stk-del{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;
     background:rgba(0,0,0,.55);color:#fff;font-size:12px;line-height:20px;text-align:center;cursor:pointer}
 
@@ -1253,6 +1254,19 @@
       <div class="modal-btns">
         <button class="modal-cancel" id="cfmNo">取消</button>
         <button class="modal-ok" id="cfmYes">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 输入弹窗（替代系统 prompt，那个又丑又不能主题化） -->
+  <div class="modal" id="askBox">
+    <div class="modal-box">
+      <div class="modal-title" id="askTitle">起个名字</div>
+      <div class="modal-sub" id="askSub"></div>
+      <input class="field" id="askInput" style="margin:14px 0 4px;width:100%;box-sizing:border-box">
+      <div class="modal-btns">
+        <button class="modal-cancel" id="askNo">取消</button>
+        <button class="modal-ok" id="askYes">确定</button>
       </div>
     </div>
   </div>
@@ -7389,17 +7403,18 @@ if($("fileStk")) $("fileStk").onchange = function(){
   r.onload = function(){
     // 压到 160px、质量 0.75，一张大概 10-20KB，存得下几十张
     compressTo(String(r.result), 160, 0.75, function(d){
-      var name = prompt("给这张表情起个名字（她按名字挑表情）", "我的表情");
-      if(!name) return;
-      name = String(name).trim().slice(0, 10);
-      if(!name){ toast("名字不能空"); return; }
-      var o = getStickers();
-      if(o[name]){ toast("已经有叫「" + name + "」的了，换个名字"); return; }
-      if(Object.keys(o).length >= 40){ toast("最多 40 张，先删几张"); return; }
-      o[name] = d;
-      setStickers(o);
-      renderStk();
-      toast("加好了，跟她说「发个" + name + "」试试");
+      askInput("给这张表情起个名字", "她按名字挑表情，两到四个字最好记", "我的表情", function(name){
+        if(name === null) return;
+        name = String(name).trim().slice(0, 10);
+        if(!name){ toast("名字不能空"); return; }
+        var o = getStickers();
+        if(o[name]){ toast("已经有叫「" + name + "」的了，换个名字"); return; }
+        if(Object.keys(o).length >= 40){ toast("最多 40 张，先删几张"); return; }
+        o[name] = d;
+        setStickers(o);
+        renderStk();
+        toast("加好了，跟她说「发个" + name + "」试试");
+      });
     });
   };
   r.onerror = function(){ toast("这张图读不出来"); };
@@ -7700,6 +7715,31 @@ if(localStorage.getItem("onboarded") !== "1"){
 
 /* ====================== 确认弹窗 ====================== */
 var cfmCb = null;
+/* 自定义输入框：cb(值) 传 null 表示取消 */
+var _askCb = null;
+function askInput(title, sub, defVal, cb){
+  _askCb = cb || function(){};
+  if($("askTitle")) $("askTitle").textContent = title || "输入";
+  if($("askSub")){ $("askSub").textContent = sub || ""; $("askSub").style.display = sub ? "" : "none"; }
+  if($("askInput")) $("askInput").value = defVal || "";
+  if($("askBox")) $("askBox").classList.add("open");
+  setTimeout(function(){
+    try{ $("askInput").focus(); $("askInput").select(); }catch(e){}
+  }, 120);
+}
+if($("askYes")) $("askYes").addEventListener("click", function(){
+  var v = $("askInput") ? $("askInput").value : "";
+  $("askBox").classList.remove("open");
+  if(_askCb){ var f = _askCb; _askCb = null; f(v); }
+});
+if($("askNo")) $("askNo").addEventListener("click", function(){
+  $("askBox").classList.remove("open");
+  if(_askCb){ var f = _askCb; _askCb = null; f(null); }
+});
+if($("askInput")) $("askInput").addEventListener("keydown", function(e){
+  if(e.key === "Enter"){ e.preventDefault(); if($("askYes")) $("askYes").click(); }
+});
+
 function askConfirm(title, sub, onYes, warn){
   var el = $("cfm");
   if(!el){ if(window.confirm(title + " " + (sub||""))) onYes(); return; }
