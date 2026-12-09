@@ -1,11 +1,11 @@
 {
-  "version": "8.34.1",
-  "note": "加了屏幕上的错误提示：如果启动出错会直接把错误显示在页面上，方便定位；同时给卡片区加了兜底文案",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.34.1/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.34.1/AIniang.apk",
+  "version": "8.35.0",
+  "note": "首页卡片一张出问题不会再连累整片；万一启动出错，屏幕上会直接显示红色的错误信息，方便定位",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.35.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.35.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.34.1/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.34.1/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.35.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.35.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "hPkQBl7WwIfMLtub9zvKgdDxmKrbi0wuunOA2MpM7JHMSQ2631HKWUPRJnfqc2kXv2O0hxsdc+6ufGkWmFnGYHmA8ueIVKTmCEoJPOieBJEvMbv7JGqy/467TbIYSKdMWGgcQsfZau1pdePUmZOo1ny6bmWyM0v4M2NExIu9H3NglPJMVBVlf9jJtUAvfBaCh3/gMAFUvFhVDsEIs35pATVjpogY+fQZ28+a7H5Ws/OL6RWLwmuRNaN09pef1CkLPmO7J2bn5f//lGramZ5/a93HcUZpsBz4l44UOrfH7o5/+Fadi85IucYIM2jklCTcD875itKGoqXqibXywwPKVA=="
+  "sig": "PznkC1gNh94XSWYAkEpE7DOeUdFQlwqaXeA4WZ0uNmMm2U8jf7vUew0GDKHOJ++Ch3HLQHa9QrUcHC2HBi5vfFqho1+P7CIEkSJRCehUzjKBhLRJw0Hh88J+lHgm+waDvFYpUKY3wGo2qOjNMAa5Bc8aao0REjsSmBYEAOIk7upMx+dHvhGc5Qe1OQFYbXhS9U8bfVLfU4V+Ra8AoICzBjO1ss76FTCcr7HFl+YNOZpSxDokJ9KfveD1eDVlSOlAgjaBnWP/LQ3AKjgTipZBG70AVkk4qid7F18vc1FLPzSDQuK42koFwvECqFYGoQBm7kyJ9mO3J5tB+s8Q7VGrug=="
 }
