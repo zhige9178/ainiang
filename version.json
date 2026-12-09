@@ -1,11 +1,11 @@
 {
-  "version": "8.22.3",
-  "note": "十个玩法开关从二级页面搬出来，直接在设置页里能看见能拨；换版本时红包额度、封禁状态自动清零，不会把旧数据带过来",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.3/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.3/AIniang.apk",
+  "version": "8.22.4",
+  "note": "更新版本不再动任何用户数据，金额原样保留；玩法开关在设置页里直接能看见",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.4/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.4/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.3/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.3/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.4/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.4/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "rAfdMzPfPg5wkK7+GwXhDxmv8H7ttlbN0c/iorKCYpwd+7leB8Q96KYLDJzCGzOfU9hUapvTX2GIezVEm3WhBALZI441dcHJ0IKvXZSSyxjhZIxtMhVnPzwKEcmbgVxwBDoGi11w2D/crdMOmwkCW1blPiX22GW+AAsK9ubtLZyrUbL+e8bkFvH1JvL7WwQud6uf32ryuoETJid0/wQyyp6bfvdy/810GUK11JgHWxhTylRSMvfInhHDKssEGWW9FP/ajydxyAOLnXzLc0vWHlfomtVMHlJ3bfBonRx4kfSjGx3Sx1IwIflAGB1uR2PG5bZmVIEVC1Cw6XFYXa0DAw=="
+  "sig": "IqXkxTSgSIajXLfJKTxj4vKYL4oI15Q/XFtKWFBsZYnjwgVf/l/1SoXS7nWJ3cipS4Gp1BhmBOAmO3NUcwD4XZVvLgsCcyQaZheVSDGrCrGXYPSLDyya63wrMLgVSBRAxUOvvuf+ArvjEdXclzYAgKhJWs/tbOhwDnmkn+5N+qwzOxZ7rlbGMuWEvC+7He5XVHdLDjbH0CJbp2OFDudjlnaDVjxHu8O57JhgiHxAp22NsE/iW+sgFESluq8Sn7uagAcaKu+qsGTUOyd0Mzzv3RDXjKOzP2SRkezhfSV03xbcwXiKKZ84nmMEZ/8M2qwHx85KLZyxPpEIkdvb9zoPxw=="
 }
