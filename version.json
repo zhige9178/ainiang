@@ -1,11 +1,11 @@
 {
-  "version": "8.24.0",
-  "note": "她能查梗了：你问某个词是什么意思，她会先去梗wiki查一下再回答，不用硬猜；抓词准，闲聊不会误触发",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.24.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.24.0/AIniang.apk",
+  "version": "8.25.0",
+  "note": "九维情绪上线，每根有半衰期自己回落，还能叠出说不清的组合情绪；加了承诺账，她答应的事会记着，拖久了分量翻倍；提示词里补了反 AI 腔的检测规则",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.25.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.25.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.24.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.24.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.25.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.25.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "Pk//ApSkKpUGf/rkXAYiPNN8v8ultRQFDYtPTjj2tEnK3tVv7GalIRCvcw1ztI1MYFm53Hddv4OyM5SA1NRgiLFInvhCTN9J8V+rPgESeeW5C19KIT3IhokDO6uILCjYj2VLt6gNpbRZgT22jzwCNvMAd472HzTQ7u2nLwUPl0Y0ifzcYlk9SNh1B0G5YLA4dr1RFHmpUqa11bBHBtFO+em3lji++I3xdpbg7rR7YD1OFVMwbFDum6UJHV4unTaVkK17xOONpNULEpiGMMc/DFx2mkdnOfDIKCxGKECGyQfNv0wkKZ5ZROERFUpVqBNcKmn6jNcv6aMn/oY1dj482Q=="
+  "sig": "DWoY3bdXWfoftiATxhRaz9VuGgOPaj3G8ueT/OJDRHuXW/g4leuVTQ881nuNWoKJ59l6thALb6tepEQSAQeWkDynmJp0njO1WKVM7Qz+tqEA+oqzXkUvQXe6Zfav6TLRcmbNHJaTR1qZunKqdJG/A/iIrdhNphI9KZwCGJPyKgVHuG3zaf41Hm9nMeEtxWTvhanVfZif8CUDOnsabroFr38ODioU4zohnsSRMrUwnAqzbluqpHXKJjSyIgZSayW7j7PVShHj+LLf9tFeg5Ht6yVIir8KsTHFZixsK0I97bJ4WAU0HNiuKQi0Dg8Jdjx7Lt5X9uiCaFlRrSWUHH1cIw=="
 }
