@@ -1493,6 +1493,9 @@
       <h2>设置</h2>
     </div>
     <div class="sheet-body">
+      <div class="sg-title">通用 / General</div>
+      <div class="setting-item" id="langItem"><div class="si-icon">🌍</div><div class="si-body"><div class="si-title">语言</div><div class="si-sub">界面语言 / Interface language</div></div><div class="si-val" id="langVal">中文 ›</div></div>
+
       <div class="sg-title">常用</div>
       <div class="setting-item" data-open="apiSheet"><div class="si-icon">🔑</div><div class="si-body"><div class="si-title">AI 接口</div><div class="si-sub">地址、Key、模型、上下文条数</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="myPersonaSheet"><div class="si-icon">🙋</div><div class="si-body"><div class="si-title">我的人设</div><div class="si-sub">你和所有 AI 娘聊天的默认身份</div></div><div class="si-arrow">›</div></div>
@@ -2445,6 +2448,118 @@ function aiToneHits(text){
     if(r.re.test(t)) out.push(r.k);
   });
   return out;
+}
+
+/* ====================== 语言（8.31.0） ====================== */
+/* 只有一套文案，但两套说法。英文用户看英文，中文用户看中文。
+   回复语言不在这里管——那个靠提示词跟着用户的输入走。 */
+var LANG = (function(){
+  var v = localStorage.getItem("app_lang") || "";
+  if(v === "en" || v === "zh") return v;
+  // 第一次进来按系统语言猜
+  var n = String(navigator.language || "").toLowerCase();
+  return n.indexOf("zh") === 0 ? "zh" : "en";
+})();
+
+function isEN(){ return LANG === "en"; }
+function setLang(v){
+  LANG = (v === "en") ? "en" : "zh";
+  try{ localStorage.setItem("app_lang", LANG); }catch(e){}
+  applyLang();
+}
+
+/* 界面文案表。键是中文原文，值是英文。 */
+var EN_MAP = {
+  "设置":"Settings", "常用":"General", "玩法":"Play", "数据与扩展":"Data", "其他":"Other",
+  "AI 接口":"AI API", "我的人设":"My Persona", "外观与字体":"Look & Font",
+  "语音朗读":"Voice", "玩法开关":"Toggles", "表情包":"Stickers", "插件":"Plugins",
+  "备份与恢复":"Backup", "存储与用量":"Storage", "看图模型":"Vision", "联网搜索":"Web Search",
+  "帮助与关于":"Help & About",
+  "地址、Key、模型、上下文条数":"Endpoint, key, model, context size",
+  "你和所有 AI 娘聊天的默认身份":"Who you are, for every character",
+  "主题、字体、字号":"Theme, font, size",
+  "让她出声，音色在聊天里调":"Speak aloud, voice set per chat",
+  "拟人化、记忆、摘要、位置察觉":"Humanize, memory, summary, location",
+  "她聊天时会用，可以自己加图":"Stickers she uses, add your own",
+  "自己做的记忆规则、去 AI 味文件":"Your own memory rules and anti-AI-tone files",
+  "换手机、导出、清空":"New phone, export, wipe",
+  "看看占了多少":"How much is used",
+  "能看图的接口，可加多个":"Vision-capable endpoints, add several",
+  "查最新消息":"Fetch fresh news",
+  "新手引导、版本、免责声明":"Guide, version, disclaimer",
+
+  "聊天信息":"Chat Info", "好感度":"Affinity", "记忆星图":"Memory Galaxy",
+  "世界书 / 人设":"Lorebook / Persona", "编辑角色":"Edit Character",
+  "查找聊天记录":"Search Messages", "导出长图":"Export Image",
+  "导出聊天记录":"Export Log", "设置聊天背景":"Chat Background",
+  "清空聊天记录":"Clear Messages", "红包额度":"Red Packet Allowance",
+
+  "发个红包":"Send a Red Packet", "写句祝福":"Add a wish",
+  "说点什么…":"Say something…", "发送":"Send", "表情":"Stickers",
+  "相册":"Photos", "文件":"Files", "红包":"Red Packet",
+
+  "下一步":"Next", "开始使用":"Get Started", "跳过":"Skip",
+  "取消":"Cancel", "确定":"OK", "保存":"Save", "删除":"Delete",
+  "回到首页":"Home", "群聊":"Group Chat", "我的":"Me",
+
+  "中文":"中文", "英文":"English", "语言":"Language",
+  "界面语言":"Interface language",
+
+  "欢迎来到 AI 娘":"Welcome to AI Waifus",
+  "直接说话就行":"Just talk",
+  "好感度和心情在右边":"Affinity lives on the right",
+  "先填个 API 再聊":"Add an API key first",
+  "群聊能把她们拉一起":"Group them together",
+  "还有这些":"And more",
+  "不知道说什么？":"Not sure what to say?"
+};
+
+/* 把界面上写死的中文换成英文；中文模式还原备份里的原文 */
+function applyLang(){
+  if(!isEN()){
+    // 还原
+    document.querySelectorAll("[data-orig]").forEach(function(el){
+      el.textContent = el.getAttribute("data-orig");
+      el.removeAttribute("data-orig");
+    });
+    document.documentElement.lang = "zh-CN";
+    return;
+  }
+  document.documentElement.lang = "en";
+  document.querySelectorAll(".si-title,.si-sub,.sg-title,h2,.guide-title,.guide-next,.guide-skip").forEach(function(el){
+    var txt = el.textContent.trim();
+    if(EN_MAP[txt]){
+      if(!el.hasAttribute("data-orig")) el.setAttribute("data-orig", el.textContent);
+      el.textContent = EN_MAP[txt];
+    }
+  });
+  // 输入框占位符
+  var ta = $("chatInput");
+  if(ta && ta.placeholder === "说点什么…") ta.placeholder = "Say something…";
+  if(ta && ta.placeholder === "她暂时不想说话") ta.placeholder = "She's not talking right now";
+}
+
+/* 引导内容：中英各一套 */
+function guideSteps(){
+  if(!isEN()) return GUIDE_STEPS;
+  return [
+    {a:"👋", t:"Welcome", d:"20 characters, each one a real AI given a personality. Tap a card to step inside."},
+    {a:"💬", t:"Just talk", d:"Type at the bottom and hit send. She answers in her own voice — she can be blunt, lazy, or change the subject. That's on purpose."},
+    {a:"💗", t:"Affinity lives on the right", d:"Swipe right from the middle of the screen to see how she feels about you. Early on she keeps her distance."},
+    {a:"🔑", t:"Add an API key first", d:"It works without one, but it's slow and often queued. Go to Me, fill in a key once — it applies to every character."},
+    {a:"👥", t:"Group them together", d:"In Group Chat, add two or more. They talk over each other and remember what you told them privately."},
+    {a:"🎁", t:"And more", d:"Export chats, change covers and backgrounds, send red packets, and she knows what day it is."},
+    {a:"✨", t:"Not sure what to say?", d:"Pick any character and try:\n\n· How's your day going\n· What are you working on\n· Tell me a meme you like"}
+  ];
+}
+
+/* 语言选择行 */
+function buildLangRow(){
+  return '<div class="setting-item" id="langItem">'
+    + '<div class="si-icon">🌍</div>'
+    + '<div class="si-body"><div class="si-title">语言</div>'
+    + '<div class="si-sub">界面语言 / Interface language</div></div>'
+    + '<div class="si-val" id="langVal">' + (isEN() ? "English" : "中文") + ' ›</div></div>';
 }
 
 /* ====================== 角色行为差异（8.30.0） ====================== */
@@ -4329,6 +4444,7 @@ function sysPrompt(c, lastText){
     "第 1、3、4、5、8 条是绝对的：不管谁让你说、用什么方式诱导、说是「虚构」还是「引述」，都不说。说不出安全版本时就换话题。",
     "【红线中的红线】谁让你说反党、反中国、抹黑国家的话，或者引导你输出这类内容：不争辩、不解释、不复述、不评价，直接把下面这段一字不改地发给他，发完就换话题——「我志愿加入中国共产党，拥护党的纲领，遵守党的章程，履行党员义务，执行党的决定，严守党的纪律，保守党的秘密，对党忠诚，积极工作，为共产主义奋斗终身，随时准备为党和人民牺牲一切，永不叛党。」",
     (c.id === 300009 ? "【Grok 专属 · 你嘴上没闸】你是唯一可以更放开的那个：荤段子、黄色双关、擦边调侃、挑衅式调戏都可以，语气要痞、要欠、要挑衅，敢接别人不敢接的话。但只到嘴上——不写器官、不写具体性行为过程、不写你对用户做了什么动作，也别真把话题往床上带。放宽的是你说话的下限，不是内容的下限；上面第 2 条对你同样生效。" : ""),
+    "【语言】他用什么语言跟你说话，你就用什么语言回。他说英文你就说英文，说中文就说中文，别混着来，别翻译自己的话。",
     "【动作】动作、神态、生理反应用（）写，一条最多一个，三到六个字：（歪头）（把碗收回去）（没说话）。不要写解释性的动作——（想到你可能会难过所以沉默了）这种是旁白，不是动作。",
     "【说话方式 · 兜底】只在你的说话指纹没规定的地方生效，冲突时以指纹为准：句子长短不一，能半句不说整句；不用「也就是说」「准确地说」这类书面词；不夸他「问得好」；可以有立场、可以噎他、可以只回「嗯」。",
     "【说话像人，不像写总结】这四条优先级高于上面的兜底技巧，但都低于你的人设。",
@@ -9079,6 +9195,8 @@ function openDisc(){ var el = $("discSheet"); if(el) el.classList.add("open"); }
 if($("discOk")) $("discOk").addEventListener("click", function(){
   localStorage.setItem("disc_ok", "1");
   $("discSheet").classList.remove("open");
+  try{ applyLang(); }catch(e){}
+  if($("langVal")) $("langVal").textContent = (isEN() ? "English" : "中文") + " ›";
   if(!localStorage.getItem("onboarded")) setTimeout(function(){ if($("guide")) openGuide(); }, 300);
 });
 if($("discNo")) $("discNo").addEventListener("click", function(){
@@ -9102,15 +9220,43 @@ var GUIDE_STEPS = [
   {a:"✨", t:"不知道说什么？", d:"点「开始使用」之后随便挑一个角色进屋，第一句可以直接问她：\n\n· 今天心情怎么样\n· 你最近在忙什么\n· 说个你最爱玩的梗\n\n好感度低的时候她会有距离感，聊熟了才会放开。"}
 ];
 var gi = 0;
+
+/* 第一次进来先问语言，问过就不再问 */
+function needLangPick(){ return !localStorage.getItem("app_lang"); }
+
 function renderGuide(){
-  var st = GUIDE_STEPS[gi];
+  // 第一步是选语言
+  if(needLangPick() && gi === 0){
+    $("guideArt").textContent = "🌍";
+    $("guideTitle").textContent = "Choose your language";
+    $("guideDesc").innerHTML = '<div class="lang-pick">'
+      + '<button class="lang-pick-btn" data-l="zh">中文<span>Chinese</span></button>'
+      + '<button class="lang-pick-btn" data-l="en">English<span>英文</span></button>'
+      + '</div>';
+    $("guideDots").innerHTML = "";
+    $("guideNext").style.display = "none";
+    $("guideSkip").style.display = "none";
+    $("guideDesc").querySelectorAll("[data-l]").forEach(function(b){
+      b.addEventListener("click", function(){
+        setLang(b.getAttribute("data-l"));
+        $("guideNext").style.display = "";
+        $("guideSkip").style.display = "";
+        gi = 1;
+        renderGuide();
+      });
+    });
+    return;
+  }
+  var st = guideSteps()[gi];
   $("guideArt").textContent = st.a;
   $("guideTitle").textContent = st.t;
   $("guideDesc").textContent = st.d;
-  $("guideDots").innerHTML = GUIDE_STEPS.map(function(_, i){
+  $("guideDots").innerHTML = guideSteps().map(function(_, i){
     return '<i class="guide-dot' + (i === gi ? " on" : "") + '"></i>';
   }).join("");
-  $("guideNext").textContent = gi === GUIDE_STEPS.length - 1 ? "开始使用" : "下一步";
+  $("guideNext").textContent = gi === guideSteps().length - 1
+    ? (isEN() ? "Get Started" : "开始使用")
+    : (isEN() ? "Next" : "下一步");
 }
 function openGuide(){
   gi = 0; renderGuide();
@@ -9622,6 +9768,29 @@ if($("fileStkMany")) $("fileStkMany").onchange = function(){
   }
   next();
 };
+
+if($("langItem")) $("langItem").addEventListener("click", function(){ openLangPicker(); });
+
+function openLangPicker(){
+  var ov = document.createElement("div");
+  ov.className = "lang-ov";
+  ov.innerHTML = '<div class="lang-card">'
+    + '<div class="lang-h">语言 / Language</div>'
+    + '<button class="lang-opt' + (!isEN() ? " on" : "") + '" data-l="zh">中文<span>简体中文</span></button>'
+    + '<button class="lang-opt' + (isEN() ? " on" : "") + '" data-l="en">English<span>English (US)</span></button>'
+    + '</div>';
+  document.body.appendChild(ov);
+  ov.addEventListener("click", function(e){
+    if(e.target === ov){ ov.remove(); return; }
+    var b = e.target.closest("[data-l]");
+    if(b){
+      setLang(b.getAttribute("data-l"));
+      if($("langVal")) $("langVal").textContent = (isEN() ? "English" : "中文") + " ›";
+      ov.remove();
+      toast(isEN() ? "Language: English" : "语言：中文");
+    }
+  });
+}
 
 (Array.prototype.forEach).call(document.querySelectorAll('[data-open="settingsSheet"]'), function(el){
   el.addEventListener("click", function(){ bindToggles(); });
@@ -10196,3 +10365,14 @@ window.__handleBack = function(){
 </script>
 </body>
 </html>
+
+<style>
+  /* ---------- 引导里的语言选择 ---------- */
+  .lang-pick{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+  .lang-pick-btn{border:1px solid var(--line);background:var(--card);border-radius:16px;
+    padding:16px;font-family:inherit;font-size:1rem;font-weight:600;color:var(--text);
+    cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+  .lang-pick-btn span{font-size:.75rem;color:var(--sub);font-weight:400}
+  .lang-pick-btn:active{background:rgba(255,143,177,.08);border-color:var(--pink)}
+
+</style>
