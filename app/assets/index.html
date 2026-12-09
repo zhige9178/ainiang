@@ -561,6 +561,23 @@
   .bubble blockquote{margin:8px 0;padding-left:10px;border-left:3px solid rgba(0,0,0,.12);color:rgba(0,0,0,.55)}
   .bubble h1,.bubble h2,.bubble h3{font-size:.9375rem;margin:10px 0 6px;font-weight:700}
 
+  /* ---------- 聊天信息 ---------- */
+  .ci-head{display:flex;align-items:center;gap:14px;padding:6px 2px 18px}
+  .ci-ava{width:54px;height:54px;border-radius:14px;overflow:hidden;flex:none;
+    background:linear-gradient(135deg,#9aa6ff,#6f7dff);color:#fff;font-weight:700;
+    display:flex;align-items:center;justify-content:center}
+  .ci-ava img{width:100%;height:100%;object-fit:cover}
+  .ci-name{font-size:1.0625rem;font-weight:700}
+  .ci-sub{font-size:.6875rem;color:var(--sub);margin-top:3px}
+  .ci-group{background:var(--card);border-radius:16px;overflow:hidden;margin-bottom:14px}
+  .ci-row{display:flex;align-items:center;justify-content:space-between;
+    padding:15px 16px;font-size:.875rem;cursor:pointer;border-bottom:1px solid var(--line)}
+  .ci-row:last-child{border-bottom:none}
+  .ci-row:active{background:rgba(0,0,0,.03)}
+  .ci-row.danger{color:#e05a7a}
+  .ci-val{color:var(--sub);font-size:.8125rem}
+  .ci-arrow{color:var(--sub);font-size:1.125rem;line-height:1}
+
   /* ---------- 人设审核 ---------- */
   .pa-panel{display:none;margin-top:10px;border-radius:14px;padding:12px 14px;
     background:var(--card);border:1px solid var(--line);font-size:0.75rem;line-height:1.7}
@@ -1389,6 +1406,37 @@
   <!-- 图片大图 -->
   <div class="photo-view" id="photoView">
     <img id="photoImg" alt="">
+  </div>
+
+  <!-- 聊天信息 -->
+  <div class="sheet" id="chatInfoSheet">
+    <div class="sheet-head">
+      <button class="back" data-close="chatInfoSheet"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button>
+      <h2>聊天信息</h2>
+    </div>
+    <div class="sheet-body">
+      <div class="ci-head">
+        <div class="ci-ava" id="ciAva">·</div>
+        <div class="ci-meta">
+          <div class="ci-name" id="ciName">角色</div>
+          <div class="ci-sub" id="ciSub">在线</div>
+        </div>
+      </div>
+      <div class="ci-group">
+        <div class="ci-row" id="ciAff"><span>好感度</span><span class="ci-val" id="ciAffVal">—</span></div>
+        <div class="ci-row" id="ciLore"><span>世界书 / 人设</span><span class="ci-arrow">›</span></div>
+        <div class="ci-row" id="ciEdit"><span>编辑角色</span><span class="ci-arrow">›</span></div>
+      </div>
+      <div class="ci-group">
+        <div class="ci-row" id="ciSearch"><span>查找聊天记录</span><span class="ci-arrow">›</span></div>
+        <div class="ci-row" id="ciShot"><span>导出长图</span><span class="ci-arrow">›</span></div>
+        <div class="ci-row" id="ciExport"><span>导出聊天记录</span><span class="ci-arrow">›</span></div>
+      </div>
+      <div class="ci-group">
+        <div class="ci-row" id="ciBg"><span>设置聊天背景</span><span class="ci-arrow">›</span></div>
+        <div class="ci-row danger" id="ciClear"><span>清空聊天记录</span><span class="ci-arrow">›</span></div>
+      </div>
+    </div>
   </div>
 
   <!-- 消息菜单 -->
