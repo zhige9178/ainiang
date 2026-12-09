@@ -1,11 +1,11 @@
 {
-  "version": "8.36.0",
-  "note": "加了一个体检：如果你的手机内核太旧，打开时会直接显示版本号和缺哪项能力，而不是白屏",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.36.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.36.0/AIniang.apk",
+  "version": "8.37.0",
+  "note": "表情问题修好了：你自己加的表情现在排在提示词最前面，她一定看得见；而且明确告诉她「他点名要哪个就直接发」，不许用动作或说话代替",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.37.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.37.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.36.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.36.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.37.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.37.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "o+/DdzUeM67I0SG3DsV/2WUDQwlo1ro16B5kyM+avYZwM0Q8WY+w+rCwRf5yJyZwEgv/w56RowirHmKBdMAH+dn09eICnQLAkxqG22TKt1YGuuFghk+q6GjU6g2VE9nNzY6VMM11c49hKuDuihDhHcq1BZ2YgSd7mhn8DMwB0xS49ZwKgzzIotjO2Jf0E1T4itKXQCBMvFDyTfu2WLOjZfyqr7ym8M12SNpUlzLoG1MPpNKro+rzf21hkAfszvBlZpHXwlzm8c21iqaERi2vA5lcww8VptLGzyQ/9IIikCDz7vR73/J0M+7b8WrcLXT1gnETdcSQhx+L/FFbKJU4FQ=="
+  "sig": "Z6v45IRkcIxKLnDT7NKs3B6g4ihorDuiSXvbhzPbtGymX8dYECWb3QkfLHp7AHOKHpZ7ANsJR87JA6jRQqGvWMYhcMFGe2xVh+U7KjSP21DEu27HgPp9JpCSI1aaCmxWK9OPljUOCMAM+7o7Q/e4UeUCm/HsO08/9Hy4UfnXRIKPQAgHpvm2jRk7Vjw49I3dFGb/xSHRA5UzMKflies0pMVfH54x7DjMcgHCMYpy/8dZ4Psf9y69IBaGeJOXK/39//l4DiGBHpkn11kUq7XmoiHn8HRv9vgBFznhNwWlD+9ovSE5iskmti2MCuUaa/MWF6D9770HKLmSU8YuUURiYQ=="
 }
