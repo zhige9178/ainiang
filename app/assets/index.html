@@ -579,7 +579,7 @@
     border-radius:10px;display:flex;align-items:center;justify-content:center}
   .pp-emo button:active{background:rgba(0,0,0,.06)}
   .pp-emo button img{width:100%;height:100%;object-fit:cover;border-radius:8px}
-  .pp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:200px;margin:0 auto}
+  .pp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:280px;margin:0 auto}
   .pp-item{background:none;border:none;display:flex;flex-direction:column;align-items:center;
     gap:7px;cursor:pointer;padding:6px}
   .pp-item span{width:52px;height:52px;border-radius:14px;background:var(--bg);
@@ -929,9 +929,6 @@
     </div>
     <div class="chat-body" id="chatBody"></div>
     <div class="chat-bar">
-      <button class="bar-btn" id="imgBtn" title="发图片">
-        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 15l-5-5-9 9"/></svg>
-      </button>
       <button class="bar-btn" id="emoBtn" title="表情">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/></svg>
       </button>
@@ -951,6 +948,7 @@
     <!-- 加号面板 -->
     <div class="panel-pop" id="plusPanel">
       <div class="pp-grid">
+        <button class="pp-item" id="ppImg"><span>🖼️</span><i>相册</i></button>
         <button class="pp-item" id="ppRed"><span>🧧</span><i>红包</i></button>
         <button class="pp-item" id="ppFile"><span>📄</span><i>文件</i></button>
       </div>
@@ -1567,6 +1565,13 @@
         <div class="si-sub">代码块、表格、列表排版；关掉就是纯文字</div></div>
         <input type="checkbox" id="tgMd" style="width:44px;height:24px">
       </div>
+
+      <div class="label" style="margin-top:22px">梗</div>
+      <div class="setting-item" style="cursor:default">
+        <div class="si-body"><div class="si-title">位置察觉</div>
+        <div class="si-sub">你在聊天里说漏了在国内，某些角色会有点反应（每个角色只抓一次）</div></div>
+        <input type="checkbox" id="tgWhere" style="width:44px;height:24px">
+      </div>
     </div>
   </div>
 
@@ -2061,7 +2066,8 @@ var TUNE_DEF = {
   gate: true,      // 防串台门控
   host: true,      // 群聊主持人
   stk: true,       // 表情
-  md: true         // Markdown 渲染
+  md: true,        // Markdown 渲染
+  where: true      // 位置察觉
 };
 function tune(key){
   try{
@@ -2076,7 +2082,7 @@ function setTune(key, on){
 function bindToggles(){
   [["tgSummary","summary"],["tgHuman","human"],["tgUstyle","ustyle"],
    ["tgUsage","usage"],["tgMem","mem"],["tgGate","gate"],
-   ["tgHost","host"],["tgStk","stk"],["tgMd","md"]].forEach(function(pair){
+   ["tgHost","host"],["tgStk","stk"],["tgMd","md"],["tgWhere","where"]].forEach(function(pair){
     var el = $(pair[0]);
     if(!el) return;
     el.checked = tune(pair[1]);
@@ -2106,9 +2112,16 @@ function rpKey(id){ return "rp_" + id; }
 function getRp(id){
   var o = null;
   try{ o = JSON.parse(localStorage.getItem(rpKey(id)) || "null"); }catch(e){}
-  if(!o) o = { bal: RP_INIT, sent: 0, got: 0, affGain: {}, list: [] };
+  if(!o) o = { bal: RP_INIT, sent: 0, got: 0, affGain: {}, list: [], day: "" };
   if(!o.affGain) o.affGain = {};
   if(!o.list) o.list = [];
+  // 每天凌晨清零回到 100：昨天没花完的不留到今天
+  var today = new Date().toISOString().slice(0, 10);
+  if(o.day !== today){
+    o.bal = RP_INIT;
+    o.day = today;
+    saveRp(id, o);
+  }
   return o;
 }
 function saveRp(id, o){
@@ -2222,6 +2235,12 @@ function openRedPacket(){
 /* 发文件：只读文本类，PDF/Word 需要额外的库，暂时不收 */
 var DOC_OK = /\.(txt|md|markdown|json|csv|log|yml|yaml|xml|html|js|ts|py|java|c|cpp|go|rs|sh|sql|ini|conf)$/i;
 var DOC_MAX = 6000;
+
+if($("ppImg")) $("ppImg").addEventListener("click", function(){
+  togglePanel(null);
+  var f = $("fileImg");
+  if(f) f.click();
+});
 
 if($("ppFile")) $("ppFile").addEventListener("click", function(){
   togglePanel(null);
@@ -4147,6 +4166,8 @@ function updateAffection(userText){
   var delta = Math.random() < 0.75 ? 1 : 0;
   if(/喜欢|可爱|谢谢|爱你|想你|抱抱|乖|厉害|好看|漂亮/.test(userText)) delta += 1;
   try{ maybeUpdateUserStyle(state.cur.id); }catch(e){}
+  // 他说漏位置了？只抓一次
+  try{ checkWhereLeak(userText); }catch(e){}
   // 情绪跟着这一句走
   try{
     var _id = state.cur.id, _t = String(userText || "");
