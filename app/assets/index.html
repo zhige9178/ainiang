@@ -2443,6 +2443,64 @@ function aiToneHits(text){
   return out;
 }
 
+/* ====================== 图片外置（8.28.0） ====================== */
+/* 以前图片直接塞 localStorage，5 MB 存十几张就满。
+   现在先进内存，localStorage 存得下就存，存不下自动落到 IndexedDB。 */
+var IMG_MEM = {};
+
+function getImg(key){
+  if(!key) return "";
+  if(IMG_MEM[key] !== undefined) return IMG_MEM[key];
+  try{
+    var v = localStorage.getItem(key);
+    if(v !== null){ IMG_MEM[key] = v; return v; }
+  }catch(e){}
+  IMG_MEM[key] = "";        // 占位，避免反复查
+  loadImgFromBig(key);      // 异步补回来
+  return "";
+}
+
+function setImg(key, val){
+  IMG_MEM[key] = val;
+  var ok = false;
+  try{ localStorage.setItem(key, val); ok = true; }
+  catch(e){
+    // localStorage 满了，直接写 IndexedDB
+    try{
+      bigBoxInit();
+      if(BB.db){ BB.db.kv.put({ k: key, v: val }); ok = true; }
+    }catch(e2){}
+  }
+  return ok;
+}
+
+async function loadImgFromBig(key){
+  try{
+    bigBoxInit();
+    if(!BB.db) return;
+    var row = await BB.db.kv.get(key);
+    if(row && row.v){
+      IMG_MEM[key] = row.v;
+      // 补回来之后把用到这张图的条目重画一遍
+      if(typeof renderMsgs === "function"){ try{ renderMsgs(); }catch(e){} }
+    }
+  }catch(e){}
+}
+
+/* 启动时把 IndexedDB 里的图全捞进内存，免得滚动时一张张跳 */
+async function preloadImgs(){
+  try{
+    bigBoxInit();
+    if(!BB.db) return;
+    var all = await BB.db.kv.toArray();
+    var n = 0;
+    all.forEach(function(r){
+      if(r && r.k && /^img_/.test(r.k)){ IMG_MEM[r.k] = r.v; n++; }
+    });
+    if(n) console.log("图片预载入 " + n + " 张");
+  }catch(e){}
+}
+
 /* ====================== 三层记忆（8.27.0） ====================== */
 /* 只靠关键词匹配确实等于没记。
    改成三层：
@@ -3250,6 +3308,23 @@ function daysToBday(c){
   var base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   return Math.round((t - base) / 86400000);
 }
+/* 生日是不是就在这几天 */
+function bdayNear(c){
+  try{
+    var d = c && c.bday;
+    if(!d) return false;
+    var m = String(d).match(/(\d{1,2})\s*[-\/月]\s*(\d{1,2})/);
+    if(!m) return false;
+    var mm = +m[1], dd = +m[2];
+    var now = new Date();
+    for(var k = 0; k < 4; k++){
+      var t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k);
+      if(t.getMonth() + 1 === mm && t.getDate() === dd) return true;
+    }
+  }catch(e){}
+  return false;
+}
+
 function bdayLine(c){
   var b = bdayOf(c);
   if(!b){ return ""; }
@@ -4196,7 +4271,6 @@ function sysPrompt(c, lastText){
       return "【她的喜好（好感度解锁）】" + lk.map(function(x){ return x[1]; }).join("、") + "。" +
              "他聊到这些，你会明显更来劲、话变多；没解锁的部分你不知道，也别装懂。";
     })(),,
-    "【现在的时间】" + nowText() + "。你知道今天几号、星期几、现在几点。",
     "【你现在的状态】" + lifeLine(c),
     tune("stk") ? "【表情】能用的时候就在句子里插一个："
       + stickerNames().slice(0, 16).join("、")
@@ -4209,11 +4283,12 @@ function sysPrompt(c, lastText){
     (tune("mem") ? (monthLine(c.id, lastText) || "") : ""),
     "遇到「最近有什么新闻」「今天发生什么」「XX 现在怎么样了」这类问题：如果上下文里已经给了【我刚联网查到的消息】，就照那些说；没给就说「我这儿看不到最新的，你搜一下给我看」。绝不编造新闻、日期、人名和数字。",
     "【记性】他要是说了关于他自己的新情况——名字、住在哪、做什么工作、喜欢什么、讨厌什么、身体怎么样、家里人、最近在忙的事、答应你的事——你要记下来。写法：在你回复的最后另起一行，单独写一行 [[记住:他……]]，一句话讲完，不要解释这句话是什么意思。没有新情况就不写这一行。这一行不会显示给他看，是留给你自己记的。不许编他没说过的。",
-    "【你的生日】" + bdayLine(c),
-    "时间规则：他问「今天几号」「现在几点」「星期几」你要直接答出来，别装不知道；平时别主动报时。",
-    "生日规则：今天是你生日的话，你会想让他知道——提一句、撒个娇、要个小礼物、让他说句生日快乐；不是你生日，被问起就报日子和还有几天。",
-    "有人祝你生日快乐，你要真的高兴，回一句带动作的，别客套。",
-    "被问年龄就说「反正比你大」，不当小孩，也别报具体岁数。"
+    "【今天几号】" + nowText() + "。他问时间就直说，平时别主动报时。",
+    (function(){
+      var near = bdayNear(c);   // 生日当天或 3 天内
+      if(near) return "【你的生日】" + bdayLine(c) + " 今天就是/快到了——你会想让他知道，提一句、撒个娇都行。有人祝你生日快乐要真高兴，别客套。";
+      return "【你的生日】" + bdayLine(c) + " 被问起就报日子和还有几天。被问年龄就说「反正比你大」。";
+    })(),
   ];
   // 用户开的「去 AI 味」插件：把规则追加到提示词末尾
   var hc = pluginHumanConfig();
@@ -6001,6 +6076,7 @@ var chat = $("chat");
 
 function openChat(id){
   pullStats();
+  setTimeout(function(){ try{ preloadImgs(); }catch(e){} }, 1200);
   var c = CARDS.filter(function(x){ return x.id === id; })[0];
   if(!c) return;
   state.cur = c;
@@ -6045,7 +6121,7 @@ function bubble(role, text, imgKey){
   var inner = "";
   if(imgKey){
     var src = "";
-    try{ src = localStorage.getItem(imgKey) || ""; }catch(e){}
+    src = getImg(imgKey);
     if(src) inner += '<img class="photo" src="' + src + '" alt="">';
   }
   inner += renderRich(text, c ? coverOf(c) : "");
@@ -6647,7 +6723,7 @@ function buildTurns(){
   return extra.concat(state.msgs.slice(-n).map(function(m){
     if(m.role === "user" && m.img){
       var d = "";
-      try{ d = localStorage.getItem(m.img) || ""; }catch(e){}
+      d = getImg(m.img);
       if(d){
         return {role:"user", content:[
           {type:"text", text: m.content || "（看图）"},
@@ -6689,8 +6765,7 @@ if($("fileImg")) $("fileImg").onchange = function(){
   r.onload = function(){
     compressTo(String(r.result), 900, 0.72, function(d){
       var key = "img_" + Date.now();
-      try{ localStorage.setItem(key, d); }
-      catch(e){ toast("手机存不下这张图，换张小点的"); return; }
+      if(!setImg(key, d)){ toast("存不下了，建议导出一份备份后清理旧聊天"); return; }
       var txt = $("chatInput").value.trim() || "看看这个";
       $("chatInput").value = "";
       $("chatInput").style.height = "auto";
