@@ -853,6 +853,30 @@
   }
   .toast.show{opacity:1;transform:translateX(-50%)}
 </style>
+<script>
+/* 纯 ES5 体检：这段任何浏览器都能跑。用来判断内核版本和 JS 是否存活 */
+(function(){
+  var m = navigator.userAgent.match(/Chrome\/(\d+)/);
+  var v = m ? parseInt(m[1], 10) : 0;
+  var ok = {async:false, arrow:false, let:false, optional:false};
+  try{ eval("(async function(){})"); ok.async = true; }catch(e){}
+  try{ eval("var f=()=>1"); ok.arrow = true; }catch(e){}
+  try{ eval("let x=1"); ok.let = true; }catch(e){}
+  try{ eval("var a={};a?.b"); ok.optional = true; }catch(e){}
+  window.__PROBE = {chrome: v, ...ok};
+  if(!ok.async || !ok.optional || (v && v < 80)){
+    var d = document.createElement("div");
+    d.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:99999;background:#fff3f3;"
+      + "color:#a01a3a;padding:14px;font-size:13px;line-height:1.7;font-family:sans-serif";
+    d.textContent = "内核版本太低，跑不起来。\n\nChrome 内核：" + (v || "未知")
+      + "\n支持 async：" + (ok.async ? "是" : "否")
+      + "\n支持 ?.：" + (ok.optional ? "是" : "否")
+      + "\n\n请到应用商店更新「Android System WebView」和「Chrome」后再打开。";
+    d.style.whiteSpace = "pre-line";
+    document.addEventListener("DOMContentLoaded", function(){ document.body.appendChild(d); });
+  }
+})();
+</script>
 </head>
 <body>
 <div class="app" id="app">
