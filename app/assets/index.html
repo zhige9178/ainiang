@@ -561,6 +561,11 @@
   .bubble blockquote{margin:8px 0;padding-left:10px;border-left:3px solid rgba(0,0,0,.12);color:rgba(0,0,0,.55)}
   .bubble h1,.bubble h2,.bubble h3{font-size:.9375rem;margin:10px 0 6px;font-weight:700}
 
+  /* ---------- 设置分组 ---------- */
+  .sg-title{font-size:.6875rem;color:var(--sub);font-weight:600;letter-spacing:.4px;
+    margin:18px 4px 8px;text-transform:none}
+  .sg-title:first-child{margin-top:4px}
+
   /* ---------- 日期选择 ---------- */
   .date-row{display:flex;align-items:center;gap:6px;margin-bottom:14px}
   .date-sel{flex:1;height:46px;border-radius:13px;border:1px solid var(--line);
@@ -653,6 +658,8 @@
   .sheet{
     position:absolute;top:0;right:0;bottom:0;left:0;z-index:150;background:var(--bg);
     opacity:0;pointer-events:none;transition:opacity .12s linear;
+    /* 关着的时候不参与布局和绘制，首屏能省下不少活 */
+    content-visibility:auto;contain-intrinsic-size:auto 600px;
     display:flex;flex-direction:column;overflow:hidden;
   }
   .sheet.open{opacity:1;pointer-events:auto}
@@ -1482,21 +1489,26 @@
       <h2>设置</h2>
     </div>
     <div class="sheet-body">
+      <div class="sg-title">常用</div>
+      <div class="setting-item" data-open="apiSheet"><div class="si-icon">🔑</div><div class="si-body"><div class="si-title">AI 接口</div><div class="si-sub">地址、Key、模型、上下文条数</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="myPersonaSheet"><div class="si-icon">🙋</div><div class="si-body"><div class="si-title">我的人设</div><div class="si-sub">你和所有 AI 娘聊天的默认身份</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="fontSheet"><div class="si-icon">🔤</div><div class="si-body"><div class="si-title">外观与字体</div><div class="si-sub">主题、字体、字号</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="apiSheet"><div class="si-icon">🔑</div><div class="si-body"><div class="si-title">AI 接口</div><div class="si-sub">地址、Key、模型、上下文条数</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="visionSheet"><div class="si-icon">🖼️</div><div class="si-body"><div class="si-title">看图（视觉模型）</div><div class="si-sub">能看图的模型，可加多个</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="voiceSheet"><div class="si-icon">🔊</div><div class="si-body"><div class="si-title">语音朗读</div><div class="si-sub">让她出声，音色在聊天里调</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="tuneSheet"><div class="si-icon">🎛️</div><div class="si-body"><div class="si-title">玩法开关</div><div class="si-sub">拟人化、记忆、摘要、位置察觉</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="dataSheet"><div class="si-icon">💾</div><div class="si-body"><div class="si-title">数据</div><div class="si-sub">备份、换手机、清空</div></div><div class="si-arrow">›</div></div>
 
-      <div class="setting-item" data-open="webSheet"><div class="si-icon">🌐</div><div class="si-body"><div class="si-title">联网</div><div class="si-sub">查最新消息</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" id="storageItem"><div class="si-icon">💾</div><div class="si-body"><div class="si-title">存储与用量</div><div class="si-sub" id="storageSub">看看占了多少</div></div><div class="si-arrow">›</div></div>
+      <div class="sg-title">玩法</div>
+      <div class="setting-item" data-open="tuneSheet"><div class="si-icon">🎛️</div><div class="si-body"><div class="si-title">玩法开关</div><div class="si-sub">拟人化、记忆、摘要、位置察觉</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="stkSheet"><div class="si-icon">😊</div><div class="si-body"><div class="si-title">表情包</div><div class="si-sub">她聊天时会用，可以自己加图</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="pluginSheet"><div class="si-icon">🧩</div><div class="si-body"><div class="si-title">插件</div><div class="si-sub">自己做的记忆规则、去 AI 味文件</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="helpSheet"><div class="si-icon">❓</div><div class="si-body"><div class="si-title">帮助</div><div class="si-sub">新手引导、存档同步、免责声明</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="aboutSheet"><div class="si-icon">ℹ️</div><div class="si-body"><div class="si-title">关于</div><div class="si-sub">版本与版权</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="balanceSheet"><div class="si-icon">💰</div><div class="si-body"><div class="si-title">账户余额</div><div class="si-sub">查接口还剩多少钱</div></div><div class="si-arrow">›</div></div>
+
+      <div class="sg-title">数据与扩展</div>
+      <div class="setting-item" data-open="dataSheet"><div class="si-icon">📦</div><div class="si-body"><div class="si-title">备份与恢复</div><div class="si-sub">换手机、导出、清空</div></div><div class="si-arrow">›</div></div>
+      <div class="setting-item" id="storageItem"><div class="si-icon">💾</div><div class="si-body"><div class="si-title">存储与用量</div><div class="si-sub" id="storageSub">看看占了多少</div></div><div class="si-arrow">›</div></div>
+      <div class="setting-item" data-open="visionSheet"><div class="si-icon">🖼️</div><div class="si-body"><div class="si-title">看图模型</div><div class="si-sub">能看图的接口，可加多个</div></div><div class="si-arrow">›</div></div>
+      <div class="setting-item" data-open="webSheet"><div class="si-icon">🌐</div><div class="si-body"><div class="si-title">联网搜索</div><div class="si-sub">查最新消息</div></div><div class="si-arrow">›</div></div>
+
+      <div class="sg-title">其他</div>
+      <div class="setting-item" data-open="helpSheet"><div class="si-icon">❓</div><div class="si-body"><div class="si-title">帮助与关于</div><div class="si-sub">新手引导、版本、免责声明</div></div><div class="si-arrow">›</div></div>
+    </div>
     </div>
   </div>
   <div class="sheet" id="apiSheet">
@@ -1514,6 +1526,7 @@
         <p class="hint" style="margin-top:6px">范围 6–60，默认 18。越大她记得越久，但对接口压力也越大、越费 token。60 是安全上限。</p>
         <button class="primary" id="apiSave">保存接口</button>
         <p class="hint">点上面的按钮会帮你把地址和模型填好，你只要贴上 Key 再保存。<br><br><b>没 Key 时</b>走 Pollinations 免费通道，现在只剩一个模型，慢而且经常排队；想聊得顺，去注册一个智谱的 Key（免费）。<br><br><b>填一次就够</b>：这里的 Key 所有 20 位角色、群聊都通用，不用每个角色单独填。</p>
+      <div class="setting-item" data-open="balanceSheet" style="margin-top:16px"><div class="si-icon">💰</div><div class="si-body"><div class="si-title">查接口余额</div><div class="si-sub">看看这个 key 还剩多少钱</div></div><div class="si-arrow">›</div></div>
     </div>
   </div>
   <div class="sheet" id="visionSheet">
@@ -3221,7 +3234,7 @@ function coverOf(c){
 function cardHTML(c){
   var src = coverOf(c);
   var img = src
-    ? '<img src="' + src + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">'
+    ? '<img src="' + src + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">'
     : '<div class="none">' + (c.title || "?").slice(0,1) + '</div>';
   var tag = (c.tags && c.tags[0]) || "角色";
   return '<article class="card" data-id="' + c.id + '">' +
