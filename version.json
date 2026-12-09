@@ -1,11 +1,11 @@
 {
-  "version": "8.22.4",
-  "note": "更新版本不再动任何用户数据，金额原样保留；玩法开关在设置页里直接能看见",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.4/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.4/AIniang.apk",
+  "version": "8.22.5",
+  "note": "修好玩法开关点开看不见的问题：它原来在设置页前面，被设置页盖住了，现在挪到后面；二级页面恢复，开关不摆在设置页上了",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.5/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.5/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.4/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.4/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.5/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.5/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "IqXkxTSgSIajXLfJKTxj4vKYL4oI15Q/XFtKWFBsZYnjwgVf/l/1SoXS7nWJ3cipS4Gp1BhmBOAmO3NUcwD4XZVvLgsCcyQaZheVSDGrCrGXYPSLDyya63wrMLgVSBRAxUOvvuf+ArvjEdXclzYAgKhJWs/tbOhwDnmkn+5N+qwzOxZ7rlbGMuWEvC+7He5XVHdLDjbH0CJbp2OFDudjlnaDVjxHu8O57JhgiHxAp22NsE/iW+sgFESluq8Sn7uagAcaKu+qsGTUOyd0Mzzv3RDXjKOzP2SRkezhfSV03xbcwXiKKZ84nmMEZ/8M2qwHx85KLZyxPpEIkdvb9zoPxw=="
+  "sig": "m5O86PNC/AQahIakrjyvEt3BATu2obb1tHiYvwXluV2O+njphbdTpLFBfJpKezswPO93vbWRsO5gU78o26PvAK+R89hSqTDAoo2L6XJLqaDfiFg/3KOSTfKkqnIYFbACkB/sw2YSBqJ717c+AGrXIAs6sxt/FPvd/344+AiQVMcEW/ZpOsC1uAWlQPlb+afExJdQKnqwEUzMj/4T0bGG4zBeLBdJKEUjHBTeRODDy7cBMIqT1VhlZMDwQGuUzevs7SGDEPPPuGmJstQROEFzhOsKshF0e7kuyEWNirK4zoYzvinAcwgVGc4Vtu1lhPWjYAUYbCQfTzzWcULRHf8g4w=="
 }
