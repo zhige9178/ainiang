@@ -383,6 +383,33 @@ public class MainActivity extends Activity {
     }
 
     public class AppInfo {
+        /** 存文件到公共「下载」目录。WebView 里的 a.download 不生效，得走这里 */
+        @JavascriptInterface
+        public String saveToDownloads(String fileName, String base64) {
+            try {
+                byte[] data = Base64.decode(base64, Base64.DEFAULT);
+                if (data.length == 0) return "";
+                if (fileName == null || fileName.trim().length() == 0) {
+                    fileName = "AI娘-" + System.currentTimeMillis();
+                }
+                // 去掉可能带路径的字符，防止写到别处
+                fileName = fileName.replaceAll("[\\\\/:*?\"<>|]", "_");
+
+                java.io.File dir = android.os.Environment.getExternalStoragePublicDirectory(
+                        android.os.Environment.DIRECTORY_DOWNLOADS);
+                if (dir == null) return "";
+                if (!dir.exists()) dir.mkdirs();
+                java.io.File out = new java.io.File(dir, fileName);
+                java.io.FileOutputStream fos = new java.io.FileOutputStream(out);
+                fos.write(data);
+                fos.flush();
+                fos.close();
+                return fileName;   // 存成功把最终文件名给前端
+            } catch (Exception e) {
+                return "";
+            }
+        }
+
         /** 解 zip：把里面的文本文件全部读出来，返回 {文件名: 内容} 的 JSON */
         @JavascriptInterface
         public String unzipToJson(String b64) {
