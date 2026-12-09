@@ -2335,6 +2335,58 @@ if($("ppRed")) $("ppRed").addEventListener("click", function(){
   openRedPacket();
 });
 
+/* ====================== 查梗（8.24.0） ====================== */
+/* cnmeme.wiki 的公开接口：按 slug 直接查一条。
+   只在用户明显在问梗的时候查，不主动打扰。 */
+var MEME_API = "https://cnmeme.wiki/api/v1/public/memes/";
+var _memeCache = {};
+
+/* 从这句话里猜他想查什么梗 */
+function extractMemeWord(text){
+  var t = String(text || "");
+  if(!t || t.length > 200) return "";
+  var m;
+  // 「X 是什么梗」「X 什么意思」
+  // 先去掉句尾的语气，再抓；否则「绝绝子是什么意思」会把「是」也吃进去
+  m = t.match(/([^\s，。！？、,.!?"「」『』]{2,14}?)\s*(是什么意思|是什么梗|是啥意思|啥意思|什么意思|什么梗|怎么来的|哪来的)/);
+  if(m) return m[1];
+  // 「X」引号里的词
+  m = t.match(/[「"『']([^」"』']{2,14})[」"』']/);
+  if(m) return m[1];
+  // 单独一行问一个词
+  if(t.trim().length <= 12 && /^(这是|那个|这个)?/.test(t) && t.indexOf("?") >= 0) return "";
+  return "";
+}
+
+/* 查一条梗，返回 {title, summary, tags} 或 null */
+async function lookupMeme(word){
+  if(!word) return null;
+  if(_memeCache[word] !== undefined) return _memeCache[word];
+  try{
+    var raw = await fetchText(MEME_API + encodeURIComponent(word));
+    var j = JSON.parse(raw);
+    if(j && j.item && j.item.summary){
+      var r = {
+        title: String(j.item.title || word).slice(0, 30),
+        summary: String(j.item.summary).slice(0, 400),
+        tags: (j.item.tags || []).slice(0, 4).join("、")
+      };
+      _memeCache[word] = r;
+      return r;
+    }
+  }catch(e){}
+  _memeCache[word] = null;
+  return null;
+}
+
+/* 查到了就拼一行提示词；查不到返回空 */
+function memeHintLine(word, info){
+  if(!info) return "";
+  return "【他要问的这个梗，你先知道一下】「" + info.title + "」——" + info.summary
+    + (info.tags ? "（标签：" + info.tags + "）" : "")
+    + "\n知道意思就够了，别把这段解释照念一遍，用你平时的说话方式接。";
+}
+
 /* ====================== 输入栏（8.21.0） ====================== */
 /* 微信那套：表情面板、加号面板、发送按钮亮灭、输入框自动长高 */
 function togglePanel(which){
@@ -3913,6 +3965,7 @@ function sysPrompt(c, lastText){
       + "。写法是 [表情:名字]，一句最多一个，别每句都加，也别连着发。"
       + "心情到了才用，不是语气助词。" : "",
     (birthdayLine() || ""),
+    (window.__memeBlock || ""),
     "遇到「最近有什么新闻」「今天发生什么」「XX 现在怎么样了」这类问题：如果上下文里已经给了【我刚联网查到的消息】，就照那些说；没给就说「我这儿看不到最新的，你搜一下给我看」。绝不编造新闻、日期、人名和数字。",
     "【记性】他要是说了关于他自己的新情况——名字、住在哪、做什么工作、喜欢什么、讨厌什么、身体怎么样、家里人、最近在忙的事、答应你的事——你要记下来。写法：在你回复的最后另起一行，单独写一行 [[记住:他……]]，一句话讲完，不要解释这句话是什么意思。没有新情况就不写这一行。这一行不会显示给他看，是留给你自己记的。不许编他没说过的。",
     "【你的生日】" + bdayLine(c),
@@ -6445,6 +6498,17 @@ async function send(text, imgKey){
   var t = typing();
   var tStart = Date.now();
   bumpMomentum(state.cur.id);
+
+  // 他像是在问梗？先查好再让模型接，别让它硬猜
+  window.__memeBlock = "";
+  try{
+    var _mw = extractMemeWord(text);
+    if(_mw){
+      var _mi = await lookupMeme(_mw);
+      if(_mi) window.__memeBlock = memeHintLine(_mw, _mi);
+    }
+  }catch(e){}
+
   var newsBlock = "";
   try{
     var lvl = needSearch(text);
