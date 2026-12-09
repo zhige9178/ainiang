@@ -1,11 +1,11 @@
 {
-  "version": "8.20.0",
-  "note": "聊天页顶栏六个按钮收成一个「⋮」，点开进「聊天信息」整页：好感度、世界书、编辑角色、查找记录、导出长图、导出记录、换背景、清空记录",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.20.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.20.0/AIniang.apk",
+  "version": "8.20.1",
+  "note": "修复「⋮」点了没反应：聊天信息页的 HTML 和样式上一版没插进去，这次补全了",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.20.1/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.20.1/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.20.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.20.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.20.1/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.20.1/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "O/U0J5GBH2em4+QUFaKdNSdvnh2pQX9apmaL1YyoeVuSOWtmro+hl7m8ujoVnoF97PDG8FAEHwLuLlozHfU9uqxDVo7d6ThQ+dV74Daab5J/Hb8RP8ywlAhb4nSBYr7s+LWYBzdMqtTxf03MtqbqWTovGeb9NIA7hvbmfjpFqhqwMWNcxnYf6K90+beNabHBr34HfuveknF4UwCOk6QdURA95c5KYoLXRTcfcTVfJq9j0u9XUOnxxnbP2WaUTHk4T6hM8KA7OsTOy73o03slUJpa3CsYE9H4PecLlqvVNy0QAO4pTVlcAsUGyDTV6qgWPKTKPzX99iIb9v5fU5egsw=="
+  "sig": "I7GcRCkXF4ClkP++Jr15X9xeT0rkS+6cMf9HD0rOWG4ivPOwCoWbQsIqlyfbrNZzSA+TasKvccYVQIhdZta8Rv+k/aXjAcBrBgd4sp6b31wtV7rIj7q6ivs24TcpKS5VsCsZcQNR0X8h2McqFzvQryxyVVLUxpDJ+wnxGiUnTQXZRL3AkvjcwJaTjsd/vgonxohBL3c9AN7/zibjZh+KlEjeopBvdmhvlj09jghFU17De8fgOFwEn+Dhb2iT/bjWb1LXGj5ANkPbPZQ4DlHz9bfo0AUyrpWYSO87E/zF45OtWXi9Nmpfuo3cHWckUs9y9APrsHTTTtC3Hdx56zk49g=="
 }
