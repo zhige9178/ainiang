@@ -868,12 +868,12 @@
     </header>
     <div class="scroll">
       <div class="hero">
-        <h1>今天想和<br>哪位 AI 娘聊天？</h1>
-        <p>20 位 AI 娘，各有各的性格</p>
+        <h1 data-en="Who do you want to talk to today?">今天想和<br>哪位 AI 娘聊天？</h1>
+        <p data-en="20 characters, each with her own personality">20 位 AI 娘，各有各的性格</p>
       </div>
       <div class="search">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="searchInput" placeholder="搜角色、标签">
+        <input id="searchInput" data-en-ph="Search characters or tags" placeholder="搜角色、标签">
       </div>
       <div class="cards" id="cards"></div>
     </div>
@@ -885,7 +885,7 @@
     <div class="scroll">
       <div class="setting-item" data-open="settingsSheet" style="margin-top:8px">
         <div class="si-icon">⚙️</div>
-        <div class="si-body"><div class="si-title">设置</div><div class="si-sub">接口、字体、语音、数据、联网、帮助</div></div>
+        <div class="si-body"><div class="si-title">设置</div><div class="si-sub" data-en="API, font, voice, data, web, help">接口、字体、语音、数据、联网、帮助</div></div>
         <div class="si-arrow">›</div>
       </div>
       <div class="setting-item" data-open="balanceSheet">
@@ -893,7 +893,7 @@
         <div class="si-body"><div class="si-title">账户余额</div><div class="si-sub">查接口还剩多少钱</div></div>
         <div class="si-arrow">›</div>
       </div>
-      <p class="hint" style="text-align:center;margin-top:24px">AI娘聊天 · 数据只存在这台手机</p>
+      <p class="hint" style="text-align:center;margin-top:24px"><span data-en="AI Waifus · everything stays on this phone">AI娘聊天 · 数据只存在这台手机</span></p>
     </div>
   </section>
 
@@ -909,8 +909,8 @@
     </header>
     <div class="scroll">
       <div class="hero" style="padding-top:12px">
-        <h1 style="font-size:1.375rem">把她们拉进<br>同一个群</h1>
-        <p>几个 AI 娘一起聊，会记得你私聊说过的话</p>
+        <h1 style="font-size:1.375rem"><span data-en="Put them all">把她们拉进<br>同一个群</span></h1>
+        <p><p data-en="Several of them at once — they remember what you told them privately">几个 AI 娘一起聊，会记得你私聊说过的话</p></p>
       </div>
       <div id="groupList" style="padding:0 16px 20px"></div>
     </div>
@@ -1755,7 +1755,7 @@
   <div class="sheet" id="balanceSheet">
     <div class="sheet-head">
       <button class="back" data-close="balanceSheet"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button>
-      <h2>账户余额</h2>
+      <h2 data-en="Balance">账户余额</h2>
     </div>
     <div class="sheet-body">
         <div class="balance-row">
@@ -2489,6 +2489,15 @@ function setLang(v){
 
 /* 界面文案表。键是中文原文，值是英文。 */
 var EN_MAP = {
+  "首页":"Home", "群聊":"Group Chat", "我的":"Me", "AI":"AI",
+  "把她们拉进\n同一个群":"Put them all in one room",
+  "先创建一个群":"Create a group first",
+  "还没有群":"No groups yet",
+  "点右上角加号，选两个以上角色":"Tap + and pick two or more",
+  "账户余额":"Balance", "查询":"Refresh", "更新于":"Updated",
+  "接口、字体、语音、数据、联网、帮助":"API, font, voice, data, web, help",
+  "查接口还剩多少钱":"How much credit is left",
+  "AI娘聊天 · 数据只存在这台手机":"AI Waifus · everything stays on this phone",
   "设置":"Settings", "常用":"General", "玩法":"Play", "数据与扩展":"Data", "其他":"Other",
   "AI 接口":"AI API", "我的人设":"My Persona", "外观与字体":"Look & Font",
   "语音朗读":"Voice", "玩法开关":"Toggles", "表情包":"Stickers", "插件":"Plugins",
@@ -2535,27 +2544,58 @@ var EN_MAP = {
 
 /* 把界面上写死的中文换成英文；中文模式还原备份里的原文 */
 function applyLang(){
+  var sel = "[data-orig],.si-title,.si-sub,.sg-title,h1,h2,h3,p,.guide-title,"
+          + ".guide-desc,.guide-next,.guide-skip,.brand,.tab,.ghost-btn,.btn-primary,"
+          + ".sub-label,.vrow span,.hint,.empty,.card-title,.gname2,.dm,.lsk,.tip,"
+          + ".field-label,.sec-t,.exp-item,.ci-row,.label,.tune-row b,.tune-row span";
+
   if(!isEN()){
-    // 还原
     document.querySelectorAll("[data-orig]").forEach(function(el){
-      el.textContent = el.getAttribute("data-orig");
+      if(el.hasAttribute("data-orig-html")) el.innerHTML = el.getAttribute("data-orig");
+      else el.textContent = el.getAttribute("data-orig");
       el.removeAttribute("data-orig");
+      el.removeAttribute("data-orig-html");
+    });
+    document.querySelectorAll("[data-en-ph]").forEach(function(el){
+      el.placeholder = el.getAttribute("data-orig-ph") || el.getAttribute("placeholder");
+      el.removeAttribute("data-orig-ph");
     });
     document.documentElement.lang = "zh-CN";
     return;
   }
+
   document.documentElement.lang = "en";
-  document.querySelectorAll(".si-title,.si-sub,.sg-title,h2,.guide-title,.guide-next,.guide-skip").forEach(function(el){
+
+  // 1) 带 data-en 的优先（这些是结构复杂的，比如首页大标题）
+  document.querySelectorAll("[data-en]").forEach(function(el){
+    if(!el.hasAttribute("data-orig")){
+      el.setAttribute("data-orig", el.innerHTML);
+      el.setAttribute("data-orig-html", "1");
+    }
+    el.innerHTML = el.getAttribute("data-en");
+  });
+
+  // 2) 查表替换
+  document.querySelectorAll(sel).forEach(function(el){
+    if(el.hasAttribute("data-en")) return;      // 上面处理过了
+    if(el.closest("#chatBody")) return;         // 不碰聊天内容
     var txt = el.textContent.trim();
+    if(!txt || txt.length > 40) return;
     if(EN_MAP[txt]){
       if(!el.hasAttribute("data-orig")) el.setAttribute("data-orig", el.textContent);
       el.textContent = EN_MAP[txt];
     }
   });
-  // 输入框占位符
+
+  // 3) 占位符
+  document.querySelectorAll("[data-en-ph]").forEach(function(el){
+    if(!el.hasAttribute("data-orig-ph")) el.setAttribute("data-orig-ph", el.getAttribute("placeholder"));
+    el.placeholder = el.getAttribute("data-en-ph");
+  });
   var ta = $("chatInput");
-  if(ta && ta.placeholder === "说点什么…") ta.placeholder = "Say something…";
-  if(ta && ta.placeholder === "她暂时不想说话") ta.placeholder = "She's not talking right now";
+  if(ta) ta.placeholder = "Say something…";
+  var si = $("searchInput");
+  if(si) si.placeholder = "Search characters or tags";
 }
 
 /* 引导内容：中英各一套 */
@@ -3874,6 +3914,7 @@ async function queryBalance(){
       var r = parseBalance(tries[i].kind, j);
       if(r){
         num.innerHTML = r.amount + '<span>' + r.unit + '</span>';
+        hint.setAttribute("data-en", "Updated");
         hint.textContent = "更新于 " + new Date().toLocaleTimeString();
         return;
       }
