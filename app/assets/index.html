@@ -1424,6 +1424,7 @@
       </div>
       <div class="ci-group">
         <div class="ci-row" id="ciAff"><span>好感度</span><span class="ci-val" id="ciAffVal">—</span></div>
+        <div class="ci-row" id="ciStar"><span>记忆星图</span><span class="ci-val" id="ciStarNum">—</span></div>
         <div class="ci-row" id="ciLore"><span>世界书 / 人设</span><span class="ci-arrow">›</span></div>
         <div class="ci-row" id="ciEdit"><span>编辑角色</span><span class="ci-arrow">›</span></div>
       </div>
@@ -2045,6 +2046,10 @@ function openChatInfo(){
   if($("ciSub")) $("ciSub").textContent = (dispNick(c) ? dispNick(c) + " · " : "") + (c.author || "");
   var a = getAff(c.id);
   if($("ciAffVal")) $("ciAffVal").textContent = a + " · " + affTier(a).t;
+  try{
+    var _mn = memNorm(getMem(c.id)).length;
+    if($("ciStarNum")) $("ciStarNum").textContent = _mn + " 颗记忆";
+  }catch(e){}
   if($("chatInfoSheet")) $("chatInfoSheet").classList.add("open");
 }
 
@@ -2055,14 +2060,17 @@ if($("ciAff")) $("ciAff").addEventListener("click", function(){
   $("chatInfoSheet").classList.remove("open");
   openSide();
 });
+if($("ciStar")) $("ciStar").addEventListener("click", function(){
+  $("chatInfoSheet").classList.remove("open");
+  setTimeout(function(){ try{ openStarMap(); }catch(e){ toast("打不开星图"); } }, 80);
+});
 if($("ciLore")) $("ciLore").addEventListener("click", function(){
   $("chatInfoSheet").classList.remove("open");
-  if($("loreBtn")) $("loreBtn").click();
-  else if(typeof openLoreSheet === "function") openLoreSheet();
+  setTimeout(function(){ try{ openLoreSheet(); }catch(e){ toast("打不开世界书"); } }, 60);
 });
 if($("ciEdit")) $("ciEdit").addEventListener("click", function(){
   $("chatInfoSheet").classList.remove("open");
-  if($("coverBtn")) $("coverBtn").click();
+  setTimeout(function(){ try{ openCoverSheet(); }catch(e){ toast("打不开编辑页"); } }, 60);
 });
 if($("ciSearch")) $("ciSearch").addEventListener("click", function(){
   $("chatInfoSheet").classList.remove("open");
@@ -2075,11 +2083,26 @@ if($("ciShot")) $("ciShot").addEventListener("click", function(){
 });
 if($("ciExport")) $("ciExport").addEventListener("click", function(){
   $("chatInfoSheet").classList.remove("open");
-  if($("exportBtn")) $("exportBtn").click();
+  setTimeout(function(){
+    try{
+      var c = state.cur;
+      var lines = state.msgs.map(function(m){
+        var who = m.role === "user" ? "我" : dispName(c);
+        return who + "：" + String(m.content || "");
+      });
+      var blob = new Blob([lines.join("\n")], {type: "text/plain;charset=utf-8"});
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "AI娘-" + dispName(c) + "-" + Date.now() + ".txt";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      toast("导出好了");
+    }catch(e){ toast("导出失败"); }
+  }, 60);
 });
 if($("ciBg")) $("ciBg").addEventListener("click", function(){
   $("chatInfoSheet").classList.remove("open");
-  if($("coverBtn")) $("coverBtn").click();
+  setTimeout(function(){ try{ openCoverSheet(); }catch(e){} }, 60);
 });
 if($("ciClear")) $("ciClear").addEventListener("click", function(){
   askConfirm("清空和「" + dispName(state.cur) + "」的全部聊天记录？",
@@ -3465,14 +3488,15 @@ function sysPrompt(c, lastText){
 }
 
 var loreSheet = $("loreSheet");
-if($("loreBtn")) $("loreBtn").addEventListener("click", function(){
+function openLoreSheet(){
   if(!state.cur) return;
   var l = getLore(state.cur.id);
   $("loreTitle").textContent = state.cur.author + " · 世界书 / 人设";
   $("loreWorld").value = l.world;
   $("loreMe").value = l.me;
   loreSheet.classList.add("open");
-});
+}
+if($("loreBtn")) $("loreBtn").addEventListener("click", openLoreSheet);
 $("loreBack").addEventListener("click", function(){ loreSheet.classList.remove("open"); });
 $("loreSave").addEventListener("click", function(){
   if(!state.cur) return;
@@ -6488,7 +6512,7 @@ function compressImg(dataUrl, cb){
 var coverSheet = $("coverSheet");
 var pendingCover = "";
 
-if($("coverBtn")) $("coverBtn").addEventListener("click", function(){
+function openCoverSheet(){
   if(!state.cur) return;
   $("coverTitle").textContent = "编辑 " + (dispName(state.cur) || "角色");
   $("coverUrl").value = localStorage.getItem("cover_" + state.cur.id) || "";
@@ -6501,8 +6525,9 @@ if($("coverBtn")) $("coverBtn").addEventListener("click", function(){
   pendingCover = "";
   $("coverPreview").innerHTML = "";
   coverSheet.classList.add("open");
-  auditExistingPersona(state.cur);
-});
+  if(typeof auditExistingPersona === "function") auditExistingPersona(state.cur);
+}
+if($("coverBtn")) $("coverBtn").addEventListener("click", openCoverSheet);
 
 /* 打开编辑页时顺手查一下这个人设有没有踩线——以前存进去的也查 */
 var _audited = {};
