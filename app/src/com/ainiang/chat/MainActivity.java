@@ -534,7 +534,8 @@ public class MainActivity extends Activity {
             "cdn.statically.io",
             "gh-proxy.com",
             "cn.bing.com",
-            "www.sogou.com"
+            "www.sogou.com",
+            "cnmeme.wiki"
     };
 
     private boolean hostAllowed(String url) {
