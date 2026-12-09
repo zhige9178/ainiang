@@ -2443,6 +2443,131 @@ function aiToneHits(text){
   return out;
 }
 
+/* ====================== 三层记忆（8.27.0） ====================== */
+/* 只靠关键词匹配确实等于没记。
+   改成三层：
+     L3 人物档案  一直挂在提示词里，不用检索
+     L2 按月摘要  提到那个月才带
+     L1 原文事实  关键词命中才带
+   用户看得见的那层是 L3——她「一直记得你是谁」。 */
+
+function profileKey(id){ return "profile_" + id; }
+function getProfile(id){
+  try{ return localStorage.getItem(profileKey(id)) || ""; }catch(e){ return ""; }
+}
+function saveProfile(id, text){
+  try{ localStorage.setItem(profileKey(id), String(text || "").slice(0, 600)); }catch(e){}
+}
+
+function monthKey(id){ return "months_" + id; }
+function getMonths(id){
+  try{ return JSON.parse(localStorage.getItem(monthKey(id)) || "{}"); }catch(e){ return {}; }
+}
+function saveMonths(id, obj){
+  try{ localStorage.setItem(monthKey(id), JSON.stringify(obj)); }catch(e){}
+}
+
+/* 每月归档：把这个月记下来的事压成一句话 */
+function archiveMonth(id){
+  var mems = memNorm(getMem(id));
+  if(!mems.length) return;
+  var buckets = {};
+  mems.forEach(function(m){
+    var d = new Date(m.t || Date.now());
+    var k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+    if(!buckets[k]) buckets[k] = [];
+    buckets[k].push(String(m.text).slice(0, 20));
+  });
+  var months = getMonths(id);
+  var cur = new Date();
+  var curKey = cur.getFullYear() + "-" + String(cur.getMonth() + 1).padStart(2, "0");
+  Object.keys(buckets).forEach(function(k){
+    if(k === curKey) return;   // 当月不封存，还在长
+    months[k] = buckets[k].slice(0, 8).join("、");
+  });
+  saveMonths(id, months);
+}
+
+/* L3 人物档案：攒够记忆就让模型重写一遍「他是个什么人」 */
+async function refreshProfile(id){
+  var mems = memNorm(getMem(id));
+  if(mems.length < 6) return;
+  var last = parseInt(localStorage.getItem("profile_at_" + id) || "0", 10);
+  if(Date.now() - last < 6 * 3600 * 1000) return;   // 6 小时才重写一次
+
+  var facts = mems.slice(-24).map(function(m){ return "- " + m.text; }).join("\n");
+  var months = getMonths(id);
+  var monthTxt = Object.keys(months).sort().slice(-3).map(function(k){
+    return k + "：" + months[k];
+  }).join("\n");
+
+  var prompt = "把下面这些关于一个人的零散事实，写成一段 120 字以内的第三人称小传。\n"
+    + "只写你知道的，不要编，不要评价，不要用 Markdown。\n"
+    + "写成「他是个…，住在…，最近在…」这种平实的叙述。\n\n"
+    + "事实：\n" + facts + (monthTxt ? "\n\n月份脉络：\n" + monthTxt : "");
+
+  try{
+    var out = await callAI([
+      {role: "system", content: "你是整理笔记的助手，只输出那段小传本身，不要多余的话。"},
+      {role: "user", content: prompt}
+    ]);
+    var txt = String(out || "").trim();
+    if(txt && txt.length >= 20){
+      saveProfile(id, txt);
+      localStorage.setItem("profile_at_" + id, String(Date.now()));
+    }
+  }catch(e){}
+}
+
+/* 提示词里带上的那一段 */
+function profileLine(id){
+  var p = getProfile(id);
+  if(!p) return "";
+  return "【你认识的这个人】\n" + p + "\n（这些是你自己记下来的，不用重新问他。）";
+}
+
+/* 提到某个月，就把那个月的脉络带出来 */
+function monthLine(id, text){
+  var t = String(text || "");
+  var months = getMonths(id);
+  var keys = Object.keys(months).sort().reverse();
+  if(!keys.length) return "";
+  var hit = null;
+  // 数字月份，或「上个月」「三月」这种说法
+  keys.forEach(function(k){
+    var mm = k.split("-")[1];
+    if(t.indexOf(mm + "月") >= 0 || t.indexOf(k) >= 0) hit = k;
+  });
+  if(!hit){
+    var m = t.match(/(\d{1,2})月/);
+    if(m){
+      var want = String(parseInt(m[1], 10)).padStart(2, "0");
+      keys.forEach(function(k){ if(k.endsWith("-" + want)) hit = k; });
+    }
+  }
+  if(!hit) return "";
+  return "【你们聊过的 " + hit + "】" + months[hit];
+}
+
+/* ====================== 人设锚（8.27.0） ====================== */
+/* 聊久了模型会把人设冲淡，说话变回客服腔。
+   解法不是把提示词写得更长，是在「最近位置」再提一次。
+   放在历史末尾，权重最高。 */
+function personaAnchor(c){
+  if(!c) return "";
+  var name = dispName(c) || c.title || "她";
+  // VOICE 里存的是一整段说话指纹，直接截最关键的前一段
+  var v = (typeof VOICE !== "undefined" && VOICE[c.id]) || "";
+  var vShort = String(v).split(/[。；]/).slice(0, 3).join("。");
+  if(vShort) vShort += "。";
+  var bits = ["你是" + name + "。"];
+  if(vShort) bits.push(vShort);
+  bits.push("");
+  bits.push("别说教，不要总结，不要用「总之」「不是…而是」这类句式，");
+  bits.push("不要用「你觉得呢」收尾。直接就是她本人在说话。");
+  return "【提醒你自己是谁】\n" + bits.join("\n");
+}
+
 /* ====================== 查梗（8.24.0） ====================== */
 /* cnmeme.wiki 的公开接口：按 slug 直接查一条。
    只在用户明显在问梗的时候查，不主动打扰。 */
@@ -4080,6 +4205,8 @@ function sysPrompt(c, lastText){
     (birthdayLine() || ""),
     (window.__memeBlock || ""),
     (tune("promise") ? (promiseLine(c.id) || "") : ""),
+    (tune("mem") ? (profileLine(c.id) || "") : ""),
+    (tune("mem") ? (monthLine(c.id, lastText) || "") : ""),
     "遇到「最近有什么新闻」「今天发生什么」「XX 现在怎么样了」这类问题：如果上下文里已经给了【我刚联网查到的消息】，就照那些说；没给就说「我这儿看不到最新的，你搜一下给我看」。绝不编造新闻、日期、人名和数字。",
     "【记性】他要是说了关于他自己的新情况——名字、住在哪、做什么工作、喜欢什么、讨厌什么、身体怎么样、家里人、最近在忙的事、答应你的事——你要记下来。写法：在你回复的最后另起一行，单独写一行 [[记住:他……]]，一句话讲完，不要解释这句话是什么意思。没有新情况就不写这一行。这一行不会显示给他看，是留给你自己记的。不许编他没说过的。",
     "【你的生日】" + bdayLine(c),
@@ -6505,6 +6632,18 @@ function buildTurns(){
       if(brief) extra.push({role: "system", content: "【更早的对话（大意）】" + brief});
     }
   }
+  // ① 人设锚：对话拉到一定长度后，模型会把人设忘掉，
+  // 所以每隔几轮在最末尾（权重最高的位置）重新提醒一次她是谁。
+  var turns = state.msgs.length;
+  if(state.cur && turns >= 16 && turns % 5 === 0){
+    var anchor = personaAnchor(state.cur);
+    if(anchor) extra.push({role: "system", content: anchor});
+  }
+  // ③ 上一轮被检测出 AI 腔，这一轮加重人设
+  if(window.__aiToneFix){
+    extra.push({role: "system", content: window.__aiToneFix});
+    window.__aiToneFix = "";
+  }
   return extra.concat(state.msgs.slice(-n).map(function(m){
     if(m.role === "user" && m.img){
       var d = "";
@@ -6759,6 +6898,23 @@ async function send(text, imgKey){
       var smells = aiSmellHits(reply);
       if(smells.length) toast("这句有点 AI 味：" + smells.slice(0,2).join("、") + "（可以在插件里调）");
     }catch(e){}
+    // 记忆维护：月度归档 + 定期重写人物档案（不阻塞对话）
+    try{
+      if(tune("mem")){
+        archiveMonth(state.cur.id);
+        refreshProfile(state.cur.id);
+      }
+    }catch(e){}
+
+    // ③ 这句回复有 AI 腔？下一轮把口癖按回去
+    try{
+      var _hits = aiToneHits(reply);
+      if(_hits.length >= 2){
+        window.__aiToneFix = "【上一轮你说的不像你自己】你用了" + _hits.join("、")
+          + "。这轮别再这样。回到你平时说话的节奏，短一点，别解释，别总结。";
+      }
+    }catch(e){}
+
     // 她答应的事记一笔；说到的旧账销掉
     try{
       if(tune("promise")){
