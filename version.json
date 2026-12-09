@@ -1,11 +1,11 @@
 {
-  "version": "8.31.1",
-  "note": "设置页和帮助页都加了更新入口，点「检查更新」直接跳到关于页开始拉新版本；顺手修了两个问题：设置页重复渲染、帮助页按钮点不动",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.31.1/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.31.1/AIniang.apk",
+  "version": "8.32.0",
+  "note": "修了安卓10上一片白的问题：inset 和 dvh 这两个新写法在那版系统中不认，导致页面尺寸全乱；语言切换弹层也补了样式，切换后立刻生效不用退出",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.32.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.32.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.31.1/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.31.1/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.32.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.32.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "TfzAcnQrar2m8mGnvE0KCCF3ZQIiuHj700U6K0RRq9036svFGrhm+qO29WOuZKNqx/Ed+UkhSypGvUYsPouaDanwf7mhAVGHei1eMTZTx9gOkTeqtUDQxbAfqwoCUj547M5wAIN9gCwmnpGh6MdCNfS1ulqQi2eDdA8VrnECuIN9YTPb/DwAVcb4YBm5IS+WZ/6dQdjuJBEKjasObs4YWW/1o5ADIP4pp1jdgTLZK7D/eiIb2/HSrTGyszSmi8ZyDwdMeC9gNV/TZYR5J0gBkuazPY5mV7n/G18VKMalSwEHx0aeYVBq8HZl7YMUktfPTXoSdRTWqPImge3kmnIfQQ=="
+  "sig": "aOcAIOkuWdOnFwwy9L1Wo+ZbJujf3gsiMbgJUN28ZuJ9LasmIMstbEkUNY7uPeywKYJLROxwaY2uDV2dwHPI2k/hHHvj0/560RhJHvcpfNosXCtQ0bFUJFJD8nB5nqfvhHju1jb2zLb4EFXFj2rUi1Zm/HSHuV3HEEF3iQv5npMVGiNBIF4uVmpC+jSXHlMd5MRnfX72narVy9rMxU0qonFZGQmZdcSWiZANVDnoROYGxznTSCgTvz+hh4jzv2t0peEQ4WN1bB1/JrMyuaOThfn5nRsF+/06PXMZARD4A3TQ265eMkrwvh8QJbisuq8l6q+G2JiwXy3lcKHzioVMyQ=="
 }
