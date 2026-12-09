@@ -1,11 +1,11 @@
 {
-  "version": "8.38.0",
-  "note": "表情改成代码强制：你点名要哪个表情，抓到就直接替你发出去，模型想演也演不了；不依赖它自己想起来",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.38.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.38.0/AIniang.apk",
+  "version": "8.39.0",
+  "note": "没配接口也能直接用，首页会显示「免费通道」提示，点一下就能跳到填接口的地方；不用再用之前那样自己摸索",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.39.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.39.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.38.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.38.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.39.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.39.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "0jrWNrnEZD3mXCFCnXwMjQVmZ6Q9k8P24ItJI5uGfICTx1SLNF6cC4fxZ0r2vDEhIgwzShFUAsRHbBzjfmGP7LSbOvEz6K4CADzAchqABOiycrrbu0mMM50EZNFp+GPQP35bMo3GhX86PZDzH7cArJmluKOhKDbCqvbRwa3iugcRAfRrisscpqloVpLzf0ZO10/Fk3qm3YuyeE7nlHqOHu30mIVaRKtP2UJcR0UacH2cBCwXP6MaQKKO3Tcvt2+mvZiKRJundwnw6FCrg3PG4aXa+Lhf0W58UJ+98W/u2uRVpC5FFdrCYBoqo7AgV7WpglohfWUsgF/EbWgm9qh1Wg=="
+  "sig": "IfXmffDfFjCQM6qj0TbVBkG1OOslD8adnUtp7NwmJwRKEZ1D8aQvXZdDCYboE81grYXNwedSkBHMb4rt3XO+G+Pt4JaXIjDLYCfZP8+PPhVvd629WX25Eay7Bj3fHQabjAVbSEmrhkOpQPsY7TiNFFjtS9ycVa7bZPyconG+Ui45VuQG95ebKhqsDmvNxfdZCAtRh8wp6xX+7VWzXXaUEoxOPvclTtB7nUvLJz5fImoYQ5032OfJsUS4x+Wy7L7hYFEB4XcHvpo6YR+41AyQ1PjuSoFDDjxPKmUMqUtucPqbsAcDaoJKVwAWPMPOLR1hx2VpCz/ZxU2BgNnC8JlMaw=="
 }
