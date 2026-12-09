@@ -1,11 +1,11 @@
 {
-  "version": "8.23.0",
-  "note": "生日输入换成三个下拉，不再是那个系统自带的滚轮；立绘压了一档，安装包从 3.45 MB 降到 2.71 MB",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.23.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.23.0/AIniang.apk",
+  "version": "8.24.0",
+  "note": "她能查梗了：你问某个词是什么意思，她会先去梗wiki查一下再回答，不用硬猜；抓词准，闲聊不会误触发",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.24.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.24.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.23.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.23.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.24.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.24.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "pNsgjGawTIrMY6rh6dOlB4nYWpORqbsSlzwZqjV4vTCAI25K03ZIUxd4mJ/ApiqEIkf/JqwCFG2N7OeVJWQXZ5NilU0TtScN8IsbrtECluRCrv372Dmk8zsw/7EFEjZJsNFWqg5VCqxlZQgp1PWgGLLOXBjpvEw8oK53RvttiYSZvAfAb/zA7Wa7IO+ZWsue8NdqSRugZha/3ulk0DgtZ3uKQlSG5Siif1MrqNmfYjKz0rHayfsxK8HKjUQCT6d3HWBpZZXEvuPN90YWDo0yf8R2KPjPyVmGCrRu6ob4pBtdB2DgCl0TthKwo63T/vcoJBsNHojvYwBB2V5fyQS2RQ=="
+  "sig": "Pk//ApSkKpUGf/rkXAYiPNN8v8ultRQFDYtPTjj2tEnK3tVv7GalIRCvcw1ztI1MYFm53Hddv4OyM5SA1NRgiLFInvhCTN9J8V+rPgESeeW5C19KIT3IhokDO6uILCjYj2VLt6gNpbRZgT22jzwCNvMAd472HzTQ7u2nLwUPl0Y0ifzcYlk9SNh1B0G5YLA4dr1RFHmpUqa11bBHBtFO+em3lji++I3xdpbg7rR7YD1OFVMwbFDum6UJHV4unTaVkK17xOONpNULEpiGMMc/DFx2mkdnOfDIKCxGKECGyQfNv0wkKZ5ZROERFUpVqBNcKmn6jNcv6aMn/oY1dj482Q=="
 }
