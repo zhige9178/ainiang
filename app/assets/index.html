@@ -1478,6 +1478,7 @@
       </div>
       <div class="ci-group">
         <div class="ci-row" id="ciAff"><span>好感度</span><span class="ci-val" id="ciAffVal">—</span></div>
+        <div class="ci-row" id="ciRp"><span>红包额度</span><span class="ci-val" id="ciRpVal">—</span></div>
         <div class="ci-row" id="ciStar"><span>记忆星图</span><span class="ci-val" id="ciStarNum">—</span></div>
         <div class="ci-row" id="ciLore"><span>世界书 / 人设</span><span class="ci-arrow">›</span></div>
         <div class="ci-row" id="ciEdit"><span>编辑角色</span><span class="ci-arrow">›</span></div>
@@ -2133,10 +2134,17 @@ function getRp(id){
   if(!o.list) o.list = [];
 
   var today = new Date().toISOString().slice(0, 10);
-  if(o.day !== today){ o.sent = 0; o.day = today; saveRp(id, o); }
+  // 每天 0 点过后第一次进来，锁定当天额度。
+  // 当天好感度再涨也不改额度，第二天才按新的好感度算。
+  if(o.day !== today){
+    o.sent = 0;
+    o.day = today;
+    o.limit = rpLimit(id);
+    saveRp(id, o);
+  }
+  if(typeof o.limit !== "number") o.limit = rpLimit(id);
 
-  // 今天的可用余额 = 额度 - 今天已经发出去的
-  o.bal = Math.max(0, rpLimit(id) - (o.sent || 0));
+  o.bal = Math.max(0, o.limit - (o.sent || 0));
   return o;
 }
 function saveRp(id, o){
@@ -2155,7 +2163,7 @@ function sendRedPacket(id, amount, wish){
   amount = Math.max(0.01, Math.round(amount * 100) / 100);
   if(amount > o.bal){ toast("额度不够，今天还能发 " + rpSymbol(id) + o.bal.toFixed(2)); return false; }
   o.sent = Math.round(((o.sent || 0) + amount) * 100) / 100;
-  o.bal = Math.max(0, rpLimit(id) - o.sent);
+  o.bal = Math.max(0, (o.limit || rpLimit(id)) - o.sent);
   var item = { t: Date.now(), amt: amount, wish: wish || "恭喜发财", taken: false, from: "user" };
   o.list.unshift(item);
   if(o.list.length > 40) o.list = o.list.slice(0, 40);
@@ -2547,6 +2555,13 @@ function openChatInfo(){
     var _mn = memNorm(getMem(c.id)).length;
     if($("ciStarNum")) $("ciStarNum").textContent = _mn + " 颗记忆";
   }catch(e){}
+  try{
+    var _o = getRp(c.id), _sym = rpSymbol(c.id);
+    if($("ciRpVal")){
+      $("ciRpVal").textContent = _sym + (_o.limit || 0).toFixed(0)
+        + "（还能发 " + _sym + (_o.bal || 0).toFixed(2) + "）";
+    }
+  }catch(e){}
   if($("chatInfoSheet")) $("chatInfoSheet").classList.add("open");
 }
 
@@ -2557,6 +2572,21 @@ if($("ciAff")) $("ciAff").addEventListener("click", function(){
   $("chatInfoSheet").classList.remove("open");
   openSide();
 });
+if($("ciRp")) $("ciRp").addEventListener("click", function(){
+  var c = state.cur;
+  if(!c) return;
+  var o = getRp(c.id), sym = rpSymbol(c.id);
+  var bday = rpIsBirthday(c.id);
+  askConfirm("红包额度",
+    "今天的额度：" + sym + (o.limit || 0).toFixed(0) + "\n"
+    + "已经发了：" + sym + (o.sent || 0).toFixed(2) + "\n"
+    + "还能发：" + sym + (o.bal || 0).toFixed(2) + "\n\n"
+    + (bday ? "今天是生日，额度直接给 5000，但红包涨好感减半。\n\n" : "")
+    + "额度按天锁：今天多少就是多少，好感度涨了也要等明天 0 点才变。\n"
+    + "第二天按好感度 × 10 重算，最低 100。",
+    function(){});
+});
+
 if($("ciStar")) $("ciStar").addEventListener("click", function(){
   $("chatInfoSheet").classList.remove("open");
   setTimeout(function(){ try{ openStarMap(); }catch(e){ toast("打不开星图"); } }, 80);
