@@ -30,7 +30,12 @@ rm -rf obj dex out
 mkdir -p obj dex out
 
 echo "[1/6] 编译资源"
-$AAPT package -f -M AndroidManifest.xml -S res -A assets -I $AJ -F out/base.apk
+# gallery 里是给 README 用的截图，不该打进安装包
+mkdir -p /tmp/_assets_stage
+rm -rf /tmp/_assets_stage/*
+cp -r assets/* /tmp/_assets_stage/ 2>/dev/null
+rm -rf /tmp/_assets_stage/gallery
+$AAPT package -f -M AndroidManifest.xml -S res -A /tmp/_assets_stage -I $AJ -F out/base.apk
 
 echo "[2/6] 编译 Java"
 javac -encoding UTF-8 -source 8 -target 8 -bootclasspath $AJAVAC -d obj \
