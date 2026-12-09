@@ -1,11 +1,11 @@
 {
-  "version": "8.21.0",
-  "note": "输入栏改成微信那套：表情面板、加号面板、发送按钮有字才亮、输入框自动长高；加了模拟红包，余额100起，美国角色用美元国产用人民币，每10涨1好感每天封顶5点",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.21.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.21.0/AIniang.apk",
+  "version": "8.21.1",
+  "note": "修改器加了余额编辑：每张卡都能单独改红包余额，清零和满额按钮同时管余额；AI娘 这边会读取修改器写的余额",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.21.1/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.21.1/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.21.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.21.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.21.1/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.21.1/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "GHKRk1nZ8C/eCBI9hj3Qhel6k0z0ENi0lG5OhoANpE+GZ72gsrEfRdIMUfrdEdIrdUtAs6hmmzPqsJ8rAENK2cUvghX6lckAC929i9SFfjBs0ipI1VaDQBSQXfUAS2roJC4cvuRQELGTk6nPJhw10sQY3AWP1QwXWemlBIyTwWbFDg9n3dcLQEk186ZNtLRWlqOGUgM9Hgd2atrrZJokpffUBwb+TJzX2nNJ44l+HZ4H6YtcRa9jnS6XKyarJuLUZFAt+t93AcspTXZGahC/6GMPYwcus93KSTzDs4WSuGlOAxbWJlDlmL8pEFmcxPXed90dXTIVe7nQNJHchpjjMg=="
+  "sig": "sgZTCVpzsss90wRiDCOOhxe6XCZi1qvDw+WsK6/mPmyXpPtO62WOwgpAPMoLabia35dlpYzC41KWqWqKhLHYkbRspFIMr/4D9d2j31mPpGIrx4lZmVhS6HxttMBfyOIp38V4GCEaADMhlomug2S0bvHszfVRrjRixm91gpKTndydI9cYaSRxfCTz4Vd+FhV5yFzGm6IzUdENUXx0Mw/c6PQ+VarK5tkkP8Vxm7Hu/PRdiHNQRp+FsTTNgh5m5P+pSR+CEh52LgSvHQGfYfYlr6lDhbO/7+2dSE6A5dofxyzsk9DVY830N1HESfuQMAnwfAAU4ih2GysPjVmJq10wIA=="
 }
