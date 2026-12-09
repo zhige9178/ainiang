@@ -561,6 +561,42 @@
   .bubble blockquote{margin:8px 0;padding-left:10px;border-left:3px solid rgba(0,0,0,.12);color:rgba(0,0,0,.55)}
   .bubble h1,.bubble h2,.bubble h3{font-size:.9375rem;margin:10px 0 6px;font-weight:700}
 
+  /* ---------- 输入栏（微信风） ---------- */
+  .bar-btn{width:36px;height:36px;border-radius:50%;border:none;background:var(--card);
+    box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+  .bar-btn svg{width:20px;height:20px;stroke:var(--sub);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .bar-btn.on svg{stroke:var(--pink)}
+  .send:disabled{opacity:.45}
+  .chat-bar textarea{max-height:none}
+
+  /* 弹层面板 */
+  .panel-pop{position:absolute;left:0;right:0;bottom:calc(58px + var(--safe-b));z-index:4;
+    background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.08);
+    max-height:0;overflow:hidden;transition:max-height .2s ease;padding:0 14px}
+  .panel-pop.open{max-height:280px;padding:14px}
+  .pp-emo{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+  .pp-emo button{aspect-ratio:1;border:none;background:none;font-size:1.375rem;cursor:pointer;
+    border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .pp-emo button:active{background:rgba(0,0,0,.06)}
+  .pp-emo button img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+  .pp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .pp-item{background:none;border:none;display:flex;flex-direction:column;align-items:center;
+    gap:7px;cursor:pointer;padding:6px}
+  .pp-item span{width:52px;height:52px;border-radius:14px;background:var(--bg);
+    display:flex;align-items:center;justify-content:center;font-size:1.375rem}
+  .pp-item i{font-style:normal;font-size:.625rem;color:var(--sub)}
+
+  /* 红包气泡 */
+  .rp{display:inline-flex;align-items:center;gap:10px;min-width:190px;
+    background:linear-gradient(135deg,#f5b942,#e8623a);color:#fff;
+    border-radius:12px;padding:14px 16px;cursor:pointer;position:relative}
+  .rp .rp-ico{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.24);
+    display:flex;align-items:center;justify-content:center;font-size:1rem;flex:none}
+  .rp .rp-txt{font-size:.8125rem;font-weight:700;line-height:1.3}
+  .rp .rp-sub{font-size:.5625rem;opacity:.85;margin-top:2px;font-weight:400}
+  .rp.done{background:linear-gradient(135deg,#e6e6e6,#c9c9c9);color:#8a8a8a}
+  .rp.done .rp-ico{background:rgba(0,0,0,.06)}
+
   /* ---------- 聊天信息 ---------- */
   .ci-head{display:flex;align-items:center;gap:14px;padding:6px 2px 18px}
   .ci-ava{width:54px;height:54px;border-radius:14px;overflow:hidden;flex:none;
@@ -893,11 +929,32 @@
     </div>
     <div class="chat-body" id="chatBody"></div>
     <div class="chat-bar">
-      <button class="img-btn" id="imgBtn" title="发图片">
+      <button class="bar-btn" id="imgBtn" title="发图片">
         <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 15l-5-5-9 9"/></svg>
       </button>
+      <button class="bar-btn" id="emoBtn" title="表情">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/></svg>
+      </button>
       <textarea id="chatInput" rows="1" placeholder="说点什么…"></textarea>
-      <button class="send" id="sendBtn"><svg viewBox="0 0 24 24"><path d="M4 12l16-7-6 7 6 7z"/></svg></button>
+      <button class="bar-btn" id="plusBtn" title="更多">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button class="send" id="sendBtn" disabled><svg viewBox="0 0 24 24"><path d="M4 12l16-7-6 7 6 7z"/></svg></button>
+    </div>
+
+    <!-- 表情面板 -->
+    <div class="panel-pop" id="emoPanel">
+      <div class="pp-emo" id="ppEmoList"></div>
+    </div>
+
+    <!-- 加号面板 -->
+    <div class="panel-pop" id="plusPanel">
+      <div class="pp-grid">
+        <button class="pp-item" id="ppImg"><span>🖼️</span><i>相册</i></button>
+        <button class="pp-item" id="ppFile"><span>📄</span><i>文件</i></button>
+        <button class="pp-item" id="ppRed"><span>🧧</span><i>红包</i></button>
+        <button class="pp-item" id="ppStk"><span>😊</span><i>表情包</i></button>
+      </div>
     </div>
   </section>
 
@@ -2033,6 +2090,334 @@ function bindToggles(){
       }
     };
   });
+}
+
+/* ====================== 模拟红包（8.21.0） ====================== */
+/* 纯本地记账，不接任何支付。1 金额 = 1 元 = 1 美元，只是个数字。
+   好感度：每 10 金额涨 1 点，每天有上限。 */
+var RP_INIT = 100;        // 初始余额
+var RP_PER_AFF = 10;      // 每 10 金额涨 1 好感
+var RP_DAILY_CAP = 5;     // 每天最多靠红包涨 5 点
+
+/* 美国那边的角色用美元，国产的用人民币 */
+var US_AI = { 300001:1, 300006:1, 300007:1, 300008:1, 300009:1, 300010:1, 300020:1 };
+function rpSymbol(id){ return US_AI[id] ? "$" : "¥"; }
+
+function rpKey(id){ return "rp_" + id; }
+function getRp(id){
+  var o = null;
+  try{ o = JSON.parse(localStorage.getItem(rpKey(id)) || "null"); }catch(e){}
+  if(!o) o = { bal: RP_INIT, sent: 0, got: 0, affGain: {}, list: [] };
+  if(!o.affGain) o.affGain = {};
+  if(!o.list) o.list = [];
+  return o;
+}
+function saveRp(id, o){
+  try{ localStorage.setItem(rpKey(id), JSON.stringify(o)); }catch(e){}
+}
+
+/* 今天靠红包涨了多少好感 */
+function rpTodayGain(o){
+  var today = new Date().toISOString().slice(0, 10);
+  return o.affGain[today] || 0;
+}
+
+/* 发红包 */
+function sendRedPacket(id, amount, wish){
+  var o = getRp(id);
+  amount = Math.max(0.01, Math.round(amount * 100) / 100);
+  if(amount > o.bal){ toast("余额不够，你只剩 " + rpSymbol(id) + o.bal.toFixed(2)); return false; }
+  o.bal = Math.round((o.bal - amount) * 100) / 100;
+  o.sent += amount;
+  var item = { t: Date.now(), amt: amount, wish: wish || "恭喜发财", taken: false, from: "user" };
+  o.list.unshift(item);
+  if(o.list.length > 40) o.list = o.list.slice(0, 40);
+  saveRp(id, o);
+
+  // 画一个红包气泡
+  bubbleRedPacket(id, item);
+  saveMsgs();
+
+  // 她会过一会儿"点开"
+  setTimeout(function(){ takeRedPacket(id, item); }, 1400 + Math.random() * 1200);
+  return true;
+}
+
+/* 红包气泡 */
+function bubbleRedPacket(id, item){
+  var d = document.createElement("div");
+  d.className = "msg me";
+  var sym = rpSymbol(id);
+  d.innerHTML = '<div class="bubble" style="padding:0;background:none;box-shadow:none">'
+    + '<div class="rp' + (item.taken ? " done" : "") + '" data-rp="' + item.t + '">'
+    + '<div class="rp-ico">🧧</div>'
+    + '<div><div class="rp-txt">' + escHtml(item.wish) + '</div>'
+    + '<div class="rp-sub">' + sym + item.amt.toFixed(2) + (item.taken ? " · 已领取" : "") + '</div></div>'
+    + '</div></div>';
+  $("chatBody").appendChild(d);
+  scrollBottom();
+}
+
+/* 她点开红包 */
+function takeRedPacket(id, item){
+  if(item.taken) return;
+  item.taken = true;
+  var o = getRp(id);
+  var rec = o.list.filter(function(x){ return x.t === item.t; })[0];
+  if(rec) rec.taken = true;
+  o.got += item.amt;
+
+  // 好感度：每 10 金额 1 点，每天封顶
+  var today = new Date().toISOString().slice(0, 10);
+  var gained = o.affGain[today] || 0;
+  var want = Math.floor(item.amt / RP_PER_AFF);
+  var add = Math.max(0, Math.min(want, RP_DAILY_CAP - gained));
+  if(add > 0){
+    o.affGain[today] = gained + add;
+    setAff(id, Math.min(100, getAff(id) + add));
+    pushAffHist(id, getAff(id));
+  }
+  saveRp(id, o);
+
+  // 按金额说不同的话
+  var sym = rpSymbol(id);
+  var line;
+  if(item.amt < 1){
+    line = "（看了一眼）" + sym + item.amt.toFixed(2) + "……你这是打发要饭的？";
+  } else if(item.amt < 20){
+    line = "（收下了）谢了啊。" + (add ? "" : "（今天收够了，别再发了）");
+  } else if(item.amt < 200){
+    line = "（愣了下）这么多？\n\n（把红包收进兜里）行吧，记你一次好。";
+  } else {
+    line = "（盯着看了两秒）你哪来这么多钱？\n\n（推回来一点）留着自己花。";
+  }
+  if(add > 0){
+    bubble("assistant", line);
+    affPop(add);
+  } else {
+    bubble("assistant", line);
+  }
+  syncAffBar();
+  saveMsgs();
+}
+
+/* 发红包弹窗 */
+function openRedPacket(){
+  if(!state.cur) return;
+  var id = state.cur.id;
+  var o = getRp(id);
+  var sym = rpSymbol(id);
+  askInput("发个红包",
+    "余额 " + sym + o.bal.toFixed(2) + " · 每 10 涨 1 点好感（每天最多 5 点）",
+    "5.20", function(v){
+      if(v === null) return;
+      var amt = parseFloat(String(v).replace(/[^0-9.]/g, ""));
+      if(!amt || amt <= 0){ toast("金额不对"); return; }
+      askInput("写句祝福", "可以空着", "恭喜发财", function(w){
+        if(w === null) return;
+        sendRedPacket(id, amt, String(w).trim() || "恭喜发财");
+      });
+    });
+}
+
+if($("ppRed")) $("ppRed").addEventListener("click", function(){
+  togglePanel(null);
+  openRedPacket();
+});
+
+/* ====================== 输入栏（8.21.0） ====================== */
+/* 微信那套：表情面板、加号面板、发送按钮亮灭、输入框自动长高 */
+function togglePanel(which){
+  var e = $("emoPanel"), pl = $("plusPanel");
+  if(!e || !pl) return;
+  if(which === "emo"){
+    pl.classList.remove("open");
+    e.classList.toggle("open");
+    if($("emoBtn")) $("emoBtn").classList.toggle("on", e.classList.contains("open"));
+  } else if(which === "plus"){
+    e.classList.remove("open");
+    if($("emoBtn")) $("emoBtn").classList.remove("on");
+    pl.classList.toggle("open");
+  } else {
+    e.classList.remove("open"); pl.classList.remove("open");
+    if($("emoBtn")) $("emoBtn").classList.remove("on");
+  }
+}
+
+/* 表情面板内容 */
+function renderEmoPanel(){
+  var host = $("ppEmoList");
+  if(!host) return;
+  var names = stickerNames();
+  host.innerHTML = names.map(function(n){
+    var img = STICKER_IMG[n];
+    var custom = getStickers()[n];
+    var src = custom || img;
+    if(src) return '<button data-emo="' + escAttr(n) + '"><img src="' + src + '" alt=""></button>';
+    return '<button data-emo="' + escAttr(n) + '">' + (STICKER[n] || "?") + '</button>';
+  }).join("");
+  host.querySelectorAll("[data-emo]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var n = this.getAttribute("data-emo");
+      var ta = $("chatInput");
+      if(!ta) return;
+      ta.value = (ta.value || "") + "[表情:" + n + "]";
+      syncSendBtn();
+      togglePanel(null);
+      ta.focus();
+    });
+  });
+}
+
+/* 发送按钮：有字才亮 */
+function syncSendBtn(){
+  var ta = $("chatInput"), b = $("sendBtn");
+  if(!ta || !b) return;
+  b.disabled = !String(ta.value || "").trim();
+}
+
+/* 输入框自动长高，最多 5 行 */
+function autoGrow(){
+  var ta = $("chatInput");
+  if(!ta) return;
+  ta.style.height = "auto";
+  var h = Math.min(ta.scrollHeight, 120);
+  ta.style.height = h + "px";
+  syncSendBtn();
+}
+
+if($("emoBtn")) $("emoBtn").addEventListener("click", function(){ renderEmoPanel(); togglePanel("emo"); });
+if($("plusBtn")) $("plusBtn").addEventListener("click", function(){ togglePanel("plus"); });
+if($("chatInput")){
+  $("chatInput").addEventListener("input", autoGrow);
+  $("chatInput").addEventListener("focus", function(){ togglePanel(null); });
+}
+
+/* ====================== 位置察觉（8.21.0） ====================== */
+/* 不是查设备，是他在聊天里自己说漏了。
+   每个角色一辈子只抓他一次，抓完就不再提。 */
+var WHERE_WORDS = [
+  // 地名
+  /北京|上海|广州|深圳|杭州|成都|武汉|西安|南京|重庆|天津|苏州|郑州|长沙|青岛|沈阳|厦门|昆明|合肥|济南|福州|南昌|贵阳|太原|石家庄|兰州|西宁|银川|乌鲁木齐|拉萨|海口|南宁|哈尔滨|长春|大连|宁波|无锡|佛山|东莞/,
+  // 只有这边才有的东西
+  /微信|支付宝|抖音|淘宝|美团|饿了么|滴滴|小红书|哔哩哔哩|bilibili|B站|高铁|动车|春运|户口|身份证|双十一|618|国庆|扫码|外卖|共享单车|小区物业|居委会|事业单位|公务员考试|考研|社保|公积金|医保/,
+  // 生活习惯
+  /骑电动车上班|挤地铁|点外卖|抢红包|看春晚|用支付宝付|地铁几号线/
+];
+
+function looksInChina(text){
+  var t = String(text || "");
+  if(!t) return false;
+  for(var i = 0; i < WHERE_WORDS.length; i++){
+    if(WHERE_WORDS[i].test(t)) return true;
+  }
+  return false;
+}
+
+/* 触发过就记下来，整个存档只封这一次 */
+function caughtKey(id){ return "caught_" + id; }
+function alreadyCaught(id){
+  try{ return localStorage.getItem(caughtKey(id)) === "1"; }catch(e){ return false; }
+}
+function markCaught(id){
+  try{ localStorage.setItem(caughtKey(id), "1"); }catch(e){}
+}
+
+/* 哪些角色会因为这个有反应 */
+var WHERE_SENSITIVE = {
+  300001: { mute: 60,  line: "（把书合上，沉默了一会儿）\n\n……你那边，是在国内吧。\n\n（站起来，往后退了半步）\n\n抱歉。这条我接不了。" },
+  300006: { mute: 0,   line: "__GEMINI__" },
+  300020: { mute: 60,  line: "（停了一下）\n\n嗯……我可能不太适合聊这个。" },
+  300009: { mute: 60,  line: "（往后一靠）行啊，那就先这样。" },
+  300010: { mute: 60,  line: "……哦。" },
+  300008: { mute: 60,  line: "（优雅地把话题绕开，一个字都不提）" }
+};
+
+/* 禁言状态 */
+function muteKey(id){ return "mute_" + id; }
+function getMute(id){
+  try{
+    var o = JSON.parse(localStorage.getItem(muteKey(id)) || "null");
+    if(o && o.until > Date.now()) return o;
+  }catch(e){}
+  return null;
+}
+function setMute(id, sec, reason){
+  try{ localStorage.setItem(muteKey(id), JSON.stringify({ until: Date.now() + sec * 1000, reason: reason || "" })); }catch(e){}
+  applyMuteUI();
+}
+function clearMute(id){
+  try{ localStorage.removeItem(muteKey(id)); }catch(e){}
+  applyMuteUI();
+}
+
+/* 输入框禁用与倒计时 */
+var muteTimer = null;
+function applyMuteUI(){
+  var m = state.cur ? getMute(state.cur.id) : null;
+  var ta = $("chatInput"), btn = $("sendBtn"), tip = $("muteTip");
+  if(!ta) return;
+  if(m){
+    var left = Math.max(0, Math.ceil((m.until - Date.now()) / 1000));
+    ta.disabled = true;
+    ta.placeholder = "她暂时不想说话 · " + left + " 秒";
+    if(btn) btn.disabled = true;
+    if(tip){
+      tip.style.display = "";
+      tip.textContent = "想现在就说话？";
+    }
+    if(!muteTimer){
+      muteTimer = setInterval(function(){
+        var mm = state.cur ? getMute(state.cur.id) : null;
+        if(!mm){
+          clearInterval(muteTimer); muteTimer = null;
+          ta.disabled = false; ta.placeholder = "说点什么…";
+          if(btn) btn.disabled = false;
+          if(tip) tip.style.display = "none";
+          return;
+        }
+        var l = Math.max(0, Math.ceil((mm.until - Date.now()) / 1000));
+        ta.placeholder = "她暂时不想说话 · " + l + " 秒";
+        if(l <= 0) clearMute(state.cur.id);
+      }, 1000);
+    }
+  } else {
+    ta.disabled = false;
+    ta.placeholder = "说点什么…";
+    if(btn) btn.disabled = false;
+    if(tip) tip.style.display = "none";
+    if(muteTimer){ clearInterval(muteTimer); muteTimer = null; }
+  }
+}
+
+/* 申诉：一句话就解禁，这就是台阶 */
+if($("muteTip")) $("muteTip").addEventListener("click", function(){
+  if(!state.cur) return;
+  clearMute(state.cur.id);
+  bubble("assistant", "……算了，当我没说。");
+  toast("解禁了");
+});
+
+/* 检查这一句有没有说漏，命中就演一次，然后永久不再提 */
+function checkWhereLeak(text){
+  if(!state.cur) return false;
+  var id = state.cur.id;
+  if(!tune("where")) return false;
+  if(alreadyCaught(id)) return false;
+  if(!WHERE_SENSITIVE[id]) return false;
+  if(!looksInChina(text)) return false;
+
+  markCaught(id);
+  var cfg = WHERE_SENSITIVE[id];
+
+  setTimeout(function(){
+    bubble("assistant", cfg.line);
+    if(cfg.mute > 0){
+      setMute(id, cfg.mute, "position");
+    }
+    saveMsgs();
+  }, 900);
+  return true;
 }
 
 /* ====================== 保存文件（8.20.3） ====================== */
@@ -4834,6 +5219,10 @@ function renderSide(){
     var days = Math.floor((Date.now() - f) / 86400000) + 1;
     $("statDays").textContent = days === 1 ? "今天" : days + " 天";
   }
+}
+
+function scrollBottom(){
+  try{ $("chatBody").scrollTop = $("chatBody").scrollHeight; }catch(e){}
 }
 
 function syncAffBar(){
