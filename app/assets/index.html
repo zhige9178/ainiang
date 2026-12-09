@@ -1515,6 +1515,31 @@
 
   <!-- 设置（二级） -->
   <!-- 玩法开关 -->
+
+
+  <div class="sheet" id="settingsSheet">
+    <div class="sheet-head">
+      <button class="back" data-close="settingsSheet"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button>
+      <h2>设置</h2>
+    </div>
+    <div class="sheet-body">
+      <div class="setting-item" data-open="myPersonaSheet"><div class="si-icon">🙋</div><div class="si-body"><div class="si-title">我的人设</div><div class="si-sub">你和所有 AI 娘聊天的默认身份</div></div><div class="si-arrow">›</div></div>
+      <div class="setting-item" data-open="fontSheet"><div class="si-icon">🔤</div><div class="si-body"><div class="si-title">外观与字体</div><div class="si-sub">主题、字体、字号</div></div><div class="si-arrow">›</div></div>
+      <div class="setting-item" data-open="apiSheet"><div class="si-icon">🔑</div><div class="si-body"><div class="si-title">AI 接口</div><div class="si-sub">地址、Key、模型、上下文条数</div></div><div class="si-arrow">›</div></div>
+      <div class="setting-item" data-open="visionSheet"><div class="si-icon">🖼️</div><div class="si-body"><div class="si-title">看图（视觉模型）</div><div class="si-sub">能看图的模型，可加多个</div></div><div class="si-arrow">›</div></div>
+      <div class="setting-item" data-open="voiceSheet"><div class="si-icon">🔊</div><div class="si-body"><div class="si-title">语音朗读</div><div class="si-sub">让她出声，音色在聊天里调</div></div><div class="si-arrow">›</div></div>
+      <div class="setting-item" data-open="tuneSheet"><div class="si-icon">🎛️</div><div class="si-body"><div class="si-title">玩法开关</div><div class="si-sub">拟人化、记忆、摘要、位置察觉</div></div><div class="si-arrow">›</div></div>
+      <div class="setting-item" data-open="dataSheet"><div class="si-icon">💾</div><div class="si-body"><div class="si-title">数据</div><div class="si-sub">备份、换手机、清空</div></div><div class="si-arrow">›</div></div>
+
+      <div class="setting-item" data-open="webSheet"><div class="si-icon">🌐</div><div class="si-body"><div class="si-title">联网</div><div class="si-sub">查最新消息</div></div><div class="si-arrow">›</div></div>
+      <div class="setting-item" id="storageItem"><div class="si-icon">💾</div><div class="si-body"><div class="si-title">存储与用量</div><div class="si-sub" id="storageSub">看看占了多少</div></div><div class="si-arrow">›</div></div>
+      <div class="setting-item" data-open="stkSheet"><div class="si-icon">😊</div><div class="si-body"><div class="si-title">表情包</div><div class="si-sub">她聊天时会用，可以自己加图</div></div><div class="si-arrow">›</div></div>
+      <div class="setting-item" data-open="pluginSheet"><div class="si-icon">🧩</div><div class="si-body"><div class="si-title">插件</div><div class="si-sub">自己做的记忆规则、去 AI 味文件</div></div><div class="si-arrow">›</div></div>
+      <div class="setting-item" data-open="helpSheet"><div class="si-icon">❓</div><div class="si-body"><div class="si-title">帮助</div><div class="si-sub">新手引导、存档同步、免责声明</div></div><div class="si-arrow">›</div></div>
+      <div class="setting-item" data-open="aboutSheet"><div class="si-icon">ℹ️</div><div class="si-body"><div class="si-title">关于</div><div class="si-sub">版本与版权</div></div><div class="si-arrow">›</div></div>
+      <div class="setting-item" data-open="balanceSheet"><div class="si-icon">💰</div><div class="si-body"><div class="si-title">账户余额</div><div class="si-sub">查接口还剩多少钱</div></div><div class="si-arrow">›</div></div>
+    </div>
+  </div>
   <div class="sheet" id="tuneSheet">
     <div class="sheet-head">
       <button class="back" data-close="tuneSheet"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button>
@@ -1582,42 +1607,6 @@
         <div class="si-sub">你在聊天里说漏了在国内，某些角色会有点反应（每个角色只抓一次）</div></div>
         <input type="checkbox" id="tgWhere" style="width:44px;height:24px">
       </div>
-    </div>
-  </div>
-
-  <div class="sheet" id="settingsSheet">
-    <div class="sheet-head">
-      <button class="back" data-close="settingsSheet"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button>
-      <h2>设置</h2>
-    </div>
-    <div class="sheet-body">
-      <div class="setting-item" data-open="myPersonaSheet"><div class="si-icon">🙋</div><div class="si-body"><div class="si-title">我的人设</div><div class="si-sub">你和所有 AI 娘聊天的默认身份</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="fontSheet"><div class="si-icon">🔤</div><div class="si-body"><div class="si-title">外观与字体</div><div class="si-sub">主题、字体、字号</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="apiSheet"><div class="si-icon">🔑</div><div class="si-body"><div class="si-title">AI 接口</div><div class="si-sub">地址、Key、模型、上下文条数</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="visionSheet"><div class="si-icon">🖼️</div><div class="si-body"><div class="si-title">看图（视觉模型）</div><div class="si-sub">能看图的模型，可加多个</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="voiceSheet"><div class="si-icon">🔊</div><div class="si-body"><div class="si-title">语音朗读</div><div class="si-sub">让她出声，音色在聊天里调</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="dataSheet"><div class="si-icon">💾</div><div class="si-body"><div class="si-title">数据</div><div class="si-sub">备份、换手机、清空</div></div><div class="si-arrow">›</div></div>
-
-      <div class="label" style="margin-top:24px">玩法开关</div>
-      <div class="tune-box">
-        <div class="tune-row"><div><b>上下文摘要</b><span>老对话压成一段，省 token</span></div><input type="checkbox" id="tgSummary"></div>
-        <div class="tune-row"><div><b>拟人化节奏</b><span>回话延迟、长回复拆条</span></div><input type="checkbox" id="tgHuman"></div>
-        <div class="tune-row"><div><b>学你说话</b><span>跟着你的句子长短走</span></div><input type="checkbox" id="tgUstyle"></div>
-        <div class="tune-row"><div><b>Token 统计</b><span>记下每轮大概花了多少</span></div><input type="checkbox" id="tgUsage"></div>
-        <div class="tune-row"><div><b>长期记忆</b><span>关掉她就不记事</span></div><input type="checkbox" id="tgMem"></div>
-        <div class="tune-row"><div><b>防串台门控</b><span>话题无关就不翻旧事</span></div><input type="checkbox" id="tgGate"></div>
-        <div class="tune-row"><div><b>群聊主持人</b><span>每轮只让一个人主说</span></div><input type="checkbox" id="tgHost"></div>
-        <div class="tune-row"><div><b>表情</b><span>她能在话里插表情</span></div><input type="checkbox" id="tgStk"></div>
-        <div class="tune-row"><div><b>Markdown</b><span>代码块、表格排版</span></div><input type="checkbox" id="tgMd"></div>
-        <div class="tune-row"><div><b>位置察觉</b><span>你说漏了在国内才触发</span></div><input type="checkbox" id="tgWhere"></div>
-      </div>
-      <div class="setting-item" data-open="webSheet"><div class="si-icon">🌐</div><div class="si-body"><div class="si-title">联网</div><div class="si-sub">查最新消息</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" id="storageItem"><div class="si-icon">💾</div><div class="si-body"><div class="si-title">存储与用量</div><div class="si-sub" id="storageSub">看看占了多少</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="stkSheet"><div class="si-icon">😊</div><div class="si-body"><div class="si-title">表情包</div><div class="si-sub">她聊天时会用，可以自己加图</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="pluginSheet"><div class="si-icon">🧩</div><div class="si-body"><div class="si-title">插件</div><div class="si-sub">自己做的记忆规则、去 AI 味文件</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="helpSheet"><div class="si-icon">❓</div><div class="si-body"><div class="si-title">帮助</div><div class="si-sub">新手引导、存档同步、免责声明</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="aboutSheet"><div class="si-icon">ℹ️</div><div class="si-body"><div class="si-title">关于</div><div class="si-sub">版本与版权</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="balanceSheet"><div class="si-icon">💰</div><div class="si-body"><div class="si-title">账户余额</div><div class="si-sub">查接口还剩多少钱</div></div><div class="si-arrow">›</div></div>
     </div>
   </div>
 
