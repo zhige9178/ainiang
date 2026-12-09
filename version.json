@@ -1,11 +1,11 @@
 {
-  "version": "8.21.1",
-  "note": "聊天页输入栏重做：表情面板、加号面板、发送按钮有字才亮、输入框自动长高；新增模拟红包，余额 100 起，每 10 涨 1 点好感，每天封顶 5 点",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.21.1/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.21.1/AIniang.apk",
+  "version": "8.21.2",
+  "note": "加号面板只留红包和文件，去掉和输入栏重复的相册、表情包；文件功能接好了，能读文本类文件放进输入框",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.21.2/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.21.2/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.21.1/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.21.1/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.21.2/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.21.2/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "AWu7lOObDu63oaSijmYPhq6PU9fp5WHW2KIhkwdoboa/cV//pRgVO4jzRpCF0Hq6f5qcARfThCBFM7YmHXZg0hth1+KfYvrWxDByyRimPwEwDMvsOEFOLl8bYChY9Qtt1nZWbcJbRJTUDhhF+kzdBr5SM0V/pTroXag/zP/YqVfxN3qrvfpbHtnwqdaS5OfCLbaJmseBBlIuQt3Qj00PQA8XFOnt5uU2MCoygRqa2xFTEf1EUayT1PhaT+QY6eZO/WfsPr7gxLX848XY/WSGaaKypIi1Zl1dB5gRjdCoCnke2p5Jr9bL0MJdXL9aasAQa5B0USt+8kZsbdcI3/VnhQ=="
+  "sig": "isL2SKPb1UrOccIVZhOODb7fzuzjHOcheyRF+iZXJ4eZnoejaYIvXhWABZeWKzeKU3WR8Suxjmn7XS5s7RfOFktGQEXVu8mOwQHsrEkkcriNyYEK32gbWmgBfemNSrvcS/XEM/pmHhSDLiWwWjKMZtdwhVQjks9aagnadkpmRwQwxb81FLixb41Up7GA+8EN5VPjygS7qAf9vxzGIK13CL1qeWmQklCxW8pY0UPnDBG2YN9YIKcm5MnjtFMQ5XV8K5FGglzHlWtk9PYyT3IM6AwRvowyQYIqgFkTRGLW3oegHPAi6abIh7SI6mO56nRViyGNz59iyhPU/ieeRRebOg=="
 }
