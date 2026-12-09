@@ -1,11 +1,11 @@
 {
-  "version": "8.39.0",
-  "note": "没配接口也能直接用，首页会显示「免费通道」提示，点一下就能跳到填接口的地方；不用再用之前那样自己摸索",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.39.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.39.0/AIniang.apk",
+  "version": "8.40.0",
+  "note": "加了两个：一是她对某些话题会有态度（聊过几次加班，她就烦这个词），二是记忆体检，能看出哪些重复、哪些太老，一键收拾",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.40.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.40.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.39.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.39.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.40.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.40.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "IfXmffDfFjCQM6qj0TbVBkG1OOslD8adnUtp7NwmJwRKEZ1D8aQvXZdDCYboE81grYXNwedSkBHMb4rt3XO+G+Pt4JaXIjDLYCfZP8+PPhVvd629WX25Eay7Bj3fHQabjAVbSEmrhkOpQPsY7TiNFFjtS9ycVa7bZPyconG+Ui45VuQG95ebKhqsDmvNxfdZCAtRh8wp6xX+7VWzXXaUEoxOPvclTtB7nUvLJz5fImoYQ5032OfJsUS4x+Wy7L7hYFEB4XcHvpo6YR+41AyQ1PjuSoFDDjxPKmUMqUtucPqbsAcDaoJKVwAWPMPOLR1hx2VpCz/ZxU2BgNnC8JlMaw=="
+  "sig": "EWwOYdJ1tPqBQJ1oC2u9lbtFSdN4qdkZjrg5FXEHYjX01b0FdSrejadRBpaHAkQxV8BTiGD3vF92yVPDF00JMJtGwO7+JvfNtPZFCcileI9wm4b1pBazFPD98WwLaqRC2P9cm0XG8ssPLMCDS0KCWuB+glH+ure2gX+TGrnCgVxSI8QfYj5eIce8sP9WjyNrXaTn9iUhbdq2nEwvpMw6j5We/d/AhQcp93mjV/rcotCQaUiJqJL1sd7ZsdE4hJI4sAPMhz2Tdlb2H1IWRTbzD1guLe0LVQF6WW2mPTWGFDobx5QC9W4PcYZzaAkl/fjcD9cusnjM9quq/RSWOVowHQ=="
 }
