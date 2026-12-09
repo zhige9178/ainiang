@@ -1065,6 +1065,7 @@
       <div class="gv-links">
         <button class="gv-link" id="memBtn">✦ 她的记忆 <b id="memNum">0</b></button>
         <button class="gv-link" id="starBtn">✧ 记忆星图</button>
+        <button class="gv-link" id="memTidyBtn">🧹 体检一下</button>
       </div>
       <div class="side-card" id="yandCard" style="display:none">
         <div class="side-label">病娇模式</div>
@@ -2495,6 +2496,169 @@ if($("guideAgain")) $("guideAgain").addEventListener("click", function(){
   $("helpSheet").classList.remove("open");
   setTimeout(function(){ try{ openGuide(); }catch(e){} }, 120);
 });
+
+/* ====================== 对话题的情绪（8.40.0） ====================== */
+/* 参考 dsh-emotion-sim：不光对你有一套情绪，对「某件事」也有。
+   比如你提过三次加班，她对「加班」这个词就带着烦躁。 */
+function topicKey(id){ return "tef_" + id; }
+function getTopicEmo(id){
+  try{ return JSON.parse(localStorage.getItem(topicKey(id)) || "{}") || {}; }catch(e){ return {}; }
+}
+function saveTopicEmo(id, o){
+  try{ localStorage.setItem(topicKey(id), JSON.stringify(o)); }catch(e){}
+}
+
+/* 从一句话里挑出「在说什么事」，只取两三个实词，别太大也别太小 */
+var TOPIC_STOP = /^(今天|昨天|明天|现在|刚刚|然后|所以|但是|因为|如果|我们|你们|他们|这个|那个|什么|怎么|可以|不是|就是|还是|已经|真的)$/;
+function pickTopics(text){
+  // 用两字滑窗取实词：「今天加班到十点」→ 加班、十点
+  // 四字整词会抓成「今天加班」，永远匹配不上别的话
+  var t = String(text || "").replace(/[^\u4e00-\u9fa5]/g, " ");
+  var out = [];
+  t.split(/\s+/).forEach(function(seg){
+    for(var i = 0; i + 2 <= seg.length; i++){
+      var w = seg.slice(i, i + 2);
+      if(TOPIC_STOP.test(w)) continue;
+      if(out.indexOf(w) < 0) out.push(w);
+    }
+  });
+  // 太常见的虚词组合也滤掉
+  return out.filter(function(w){
+    return !/^(今天|明天|昨天|现在|我们|你们|他们|这个|那个|什么|怎么|可以|不是|就是|还是|已经|真的|一个|没有|知道|觉得)$/.test(w);
+  }).slice(0, 4);
+}
+
+/* 每句话记一下：这个话题当时让她什么感觉 */
+function learnTopicEmo(id, text, emo){
+  if(!text || typeof emo !== "number" || Math.abs(emo) < 0.15) return;
+  var topics = pickTopics(text);
+  if(!topics.length) return;
+  var o = getTopicEmo(id);
+  topics.forEach(function(w){
+    var cur = o[w] || { v: 0, n: 0, at: 0 };
+    cur.v = (cur.v * cur.n + emo) / (cur.n + 1);   // 取平均，不是相加，避免越滚越大
+    cur.n = Math.min(20, cur.n + 1);
+    cur.at = Date.now();
+    o[w] = cur;
+  });
+  // 太多就丢掉最久没提的
+  var keys = Object.keys(o);
+  if(keys.length > 60){
+    keys.sort(function(a, b){ return (o[a].at || 0) - (o[b].at || 0); });
+    keys.slice(0, keys.length - 60).forEach(function(k){ delete o[k]; });
+  }
+  saveTopicEmo(id, o);
+}
+
+/* 这句话里有她「有意见」的话题吗？有就带一句进提示词 */
+function topicEmoLine(id, text){
+  var o = getTopicEmo(id);
+  var t = String(text || "");
+  var hits = [];
+  Object.keys(o).forEach(function(w){
+    var e = o[w];
+    if(!e || e.n < 2) return;              // 只提过一次的不算态度
+    if(Math.abs(e.v) < 0.3) return;        // 太淡的不说
+    if(t.indexOf(w) < 0) return;           // 这句里没提到
+    hits.push({ w: w, v: e.v });
+  });
+  if(!hits.length) return "";
+  hits.sort(function(a, b){ return Math.abs(b.v) - Math.abs(a.v); });
+  var h = hits[0];
+  var feel = h.v > 0 ? "你其实挺喜欢聊这个" : "你不太愿意聊这个";
+  return "【关于「" + h.w + "」】" + feel + "——不是不能提，是提起来你会有反应"
+    + (h.v > 0 ? "，会多说两句。" : "，会下意识地岔开或者只回一句。")
+    + "但不要直接说「我不喜欢这个话题」，让态度从语气里透出来。";
+}
+
+/* ====================== 记忆体检（8.40.0） ====================== */
+/* 攒久了会有一堆重复的、已经没意义的、彼此像的。
+   不是自动删，是先告诉你「这些可以收拾了」。 */
+function memCheckup(id){
+  var list = memNorm(getMem(id));
+  var now = Date.now();
+  var out = { total: list.length, dup: [], alike: [], stale: [], heavy: 0 };
+
+  // 1) 完全重复（同一句话）
+  var seen = {};
+  list.forEach(function(m){
+    var k = String(m.text).replace(/\s/g, "");
+    if(seen[k]) out.dup.push(m.text);
+    else seen[k] = 1;
+  });
+
+  // 2) 高度相似：前 6 个字一样，或者互相包含
+  for(var i = 0; i < list.length; i++){
+    for(var j = i + 1; j < list.length; j++){
+      var a = String(list[i].text).replace(/\s/g, "");
+      var b = String(list[j].text).replace(/\s/g, "");
+      if(a.length < 4 || b.length < 4) continue;
+      if(a.indexOf(b) >= 0 || b.indexOf(a) >= 0 || a.slice(0, 6) === b.slice(0, 6)){
+        out.alike.push([list[i].text, list[j].text]);
+      }
+    }
+  }
+
+  // 3) 太久且不重要：留着占地方
+  list.forEach(function(m){
+    var days = (now - (m.t || now)) / 86400000;
+    if(days > 120 && m.imp < 0.7 && (m.hits || 0) < 2) out.stale.push(m.text);
+  });
+
+  // 4) 占地：所有记忆加起来多少字
+  out.heavy = list.reduce(function(n, m){ return n + String(m.text).length; }, 0);
+
+  return out;
+}
+
+/* 体检摘要给界面用 */
+function memCheckupText(id){
+  var c = memCheckup(id);
+  if(!c.total) return "还没有记忆。聊几天再来看。";
+  var lines = ["一共 " + c.total + " 条，约 " + c.heavy + " 字。"];
+  if(c.dup.length) lines.push("· 完全重复的 " + c.dup.length + " 条");
+  if(c.alike.length) lines.push("· 说的是同一件事的 " + c.alike.length + " 对");
+  if(c.stale.length) lines.push("· 很久没提也不重要的 " + c.stale.length + " 条");
+  if(!c.dup.length && !c.alike.length && !c.stale.length) lines.push("很干净，没什么要收拾的。");
+  return lines.join("\n");
+}
+
+/* 收拾：合并相似 + 删掉过老的 */
+function memTidy(id){
+  var list = memNorm(getMem(id));
+  var now = Date.now();
+  var out = [];
+  var dropped = 0, merged = 0;
+
+  list.forEach(function(m){
+    var txt = String(m.text).replace(/\s/g, "");
+    var days = (now - (m.t || now)) / 86400000;
+
+    // 太久 + 不重要 + 没被想起过 → 丢进回收池
+    if(days > 120 && m.imp < 0.7 && (m.hits || 0) < 2){ dropped++; return; }
+
+    // 和已保留的某条高度相似 → 保留印象更深的那条
+    for(var i = 0; i < out.length; i++){
+      var o = String(out[i].text).replace(/\s/g, "");
+      if(txt.indexOf(o) >= 0 || o.indexOf(txt) >= 0 || (txt.length > 4 && o.length > 4 && txt.slice(0, 6) === o.slice(0, 6))){
+        if((m.imp || 0) > (out[i].imp || 0)) out[i] = m;
+        merged++;
+        return;
+      }
+    }
+    out.push(m);
+  });
+
+  // 丢掉的那批进回收池，不是直接销毁
+  var pool = [];
+  try{ pool = JSON.parse(localStorage.getItem("mempool_" + id) || "[]"); }catch(e){}
+  var gone = list.filter(function(m){ return out.indexOf(m) < 0; });
+  gone.forEach(function(m){ m.forgot = now; pool.push(m); });
+  try{ localStorage.setItem("mempool_" + id, JSON.stringify(pool.slice(-200))); }catch(e){}
+  localStorage.setItem("mem_" + id, JSON.stringify(out));
+
+  return { kept: out.length, dropped: dropped, merged: merged };
+}
 
 /* ====================== 零配置提示（8.39.0） ====================== */
 /* 大部分人不会配 API。没 Key 的时候也得能聊，并且让他知道现在是什么状态。 */
@@ -4622,6 +4786,7 @@ function sysPrompt(c, lastText){
     (tune("promise") ? (promiseLine(c.id) || "") : ""),
     (tune("mem") ? (profileLine(c.id) || "") : ""),
     (tune("mem") ? (monthLine(c.id, lastText) || "") : ""),
+    (tune("mem") ? (topicEmoLine(c.id, lastText) || "") : ""),
     "遇到「最近有什么新闻」「今天发生什么」「XX 现在怎么样了」这类问题：如果上下文里已经给了【我刚联网查到的消息】，就照那些说；没给就说「我这儿看不到最新的，你搜一下给我看」。绝不编造新闻、日期、人名和数字。",
     "【记性】他要是说了关于他自己的新情况——名字、住在哪、做什么工作、喜欢什么、讨厌什么、身体怎么样、家里人、最近在忙的事、答应你的事——你要记下来。写法：在你回复的最后另起一行，单独写一行 [[记住:他……]]，一句话讲完，不要解释这句话是什么意思。没有新情况就不写这一行。这一行不会显示给他看，是留给你自己记的。不许编他没说过的。",
     "【今天几号】" + nowText() + "。他问时间就直说，平时别主动报时。",
@@ -6157,6 +6322,17 @@ if($("affSlider")) $("affSlider").addEventListener("input", function(){
   syncAffBar();
 });
 
+if($("memTidyBtn")) $("memTidyBtn").addEventListener("click", function(){
+  if(!state.cur) return;
+  var id = state.cur.id;
+  var txt = memCheckupText(id);
+  askConfirm("记忆体检", txt + "\n\n要不要顺手收拾一下？\n（相似合并、太老的丢进回收池，还能捞回来）", function(){
+    var r = memTidy(id);
+    toast("收拾完了：留着 " + r.kept + " 条，合并 " + r.merged + " 对，清掉 " + r.dropped + " 条");
+    try{ renderMsgs(); }catch(e){}
+  });
+});
+
 if($("memBtn")) $("memBtn").addEventListener("click", openMemSheet);
 if($("memBack")) $("memBack").addEventListener("click", function(){ $("memSheet").classList.remove("open"); });
 if($("starBtn")) $("starBtn").addEventListener("click", function(){
@@ -7372,6 +7548,15 @@ async function send(text, imgKey){
       var smells = aiSmellHits(reply);
       if(smells.length) toast("这句有点 AI 味：" + smells.slice(0,2).join("、") + "（可以在插件里调）");
     }catch(e){}
+    // 记一下她对这个话题的态度
+    try{
+      if(tune("mem")){
+        var _e2 = getEmo(state.cur.id);
+        var _senti = (_e2.happy || 0) - (_e2.sad || 0) - (_e2.angry || 0) * 0.8;
+        learnTopicEmo(state.cur.id, text, _senti);
+      }
+    }catch(e){}
+
     // 记忆维护：月度归档 + 定期重写人物档案（不阻塞对话）
     try{
       if(tune("mem")){
