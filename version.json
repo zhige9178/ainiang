@@ -1,11 +1,11 @@
 {
-  "version": "8.31.0",
-  "note": "加了英文界面：第一次打开先问语言，设置里也能随时切；关键设置项和按钮都翻了，聊天内容会跟着你说话的语言走",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.31.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.31.0/AIniang.apk",
+  "version": "8.31.1",
+  "note": "设置页和帮助页都加了更新入口，点「检查更新」直接跳到关于页开始拉新版本；顺手修了两个问题：设置页重复渲染、帮助页按钮点不动",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.31.1/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.31.1/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.31.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.31.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.31.1/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.31.1/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "s+H+NShDZsNy4elR0IWtCSn4h9THqoXvdYRbJD/2Bw9VgteIxD/+XyTw7Aq1Iu8QziHs9KjZxGrxxgh8VmGT24+YDDtK0TfVNuVC9Z0urbcDS8BGtqLAFdaGPIFlaopzXkFlH5IWvTTrmXJaupFLW811BpyRI1gCeQtOqhFSAPFijXiG0vXfrSkefP4Hx4ooK631pjQWoMYLIgLyMxJavhhK79/aw4q6qUMZnXOlwXTXYNQmSu5Zp3yUe8cJiFsQBDXofKGUbD3tk4p0skuFJ8lkwFDM2HEX8O0IYoiwjg3okc5Uiw9vCBuYWFEfA2MWtPybP6Iskl58LoUPHdu8ag=="
+  "sig": "TfzAcnQrar2m8mGnvE0KCCF3ZQIiuHj700U6K0RRq9036svFGrhm+qO29WOuZKNqx/Ed+UkhSypGvUYsPouaDanwf7mhAVGHei1eMTZTx9gOkTeqtUDQxbAfqwoCUj547M5wAIN9gCwmnpGh6MdCNfS1ulqQi2eDdA8VrnECuIN9YTPb/DwAVcb4YBm5IS+WZ/6dQdjuJBEKjasObs4YWW/1o5ADIP4pp1jdgTLZK7D/eiIb2/HSrTGyszSmi8ZyDwdMeC9gNV/TZYR5J0gBkuazPY5mV7n/G18VKMalSwEHx0aeYVBq8HZl7YMUktfPTXoSdRTWqPImge3kmnIfQQ=="
 }
