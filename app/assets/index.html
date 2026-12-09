@@ -2098,7 +2098,8 @@ var TUNE_DEF = {
   host: true,      // 群聊主持人
   stk: true,       // 表情
   md: true,        // Markdown 渲染
-  where: true      // 位置察觉
+  where: true,     // 位置察觉
+  promise: true    // 承诺账
 };
 function tune(key){
   try{
@@ -2334,6 +2335,100 @@ if($("ppRed")) $("ppRed").addEventListener("click", function(){
   togglePanel(null);
   openRedPacket();
 });
+
+/* ====================== 承诺账（8.25.0） ====================== */
+/* 她答应的事记着，逾期翻倍。人就是这样——答应过的话欠着会记。
+   参考 dsh-emotion-state 的四本账里最实用的那一本。 */
+function promiseKey(id){ return "promise_" + id; }
+function getPromises(id){
+  try{ return JSON.parse(localStorage.getItem(promiseKey(id)) || "[]"); }catch(e){ return []; }
+}
+function savePromises(id, list){
+  try{ localStorage.setItem(promiseKey(id), JSON.stringify(list.slice(-20))); }catch(e){}
+}
+
+/* 从她的话里认领承诺：「明天提醒你…」「回头我给你…」 */
+function extractPromise(text){
+  var t = String(text || "");
+  if(!t) return null;
+  var m = t.match(/(明天|后天|今晚|待会|回头|下次|周末|一会儿)[^，。！？]{0,20}(提醒你|告诉你|给你|帮你|带你看|陪你|找你)/);
+  if(!m) return null;
+  return { what: m[0].slice(0, 40), at: Date.now(), done: false, level: 0 };
+}
+
+function addPromise(id, text){
+  var p = extractPromise(text);
+  if(!p) return;
+  var list = getPromises(id);
+  if(list.some(function(x){ return x.what === p.what; })) return;
+  list.push(p);
+  savePromises(id, list);
+}
+
+/* 逾期的翻倍，攒够了会主动提 */
+function overduePromise(id){
+  var list = getPromises(id);
+  var now = Date.now();
+  var hot = null;
+  list.forEach(function(p){
+    if(p.done) return;
+    var days = (now - p.at) / 86400000;
+    if(days >= 1){
+      p.level = Math.min(3, Math.floor(days));   // 1→2→4→8 的档
+      if(!hot || p.level > hot.level) hot = p;
+    }
+  });
+  savePromises(id, list);
+  return hot;
+}
+
+function promiseLine(id){
+  var hot = overduePromise(id);
+  if(!hot) return "";
+  var weight = Math.pow(2, hot.level - 1);
+  return "【你欠着一件事】你之前说过「" + hot.what + "」，到现在还没兑现（已经拖了 "
+    + hot.level + " 天，分量 ×" + weight + "）。\n"
+    + "你可以自己提起来，也可以装作忘了——但心里得记着这笔账。"
+    + "提的时候别像在催债，就像突然想起来那样。";
+}
+
+/* 她说出兑现的话，就把账销掉 */
+function settlePromise(id, text){
+  var t = String(text || "");
+  var list = getPromises(id);
+  var changed = false;
+  list.forEach(function(p){
+    if(p.done) return;
+    // 提到了那件事的关键词，就算兑现
+    var key = String(p.what).replace(/[明天后天今晚待会回头下次周末一会儿提醒你告诉你给你帮你带你看陪你]/g, "");
+    if(key.length >= 2 && t.indexOf(key.slice(0, 4)) >= 0){
+      p.done = true; changed = true;
+    }
+  });
+  if(changed) savePromises(id, list);
+}
+
+/* ====================== AI 腔检测（8.25.0） ====================== */
+/* 参考 blader/humanizer 的思路：AI 味不在用词里，在结构里。
+   这里只做检测提示，不改内容——改了反而假。 */
+var AITONE_RULES = [
+  { k: "三段式",   re: /[^，。！？、\s]{1,10}、[^，。！？、\s]{1,10}、[^，。！？、\s]{1,10}/, tip: "三个并列顿号" },
+  { k: "破折号",   re: /——.*——/, tip: "一句话两个破折号" },
+  { k: "对比句",   re: /不是[^，。]{1,12}[，,]\s*而是/, tip: "「不是…而是…」" },
+  { k: "总结收尾", re: /[。！]\s*(总之|所以说|换句话说|也就是说)/, tip: "结尾又总结一遍" },
+  { k: "空洞形容", re: /(极其|非常|十分|无比)(重要|关键|美好|深刻|精彩)/, tip: "空泛的形容词" },
+  { k: "反问收尾", re: /[。！]\s*(你觉得呢|你怎么看|是不是|对吧)[？?]?\s*$/ , tip: "用反问收尾" }
+];
+
+function aiToneHits(text){
+  var t = String(text || "");
+  if(!t) return [];
+  var out = [];
+  AITONE_RULES.forEach(function(r){
+    if(r.re.test(t)) out.push(r.k);
+  });
+  return out;
+}
 
 /* ====================== 查梗（8.24.0） ====================== */
 /* cnmeme.wiki 的公开接口：按 slug 直接查一条。
@@ -3793,7 +3888,12 @@ function recallMemRanked(id, query){
     // 带情绪的旧账更容易被想起来——人就是这样
     var we = 0.12;
     var emoBoost = Math.abs(memEmo(m)) * we;
-    return { m: m, r: r, q: q, s: wm * q + wr * r + wi * m.imp + emoBoost };
+    // 记忆分两层：7 天内的算短期，印象新鲜；很久以前但重要的算长期，更稳
+    var age = (Date.now() - (m.t || Date.now())) / 86400000;
+    var tierBoost = 0;
+    if(age <= 7) tierBoost = 0.08;                    // 短期：新鲜
+    else if(m.imp >= 0.8 || (m.hits || 0) >= 3) tierBoost = 0.12;  // 长期：重要或常提
+    return { m: m, r: r, q: q, s: wm * q + wr * r + wi * m.imp + emoBoost + tierBoost };
   }).filter(function(x){ return x.r > MEM_FLOOR || x.m.imp > .8 || x.q > .25; });
   out.sort(function(a, b){ return b.s - a.s; });
 
@@ -3966,6 +4066,7 @@ function sysPrompt(c, lastText){
       + "心情到了才用，不是语气助词。" : "",
     (birthdayLine() || ""),
     (window.__memeBlock || ""),
+    (tune("promise") ? (promiseLine(c.id) || "") : ""),
     "遇到「最近有什么新闻」「今天发生什么」「XX 现在怎么样了」这类问题：如果上下文里已经给了【我刚联网查到的消息】，就照那些说；没给就说「我这儿看不到最新的，你搜一下给我看」。绝不编造新闻、日期、人名和数字。",
     "【记性】他要是说了关于他自己的新情况——名字、住在哪、做什么工作、喜欢什么、讨厌什么、身体怎么样、家里人、最近在忙的事、答应你的事——你要记下来。写法：在你回复的最后另起一行，单独写一行 [[记住:他……]]，一句话讲完，不要解释这句话是什么意思。没有新情况就不写这一行。这一行不会显示给他看，是留给你自己记的。不许编他没说过的。",
     "【你的生日】" + bdayLine(c),
@@ -4231,58 +4332,113 @@ function affLevel(a){ return affTier(a).t; }
 /* 人不是"一个心情"，是几种混在一起、还说不清。
    这里存三维：累 / 烦 / 想亲近，0-1 之间。
    旧的单值 mood 继续保留兼容，读的时候映射过来。 */
-var EMO_DIM = ["tired", "irritated", "warm"];
+/* 九个基础情绪，每根有自己的半衰期（分钟）。
+   开心掉得快，闷掉得慢——这是照着 dsh-emotion-state 的思路。 */
+var EMO_DIM = ["curious", "happy", "worried", "sad", "bored", "tired", "jealous", "angry", "surprised"];
+var EMO_HALF = {
+  curious: 12, happy: 4, worried: 18, sad: 30, bored: 90,
+  tired: 45, jealous: 25, angry: 8, surprised: 1
+};
+var EMO_NAME = {
+  curious: "好奇", happy: "开心", worried: "担心", sad: "难过", bored: "闷",
+  tired: "累", jealous: "吃醋", angry: "生气", surprised: "惊讶"
+};
 
 function getEmo(id){
   var o = null;
   try{ o = JSON.parse(localStorage.getItem("emo_" + id) || "null"); }catch(e){}
   if(o && typeof o === "object"){
     EMO_DIM.forEach(function(k){ if(typeof o[k] !== "number") o[k] = 0; });
+    // 半衰期：不动它，它自己往下走
+    var last = o._at || 0, now = Date.now();
+    if(last){
+      var mins = (now - last) / 60000;
+      if(mins > 0.05){
+        EMO_DIM.forEach(function(k){
+          var h = EMO_HALF[k] || 30;
+          o[k] = o[k] * Math.pow(0.5, mins / h);
+          if(o[k] < 0.02) o[k] = 0;
+        });
+        o._at = now;
+        try{ localStorage.setItem("emo_" + id, JSON.stringify(o)); }catch(e){}
+      }
+    } else { o._at = now; }
     return o;
   }
-  // 从旧的单值 mood 迁一次
+  // 从旧的单值 mood 迁一次，映射到九维
   var m = localStorage.getItem("mood_" + id) || "calm";
-  var base = { tired: 0, irritated: 0, warm: 0 };
+  var base = { curious: 0, happy: 0, worried: 0, sad: 0, bored: 0, tired: 0, jealous: 0, angry: 0, surprised: 0 };
   if(m === "tired" || m === "sleepy") base.tired = 0.7;
-  else if(m === "angry") base.irritated = 0.7;
-  else if(m === "happy" || m === "love") base.warm = 0.6;
-  else if(m === "sad") base.irritated = 0.3;
+  else if(m === "angry") base.angry = 0.7;
+  else if(m === "happy") base.happy = 0.6;
+  else if(m === "love"){ base.happy = 0.6; base.jealous = 0.2; }
+  else if(m === "sad"){ base.sad = 0.5; base.worried = 0.2; }
+  base._at = Date.now();
   return base;
 }
 function setEmo(id, o){
+  o._at = Date.now();
   try{ localStorage.setItem("emo_" + id, JSON.stringify(o)); }catch(e){}
 }
 function bumpEmo(id, key, delta){
+  if(EMO_DIM.indexOf(key) < 0) return getEmo(id);
   var o = getEmo(id);
   o[key] = Math.max(0, Math.min(1, (o[key] || 0) + delta));
-  // 三个维度互相压一点，别全都堆到 1
-  var sum = o.tired + o.irritated + o.warm;
-  if(sum > 1.4){
-    var k = 1.4 / sum;
-    o.tired *= k; o.irritated *= k; o.warm *= k;
+  // 对立情绪互相压：开心压难过，生气压开心
+  if(key === "happy"){ o.sad = Math.max(0, o.sad - delta * 0.6); o.bored = Math.max(0, o.bored - delta * 0.5); }
+  if(key === "sad"){ o.happy = Math.max(0, o.happy - delta * 0.5); }
+  if(key === "angry"){ o.happy = Math.max(0, o.happy - delta * 0.4); }
+  if(key === "tired"){ o.curious = Math.max(0, o.curious - delta * 0.4); }
+  // 总强度别爆表
+  var sum = 0;
+  EMO_DIM.forEach(function(k){ sum += o[k]; });
+  if(sum > 2.2){
+    var kk = 2.2 / sum;
+    EMO_DIM.forEach(function(k){ o[k] *= kk; });
   }
   setEmo(id, o);
   return o;
 }
 
 /* 把三维权重翻译成一句她能读懂的状态描述 */
+/* 组合情绪：几根基本情绪叠出来的复合状态。
+   按 dsh-emotion-state 的说法——只决定语气，不给名字。
+   一旦让她把「我嫉妒了」念出来，就成台词了。 */
+function emoCombo(o){
+  var out = [];
+  if(o.jealous >= 0.4 && o.sad >= 0.3) out.push("有点不是滋味，但说不清是什么");
+  if(o.worried >= 0.4 && o.sad >= 0.3) out.push("心里发紧，想多问一句又怕问多了");
+  if(o.sad >= 0.4 && o.angry >= 0.3) out.push("委屈，但不想让人看出来");
+  if(o.happy >= 0.5 && o.curious >= 0.4) out.push("来劲了，话会比平时多");
+  if(o.tired >= 0.4 && o.angry >= 0.3) out.push("烦躁，容易挑刺");
+  if(o.tired >= 0.4 && o.bored >= 0.4) out.push("有点麻木，提不起劲");
+  if(o.angry >= 0.4 && o.jealous >= 0.3) out.push("在赌气，嘴上会说反话");
+  return out;
+}
+
 function emoLine(id){
   var o = getEmo(id);
   var parts = [];
-  if(o.tired >= 0.65) parts.push("很累：说话变短、反应慢、不想解释，能一个字说清就不用两个");
-  else if(o.tired >= 0.35) parts.push("有点乏：话比平时少一点");
-  if(o.irritated >= 0.6) parts.push("憋着火：容易挑刺，句子短，语气冲，但不会真骂人");
-  else if(o.irritated >= 0.3) parts.push("有点不痛快：嘴上不说，态度会冷半度");
-  if(o.warm >= 0.6) parts.push("心里是热的：愿意多说两句，不自觉地软下来");
-  else if(o.warm >= 0.3) parts.push("有点想靠近：比平时主动一点点");
-  if(!parts.length) return "";
-  var txt = "【你现在混着几种感觉】" + parts.join("；") + "。";
-  if(o.tired >= 0.35 && o.warm >= 0.3){
-    txt += "累归累，但看见他还是高兴的——这种时候嘴上可能嫌烦，动作是留着的。";
-  } else if(o.irritated >= 0.3 && o.warm >= 0.4){
-    txt += "有点气，但没真生气。别把这点火气说破，让它自己散。";
-  }
-  txt += "这些是你此刻的状态，不用刻意说出来，让它渗进语气里就行。";
+  if(o.tired >= 0.6) parts.push("很累：说话变短、反应慢、懒得解释");
+  else if(o.tired >= 0.3) parts.push("有点乏：话比平时少一点");
+  if(o.angry >= 0.55) parts.push("在生气：句子短，语气冲，但不真骂人");
+  else if(o.angry >= 0.3) parts.push("有点不痛快：嘴上不说，态度冷半度");
+  if(o.happy >= 0.55) parts.push("心情好：愿意多说两句");
+  else if(o.happy >= 0.3) parts.push("挺高兴的");
+  if(o.sad >= 0.5) parts.push("情绪低：不太想接话，但也不是不理人");
+  if(o.jealous >= 0.45) parts.push("有点酸：会绕着弯问，不会直接说");
+  if(o.curious >= 0.5) parts.push("好奇：会追问");
+  if(o.worried >= 0.5) parts.push("担心：会多问一句");
+  if(o.surprised >= 0.5) parts.push("被惊到：反应会比平时大");
+  if(o.bored >= 0.6) parts.push("无聊：提不起劲，容易跑题");
+
+  var combo = emoCombo(o);
+  if(!parts.length && !combo.length) return "";
+
+  var txt = "";
+  if(parts.length) txt += "【你现在混着几种感觉】" + parts.join("；") + "。";
+  if(combo.length) txt += "\n【说不清的那部分】" + combo.join("；") + "。";
+  txt += "\n这些是状态，不是台词。别把它们说出来，让它们渗进语气和动作里就行。";
   return txt;
 }
 
@@ -4301,12 +4457,17 @@ function updateAffection(userText){
   // 情绪跟着这一句走
   try{
     var _id = state.cur.id, _t = String(userText || "");
-    if(/喜欢|爱你|想你|谢谢|抱抱|可爱|厉害|好看|漂亮|乖/.test(_t)) bumpEmo(_id, "warm", 0.18);
-    if(/傻|滚|烦|闭嘴|讨厌|难看|无聊|垃圾/.test(_t)) bumpEmo(_id, "irritated", 0.22);
-    if(_t.length >= 60) bumpEmo(_id, "warm", 0.06);   // 愿意说这么多，是亲近
-    if(_t.length <= 3) bumpEmo(_id, "irritated", 0.03); // 敷衍
+    // 九维触发：一句话可能同时踩中好几根
+    if(/喜欢|爱你|想你|谢谢|抱抱|可爱|厉害|好看|漂亮|乖|么么/.test(_t)){ bumpEmo(_id, "happy", 0.22); }
+    if(/傻|滚|烦|闭嘴|讨厌|难看|垃圾|去死/.test(_t)){ bumpEmo(_id, "angry", 0.26); }
+    if(/难过|累了|好烦|不开心|压力|撑不住/.test(_t)){ bumpEmo(_id, "worried", 0.18); bumpEmo(_id, "sad", 0.12); }
+    if(/别人|她是谁|谁啊|那个女生|同事/.test(_t)){ bumpEmo(_id, "jealous", 0.12); }
+    if(/为什么|怎么|真的吗|竟然|居然/.test(_t)){ bumpEmo(_id, "curious", 0.14); }
+    if(/卧槽|啊？|不会吧|天哪/.test(_t)){ bumpEmo(_id, "surprised", 0.25); }
+    if(_t.length >= 60) bumpEmo(_id, "happy", 0.06);   // 愿意说这么多，是亲近
+    if(_t.length <= 3) bumpEmo(_id, "bored", 0.05);    // 敷衍
     var _h = new Date().getHours();
-    if(_h >= 1 && _h <= 5) bumpEmo(_id, "tired", 0.10);
+    if(_h >= 1 && _h <= 5) bumpEmo(_id, "tired", 0.12);
   }catch(e){}
   var liked = likeHit(state.cur, a, userText);
   if(liked) delta += 2;
@@ -6585,6 +6746,14 @@ async function send(text, imgKey){
       var smells = aiSmellHits(reply);
       if(smells.length) toast("这句有点 AI 味：" + smells.slice(0,2).join("、") + "（可以在插件里调）");
     }catch(e){}
+    // 她答应的事记一笔；说到的旧账销掉
+    try{
+      if(tune("promise")){
+        addPromise(state.cur.id, reply);
+        settlePromise(state.cur.id, reply);
+      }
+    }catch(e){}
+
     // 记一下这次大概花了多少 token
     try{
       var _in = 0;
