@@ -1,11 +1,11 @@
 {
-  "version": "8.29.0",
-  "note": "上下文改成按 token 挑，短对话多带几轮、长对话不会爆；聊天记录分页渲染，几百条也不卡；备份大文件拆片写；星图光晕改成贴图，掉帧问题解决",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.29.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.29.0/AIniang.apk",
+  "version": "8.30.0",
+  "note": "20 个角色的节奏分开了：谁秒回、谁慢半拍、谁爱连发、谁主动找你都不一样；每人还加了「怎么对待不知道」，不确定性反应成了区分点；通用规则压了一半，给角色个性腾地方",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.30.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.30.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.29.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.29.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.30.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.30.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "GeDCAsmtZMQndiafwprkFM8fQe/Ij12oGZxK/kpROMD4QKPkgUoDZhirq5LamQu7EE2O/3pG9LSxeK5/2nPnQ52YcdzpifCzifbj+J7bfW8rFdaxnXqPZ+ITge1ifBchXx2usPZRsgL36mS1UqeHTX37/OUgmMUTRwpTLuQO3qbWTp0pL+zzB/q2TR8KTgSVKd6mRN5lbpNvswnnsEc6tMw8jPMTXslZlshQ0MJT+8sC5k9bxHEkCQzuVKVmEPbbFcsokAo0Wm/ieBvUXOiu1LSIoe4O6E2lKQwcZG20RKvIM2AoBTC5IrqGaZi9ylcC82jpSzk3fFhQcHr1E+VIBw=="
+  "sig": "Cjnhm3k+mrb1GWz4vIM8fY7CQuV5aCxthKTpuBKTJ0SDeiN1E2zcNhF55pPWWssl9VlqDNLhuS1wC2TfPSAzpGxprkN5JuL0eCM3A5mLiozHmHxhdn3q89taWMQytMG4dJgSR23BljVdUz0GVYV4x87eeh+eAr7xinpZ1Kd7ZZ+LeLxEBjWFYoAUz2MhYKh1R5Y6ABP8r46BM9fvFYYiCD3EL5LqoiYVsAnK7YaZsbt/bwAgaUaii0G1aiNiJBQcvhy4IqJKi02louSQEgtE6Xx7Dkw4+wme/DXdk6WtbG3ke7MQg056FTQFg53pp6jGVfCwVJLLZOipFqlw6PbbIw=="
 }
