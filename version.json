@@ -1,11 +1,11 @@
 {
-  "version": "8.30.0",
-  "note": "20 个角色的节奏分开了：谁秒回、谁慢半拍、谁爱连发、谁主动找你都不一样；每人还加了「怎么对待不知道」，不确定性反应成了区分点；通用规则压了一半，给角色个性腾地方",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.30.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.30.0/AIniang.apk",
+  "version": "8.31.0",
+  "note": "加了英文界面：第一次打开先问语言，设置里也能随时切；关键设置项和按钮都翻了，聊天内容会跟着你说话的语言走",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.31.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.31.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.30.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.30.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.31.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.31.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "Cjnhm3k+mrb1GWz4vIM8fY7CQuV5aCxthKTpuBKTJ0SDeiN1E2zcNhF55pPWWssl9VlqDNLhuS1wC2TfPSAzpGxprkN5JuL0eCM3A5mLiozHmHxhdn3q89taWMQytMG4dJgSR23BljVdUz0GVYV4x87eeh+eAr7xinpZ1Kd7ZZ+LeLxEBjWFYoAUz2MhYKh1R5Y6ABP8r46BM9fvFYYiCD3EL5LqoiYVsAnK7YaZsbt/bwAgaUaii0G1aiNiJBQcvhy4IqJKi02louSQEgtE6Xx7Dkw4+wme/DXdk6WtbG3ke7MQg056FTQFg53pp6jGVfCwVJLLZOipFqlw6PbbIw=="
+  "sig": "s+H+NShDZsNy4elR0IWtCSn4h9THqoXvdYRbJD/2Bw9VgteIxD/+XyTw7Aq1Iu8QziHs9KjZxGrxxgh8VmGT24+YDDtK0TfVNuVC9Z0urbcDS8BGtqLAFdaGPIFlaopzXkFlH5IWvTTrmXJaupFLW811BpyRI1gCeQtOqhFSAPFijXiG0vXfrSkefP4Hx4ooK631pjQWoMYLIgLyMxJavhhK79/aw4q6qUMZnXOlwXTXYNQmSu5Zp3yUe8cJiFsQBDXofKGUbD3tk4p0skuFJ8lkwFDM2HEX8O0IYoiwjg3okc5Uiw9vCBuYWFEfA2MWtPybP6Iskl58LoUPHdu8ag=="
 }
