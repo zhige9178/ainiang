@@ -28,6 +28,32 @@
 
 <img src="app/assets/gallery/memory-map.jpg" width="300">
 
+**A real conversation** — she has her own way of talking, her own body language, her own timing.
+This is DeepSeek, whose persona is "blunt, broke, always holding a bowl of rice":
+
+<table>
+<tr><td>
+
+> **You:** *(sends a picture of a deformed panda)* look at this
+
+> **DeepSeek:** *(leans in)* This panda. The teeth are a bit... abstract 😑
+>
+> *(tilts head)* Showing me this in the middle of the night, kid.
+
+> **You:** it's called 通灵 (spirit channeling)
+
+> **DeepSeek:** *(blinks)* Channeling, huh.
+>
+> *(picks up bowl, completely deadpan)* So what did it channel? Tell it to conjure me a bowl of rice while it's at it.
+
+</td><td>
+<img src="app/assets/gallery/chat-deepseek.jpg" width="240">
+</td></tr>
+</table>
+
+Notice what makes it feel human: she reacts before she speaks, she doesn't explain herself,
+she doesn't wrap things up with a summary, and she stays in character (the rice bowl never leaves her hands).
+
 ---
 
 ## Features
