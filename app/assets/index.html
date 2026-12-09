@@ -2035,6 +2035,46 @@ function bindToggles(){
   });
 }
 
+/* ====================== 保存文件（8.20.3） ====================== */
+/* WebView 里 a.download 根本不生效，点了没反应也不报错。
+   改成调原生写到公共「下载」目录，实在没有桥才退回老办法。 */
+function saveFile(name, dataUrlOrText, isBase64){
+  try{
+    var b64 = "";
+    if(isBase64 === true){
+      // 传进来的已经是纯 base64
+      b64 = dataUrlOrText;
+    } else if(typeof dataUrlOrText === "string" && dataUrlOrText.indexOf("data:") === 0){
+      b64 = dataUrlOrText.split(",")[1] || "";
+    } else {
+      // 纯文本，先转 UTF-8 再 base64
+      b64 = btoa(unescape(encodeURIComponent(String(dataUrlOrText))));
+    }
+    if(!b64){ toast("内容是空的"); return false; }
+
+    if(window.AppInfo && AppInfo.saveToDownloads){
+      var got = AppInfo.saveToDownloads(name, b64);
+      if(got){
+        toast("已存到「下载」/" + got);
+        return true;
+      }
+      toast("保存失败，检查一下存储权限");
+      return false;
+    }
+    // 兜底：老办法（多数 WebView 会静默失败）
+    var a = document.createElement("a");
+    a.href = (isBase64 === true) ? ("data:application/octet-stream;base64," + b64) : dataUrlOrText;
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ a.remove(); }, 800);
+    toast("已尝试下载：" + name);
+    return true;
+  }catch(e){
+    toast("保存出错：" + (e.message || "未知"));
+    return false;
+  }
+}
+
 /* ====================== 聊天信息页（8.20.0） ====================== */
 function openChatInfo(){
   var c = state.cur;
@@ -2090,13 +2130,7 @@ if($("ciExport")) $("ciExport").addEventListener("click", function(){
         var who = m.role === "user" ? "我" : dispName(c);
         return who + "：" + String(m.content || "");
       });
-      var blob = new Blob([lines.join("\n")], {type: "text/plain;charset=utf-8"});
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "AI娘-" + dispName(c) + "-" + Date.now() + ".txt";
-      document.body.appendChild(a); a.click();
-      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-      toast("导出好了");
+      saveFile("AI娘-" + dispName(c) + "-" + Date.now() + ".txt", lines.join("\n"));
     }catch(e){ toast("导出失败"); }
   }, 60);
 });
@@ -6082,12 +6116,7 @@ async function exportChatImage(){
         return true;
       }
     });
-    var a = document.createElement("a");
-    a.href = dataUrl;
-    a.download = "AI娘-" + dispName(c) + "-" + Date.now() + ".png";
-    document.body.appendChild(a); a.click();
-    setTimeout(function(){ a.remove(); }, 1200);
-    toast("长图导出好了");
+    saveFile("AI娘-" + dispName(c) + "-" + Date.now() + ".png", dataUrl);
   }catch(e){
     toast("导出失败：" + (e && e.message ? e.message : "未知原因"));
   }finally{
@@ -6180,15 +6209,7 @@ if($("cardExport")) $("cardExport").addEventListener("click", function(){
       bday: bdayOf(c) || ""
     }
   };
-  var txt = JSON.stringify(payload);
-  var blob = new Blob([txt], {type: "application/json"});
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = (payload.card.title || "角色") + ".ainiang.json";
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-  toast("导出好了，在通知栏或下载里");
+  saveFile((payload.card.title || "角色") + ".ainiang.json", JSON.stringify(payload));
 });
 
 /* 已有卡对象时直接入库，SillyTavern 路径复用这段 */
