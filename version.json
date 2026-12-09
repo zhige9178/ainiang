@@ -1,11 +1,11 @@
 {
-  "version": "8.21.2",
-  "note": "加号面板只留红包和文件，去掉和输入栏重复的相册、表情包；文件功能接好了，能读文本类文件放进输入框",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.21.2/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.21.2/AIniang.apk",
+  "version": "8.22.0",
+  "note": "输入栏只留表情，相册收进加号；红包余额每天重置为100，不累积；位置察觉接上了，你在聊天里说漏在国内会被某个角色抓一次",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.21.2/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.21.2/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "isL2SKPb1UrOccIVZhOODb7fzuzjHOcheyRF+iZXJ4eZnoejaYIvXhWABZeWKzeKU3WR8Suxjmn7XS5s7RfOFktGQEXVu8mOwQHsrEkkcriNyYEK32gbWmgBfemNSrvcS/XEM/pmHhSDLiWwWjKMZtdwhVQjks9aagnadkpmRwQwxb81FLixb41Up7GA+8EN5VPjygS7qAf9vxzGIK13CL1qeWmQklCxW8pY0UPnDBG2YN9YIKcm5MnjtFMQ5XV8K5FGglzHlWtk9PYyT3IM6AwRvowyQYIqgFkTRGLW3oegHPAi6abIh7SI6mO56nRViyGNz59iyhPU/ieeRRebOg=="
+  "sig": "yopTTGYrmZi1pKirYsCLk45bQaH/hvSFW0LIzNK7xxWbFFmZfiu13FwzPGgUNkoSFi+7ss8/m5FIE3UFYx/PlcT5HPHh3M0DgtSPW9JO+fVP21wcTuNIj5uBVjMejrqrh/DzZWq/Pdn/cUgZ+bkOCujRe7rIwqibApOmBw0LwmI5ir0KuPfAxMXCR/xu+jLvdqGKh8RfoUqlboGYlmEKGoueggOk6nq7Fw3Xz+Q4DAqm9f5noNJV8FEQPoRDUy7qXwYLhlLC6kNBdQ2SzBuVIzJt6+ujH4+/s9qujF+I1duMDZvWhUVNCQD+69Mo/dYj3vA1eo71LTrwjUDkKjvJnA=="
 }
