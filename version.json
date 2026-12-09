@@ -1,11 +1,11 @@
 {
   "version": "8.21.1",
-  "note": "修改器加了余额编辑：每张卡都能单独改红包余额，清零和满额按钮同时管余额；AI娘 这边会读取修改器写的余额",
+  "note": "聊天页输入栏重做：表情面板、加号面板、发送按钮有字才亮、输入框自动长高；新增模拟红包，余额 100 起，每 10 涨 1 点好感，每天封顶 5 点",
   "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.21.1/AIniang.apk",
   "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.21.1/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
   "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.21.1/AIniangTest.apk",
   "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.21.1/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "sgZTCVpzsss90wRiDCOOhxe6XCZi1qvDw+WsK6/mPmyXpPtO62WOwgpAPMoLabia35dlpYzC41KWqWqKhLHYkbRspFIMr/4D9d2j31mPpGIrx4lZmVhS6HxttMBfyOIp38V4GCEaADMhlomug2S0bvHszfVRrjRixm91gpKTndydI9cYaSRxfCTz4Vd+FhV5yFzGm6IzUdENUXx0Mw/c6PQ+VarK5tkkP8Vxm7Hu/PRdiHNQRp+FsTTNgh5m5P+pSR+CEh52LgSvHQGfYfYlr6lDhbO/7+2dSE6A5dofxyzsk9DVY830N1HESfuQMAnwfAAU4ih2GysPjVmJq10wIA=="
+  "sig": "AWu7lOObDu63oaSijmYPhq6PU9fp5WHW2KIhkwdoboa/cV//pRgVO4jzRpCF0Hq6f5qcARfThCBFM7YmHXZg0hth1+KfYvrWxDByyRimPwEwDMvsOEFOLl8bYChY9Qtt1nZWbcJbRJTUDhhF+kzdBr5SM0V/pTroXag/zP/YqVfxN3qrvfpbHtnwqdaS5OfCLbaJmseBBlIuQt3Qj00PQA8XFOnt5uU2MCoygRqa2xFTEf1EUayT1PhaT+QY6eZO/WfsPr7gxLX848XY/WSGaaKypIi1Zl1dB5gRjdCoCnke2p5Jr9bL0MJdXL9aasAQa5B0USt+8kZsbdcI3/VnhQ=="
 }
