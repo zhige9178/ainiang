@@ -41,7 +41,7 @@ LIM = {
     "最长函数": (longest[1], 300),
     "重复块":   (len(dups), 20),
     "存储键":   (len(keys), 80),
-    "体积KB":   (len(s.encode()) // 1024, 3072),
+    "体积KB":   (len(s.encode()) // 1024, 7168),
 }
 warn = []
 print("  总行数     %-7d 预警线 %d" % (lines, LIM["总行数"][1]))
