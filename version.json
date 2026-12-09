@@ -1,11 +1,11 @@
 {
-  "version": "8.20.3",
-  "note": "导出改成走原生写「下载」目录：长图、聊天记录、角色卡都能真正存下来了，WebView 里 a.download 不生效的问题解决",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.20.3/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.20.3/AIniang.apk",
+  "version": "8.21.0",
+  "note": "输入栏改成微信那套：表情面板、加号面板、发送按钮有字才亮、输入框自动长高；加了模拟红包，余额100起，美国角色用美元国产用人民币，每10涨1好感每天封顶5点",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.21.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.21.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.20.3/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.20.3/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.21.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.21.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "tyiFkPh8oEsXEtfd3YsWm9Y9FKOLLC/3dfgk1v1SfPzmY80qenb+9EpV2ij+M+IRSQ5CMm84kYQxwOi8477pSA7k3Vi8Ox/b1JYRrCuT4ZENn/HKeoitaEm/aRGIerbtEz9Q0HmjYdR4E2lQXeyHDZITWYE73EWbAhzn6WGe63tNq8sN5rZsrgI6HPKJ+M+PKmom0nOtYHkC4v93cG+yyI0MFgXtfvyj015i9ZfSu0eN5xAFTx+8Cn9MjW7li7YHtqs/MqsrDvT+Ck4MNk/tmbHOtZ8mwbH5pRGR6qF7wxsAO/Yc26fVhQF9L7KhFSrRI2wZRG3N3Az7TuB+jkvIvw=="
+  "sig": "GHKRk1nZ8C/eCBI9hj3Qhel6k0z0ENi0lG5OhoANpE+GZ72gsrEfRdIMUfrdEdIrdUtAs6hmmzPqsJ8rAENK2cUvghX6lckAC929i9SFfjBs0ipI1VaDQBSQXfUAS2roJC4cvuRQELGTk6nPJhw10sQY3AWP1QwXWemlBIyTwWbFDg9n3dcLQEk186ZNtLRWlqOGUgM9Hgd2atrrZJokpffUBwb+TJzX2nNJ44l+HZ4H6YtcRa9jnS6XKyarJuLUZFAt+t93AcspTXZGahC/6GMPYwcus93KSTzDs4WSuGlOAxbWJlDlmL8pEFmcxPXed90dXTIVe7nQNJHchpjjMg=="
 }
