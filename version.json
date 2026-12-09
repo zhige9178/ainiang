@@ -1,11 +1,11 @@
 {
-  "version": "8.33.0",
-  "note": "英文覆盖面扩大：首页大标题、副标题、搜索框、底部导航、余额页、设置页说明、我的页都跟着切了；同时修了安卓10上一片白的问题",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.33.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.33.0/AIniang.apk",
+  "version": "8.34.0",
+  "note": "把 CSS Grid 全部换成 flex，OPPO 这类国产 ROM 的 WebView 对 grid 支持不稳，卡片区会整片空白；同时图片加载失败时会显示首字而不是留白",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.34.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.34.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.33.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.33.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.34.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.34.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "kDvnRUtfAuWd+dNJZWLXnuS5wP7q1rOI3iKGtHZMbOn+Dkv2sdeBcx8+IPZcPY/q8Hp4VTULPROJuWqS++NMnqpOKq4Yj5YDRnfy5rsgSWpHZwpZWzTFDTRkvgeTvtg+NaNEucJ2MxmzKGuOuHXkhVrjIlcu9pgd5grwvkzjOXwDF3JOB7lPSZEahyNKeb2VRTlXqkNOOrENukr5QWWl92fz+HTg7I0VE2j1W2v/j5W6gMrUf9ILzpiXVIoi6c444BnGgRppXPS+MEgtU7Aht0tsjTItO9OPezJtpylbWEdlxvG97Z+yyTLaJ3MsvgknDbboDBDrHhxr80v7YQTGew=="
+  "sig": "aZAt0BISgqevGUfm24991vE7FNLCXwvgxTlfkV0bbCEfIzs7CtHGPgQa9DqlJYmGqbBmds9VxVpXr8gP6JpFEBovR0zMhvOQrgVOclqja8J6trp7LzY3Mxd8Z3KEddCOvG0zSu/Az4k0xq+Cev2miJ14zDDGN2QoHv6WPIoD+QU8MdQTRRE+66CNI6ll9HuN60WAa2CgvcX47Nic8NW/iggfFq7oMXjV73a0AxugLk4OiBpZUwQwY5OVQb7KWmou456KuPweHG1croR4gHGVw3DoP/dSJoFJHUszWO+7a4XOgUgNMcp+KTQ+qJByDKyZik7s+33/E1Iqb3eoyYQw9w=="
 }
