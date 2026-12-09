@@ -1,11 +1,11 @@
 {
-  "version": "8.26.0",
-  "note": "设置页精简成 12 项，分「常用 / 玩法 / 数据与扩展 / 其他」四组，AI 接口放第一位；关着的弹层不再参与布局计算，首屏快一些",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.26.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.26.0/AIniang.apk",
+  "version": "8.27.0",
+  "note": "聊久了不容易变客服腔：每 5 轮在最近位置重新提醒她是谁，上一轮说话走样了下一轮就按回去；记忆改成三层，多了一段一直带着的人物档案，她不会再忘了你是谁",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.27.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.27.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.26.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.26.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.27.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.27.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "hsSmL5r/wxET4U1Wb11IvSjL28S/CROWZ1lDit6JOYoZM2ZbAFCqIxkHJT7rjSQeTZQ104CjkQQLHKdL/cAZhykNl7jdMgEpDU8RuCjPIgTQ7fcMPBqdxXTzAmZ4LxstguWM2IR3e/XDUiKWWQa64z+xu7BK0twmMmVqSgCHIwHQBQk7KunGuZAmMpcMNZmyAzVEfNoHglgAVUDX88G5PuT+gpbbSUFkk3Y9klSqHhDr+B4YF4KDMPBFH5F0ldRcvc8S9IOTxiYiXcWshXSELfEmuIzi4hdY596gN87hxqWh4gEAogvRsPzMf5FX0cI5d1olyHVwnoaPMJi4IEgo/A=="
+  "sig": "xRtVZQO8va6MXJQIx++yyM3tUbPPsDZnvsHzn6Mq9lJeUQlUlDNPS3Au/woAe6bfws4QmHiY8OJNNMkX++PBJhGWoeTZ94AoLoqdlYPd8Da3+ezxUHuBqvGi/7gM2jpSEak/mtCjBQ5MadMiJa/eW/x+l6KEv7S+m7djC/Oj83lKUz+tM49Agxt4X+Mc6x0ok6GepG/1sSMz1s4pH/yKbSwxzA9CmvWPVbKk1X5qq82x8sNs7WifnhfcSpKLf11xUfOB25FkibpdicV0J69mqLo3cwCwvG3pR1zdlcevGU7ILGQkfIKCBYCZLy8fYnsIDSXrVXVtD5RuAsPhQN3+zg=="
 }
