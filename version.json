@@ -1,11 +1,11 @@
 {
-  "version": "8.22.2",
-  "note": "红包额度改成按天锁：当天好感度涨了额度也不变，第二天0点按新好感度重算；聊天信息页里能看今天多少、发了多少、还剩多少",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.2/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.2/AIniang.apk",
+  "version": "8.22.3",
+  "note": "十个玩法开关从二级页面搬出来，直接在设置页里能看见能拨；换版本时红包额度、封禁状态自动清零，不会把旧数据带过来",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.3/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.3/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.2/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.2/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.3/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.3/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "tgjxF6x19RK+Wh3ivrK27HpW5vOgPuV97k3u0I5FL1OswrMIHKV1DHmfEuYmiPIm0ToCIFLtyxlnU80+zt6bAWpLiyMgI/QmArtk6IAp6QVtu/I94vB1WMYfdchcIYREn4ByzPm3rTntkLU0Z4/IHjF4TSCWQPfMET2IAlnJ2JUkHM9RZEjUJr9Wq4vtc4pTVYEES7utBNvuIfx6FqIlCWxTcH35wkgZMIMnITs8jC92aqHp54SBCmErUl9t8Zw4FCW6+Q2+vgywH/u8l7nwqdZgX6/Vxn8jvxleOJoBtlzlDqO6z0eJR8RFQqWLqU1EDDcMkWNYx+UGOYpEfK1ngQ=="
+  "sig": "rAfdMzPfPg5wkK7+GwXhDxmv8H7ttlbN0c/iorKCYpwd+7leB8Q96KYLDJzCGzOfU9hUapvTX2GIezVEm3WhBALZI441dcHJ0IKvXZSSyxjhZIxtMhVnPzwKEcmbgVxwBDoGi11w2D/crdMOmwkCW1blPiX22GW+AAsK9ubtLZyrUbL+e8bkFvH1JvL7WwQud6uf32ryuoETJid0/wQyyp6bfvdy/810GUK11JgHWxhTylRSMvfInhHDKssEGWW9FP/ajydxyAOLnXzLc0vWHlfomtVMHlJ3bfBonRx4kfSjGx3Sx1IwIflAGB1uR2PG5bZmVIEVC1Cw6XFYXa0DAw=="
 }
