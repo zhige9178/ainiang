@@ -1,11 +1,11 @@
 {
-  "version": "8.27.0",
-  "note": "聊久了不容易变客服腔：每 5 轮在最近位置重新提醒她是谁，上一轮说话走样了下一轮就按回去；记忆改成三层，多了一段一直带着的人物档案，她不会再忘了你是谁",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.27.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.27.0/AIniang.apk",
+  "version": "8.28.0",
+  "note": "图片不再受5MB限制，存不下的自动转扩展存储，能存几百张；每次带的提示词从8300字减到4500字，人设更突出，底线一条没少",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.28.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.28.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.27.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.27.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.28.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.28.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "xRtVZQO8va6MXJQIx++yyM3tUbPPsDZnvsHzn6Mq9lJeUQlUlDNPS3Au/woAe6bfws4QmHiY8OJNNMkX++PBJhGWoeTZ94AoLoqdlYPd8Da3+ezxUHuBqvGi/7gM2jpSEak/mtCjBQ5MadMiJa/eW/x+l6KEv7S+m7djC/Oj83lKUz+tM49Agxt4X+Mc6x0ok6GepG/1sSMz1s4pH/yKbSwxzA9CmvWPVbKk1X5qq82x8sNs7WifnhfcSpKLf11xUfOB25FkibpdicV0J69mqLo3cwCwvG3pR1zdlcevGU7ILGQkfIKCBYCZLy8fYnsIDSXrVXVtD5RuAsPhQN3+zg=="
+  "sig": "llFBS8DlfTW7bOsD2L7sbLMKKKMioiQoWsPVArMB6QWhtxjHAVSjvmI2UB+N0G1IckI1wK3UdQk0RJ8aieONuxYXJA3lJU2e7umw4LVcY2V9MQskn011RjOlgkc9eokDZIZrXMXj0BqbGGODnx7/1t5eHKXRmNE0LkywZRATR9eh1mNYXovJbRlUGeuO/gLRiEDstUIbHx8GLGjKwCQIQJv4SZzHLzMdUxFaaasfCukYm8pHcspvil4ERFm79mCWK7I/tWieZAqJd3cMWWrAJeIanwNfVgvm4qTQDbMyroxO411UYiZZYnlpSbhPxZsoM9y3dQSXDe6n/4lLtIpHaA=="
 }
