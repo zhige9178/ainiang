@@ -1,11 +1,11 @@
 {
-  "version": "8.37.0",
-  "note": "表情问题修好了：你自己加的表情现在排在提示词最前面，她一定看得见；而且明确告诉她「他点名要哪个就直接发」，不许用动作或说话代替",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.37.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.37.0/AIniang.apk",
+  "version": "8.38.0",
+  "note": "表情改成代码强制：你点名要哪个表情，抓到就直接替你发出去，模型想演也演不了；不依赖它自己想起来",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.38.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.38.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.37.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.37.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.38.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.38.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "Z6v45IRkcIxKLnDT7NKs3B6g4ihorDuiSXvbhzPbtGymX8dYECWb3QkfLHp7AHOKHpZ7ANsJR87JA6jRQqGvWMYhcMFGe2xVh+U7KjSP21DEu27HgPp9JpCSI1aaCmxWK9OPljUOCMAM+7o7Q/e4UeUCm/HsO08/9Hy4UfnXRIKPQAgHpvm2jRk7Vjw49I3dFGb/xSHRA5UzMKflies0pMVfH54x7DjMcgHCMYpy/8dZ4Psf9y69IBaGeJOXK/39//l4DiGBHpkn11kUq7XmoiHn8HRv9vgBFznhNwWlD+9ovSE5iskmti2MCuUaa/MWF6D9770HKLmSU8YuUURiYQ=="
+  "sig": "0jrWNrnEZD3mXCFCnXwMjQVmZ6Q9k8P24ItJI5uGfICTx1SLNF6cC4fxZ0r2vDEhIgwzShFUAsRHbBzjfmGP7LSbOvEz6K4CADzAchqABOiycrrbu0mMM50EZNFp+GPQP35bMo3GhX86PZDzH7cArJmluKOhKDbCqvbRwa3iugcRAfRrisscpqloVpLzf0ZO10/Fk3qm3YuyeE7nlHqOHu30mIVaRKtP2UJcR0UacH2cBCwXP6MaQKKO3Tcvt2+mvZiKRJundwnw6FCrg3PG4aXa+Lhf0W58UJ+98W/u2uRVpC5FFdrCYBoqo7AgV7WpglohfWUsgF/EbWgm9qh1Wg=="
 }
