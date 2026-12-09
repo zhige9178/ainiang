@@ -579,7 +579,7 @@
     border-radius:10px;display:flex;align-items:center;justify-content:center}
   .pp-emo button:active{background:rgba(0,0,0,.06)}
   .pp-emo button img{width:100%;height:100%;object-fit:cover;border-radius:8px}
-  .pp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .pp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:200px;margin:0 auto}
   .pp-item{background:none;border:none;display:flex;flex-direction:column;align-items:center;
     gap:7px;cursor:pointer;padding:6px}
   .pp-item span{width:52px;height:52px;border-radius:14px;background:var(--bg);
@@ -935,6 +935,7 @@
       <button class="bar-btn" id="emoBtn" title="表情">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/></svg>
       </button>
+      <input type="file" id="fileDoc" accept=".txt,.md,.json,.csv,.log,.yml,.yaml,.xml,.html,.js,.ts,.py,.java,.c,.cpp,.go,.rs,.sh,.sql,.ini,.conf" hidden>
       <textarea id="chatInput" rows="1" placeholder="说点什么…"></textarea>
       <button class="bar-btn" id="plusBtn" title="更多">
         <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
@@ -950,10 +951,8 @@
     <!-- 加号面板 -->
     <div class="panel-pop" id="plusPanel">
       <div class="pp-grid">
-        <button class="pp-item" id="ppImg"><span>🖼️</span><i>相册</i></button>
-        <button class="pp-item" id="ppFile"><span>📄</span><i>文件</i></button>
         <button class="pp-item" id="ppRed"><span>🧧</span><i>红包</i></button>
-        <button class="pp-item" id="ppStk"><span>😊</span><i>表情包</i></button>
+        <button class="pp-item" id="ppFile"><span>📄</span><i>文件</i></button>
       </div>
     </div>
   </section>
@@ -2219,6 +2218,43 @@ function openRedPacket(){
       });
     });
 }
+
+/* 发文件：只读文本类，PDF/Word 需要额外的库，暂时不收 */
+var DOC_OK = /\.(txt|md|markdown|json|csv|log|yml|yaml|xml|html|js|ts|py|java|c|cpp|go|rs|sh|sql|ini|conf)$/i;
+var DOC_MAX = 6000;
+
+if($("ppFile")) $("ppFile").addEventListener("click", function(){
+  togglePanel(null);
+  if($("fileDoc")) $("fileDoc").click();
+});
+
+if($("fileDoc")) $("fileDoc").onchange = function(){
+  var f = this.files && this.files[0];
+  this.value = "";
+  if(!f) return;
+  if(!DOC_OK.test(f.name || "")){
+    toast("只收文本类文件（PDF/Word 还不支持）");
+    return;
+  }
+  if(f.size > 2 * 1024 * 1024){ toast("文件太大了（上限 2 MB）"); return; }
+  var r = new FileReader();
+  r.onload = function(){
+    var txt = String(r.result || "");
+    var cut = txt.length > DOC_MAX;
+    var head = "【文件：" + f.name + "（" + (f.size/1024).toFixed(1) + " KB"
+             + (cut ? "，只读了前 " + DOC_MAX + " 字" : "") + "）】";
+    var msg = head + "\n\n```\n" + txt.slice(0, DOC_MAX) + "\n```";
+    var ta = $("chatInput");
+    if(ta){
+      ta.value = ta.value ? (ta.value + "\n\n" + msg) : msg;
+      autoGrow();
+      ta.focus();
+    }
+    toast("文件内容进输入框了，可以补一句让她做什么");
+  };
+  r.onerror = function(){ toast("这个文件读不出来"); };
+  r.readAsText(f);
+};
 
 if($("ppRed")) $("ppRed").addEventListener("click", function(){
   togglePanel(null);
