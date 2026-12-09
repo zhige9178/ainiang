@@ -1,11 +1,11 @@
 {
-  "version": "8.22.0",
-  "note": "输入栏只留表情，相册收进加号；红包余额每天重置为100，不累积；位置察觉接上了，你在聊天里说漏在国内会被某个角色抓一次",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.0/AIniang.apk",
+  "version": "8.22.1",
+  "note": "红包额度改成跟好感度走：好感度×10，最低100；生日当天给5000但好感度涨得慢一半",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.1/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.1/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.1/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.1/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "yopTTGYrmZi1pKirYsCLk45bQaH/hvSFW0LIzNK7xxWbFFmZfiu13FwzPGgUNkoSFi+7ss8/m5FIE3UFYx/PlcT5HPHh3M0DgtSPW9JO+fVP21wcTuNIj5uBVjMejrqrh/DzZWq/Pdn/cUgZ+bkOCujRe7rIwqibApOmBw0LwmI5ir0KuPfAxMXCR/xu+jLvdqGKh8RfoUqlboGYlmEKGoueggOk6nq7Fw3Xz+Q4DAqm9f5noNJV8FEQPoRDUy7qXwYLhlLC6kNBdQ2SzBuVIzJt6+ujH4+/s9qujF+I1duMDZvWhUVNCQD+69Mo/dYj3vA1eo71LTrwjUDkKjvJnA=="
+  "sig": "xw3IiPkeXAwFhCMQWzoscFxQmeMCJX9TZLrBLDcU6wRSd8Pt4yQtV1O+8fnNgxLYAZ+32sKvcEJFdbM2UxxkuT1/TBUX3s+ENuOQ+gYOam7WeQlrDJZswTbkRvYLSpHVmHOJJW3rXotLY+QT8bZ1qT9bNfJGtkcLV3JB72VZPixcAtSjthdLXaVaTr9kEOvSZeIRnFOFvrQR6l5SN6xkPb/bWPTknIT2ErOHP+rH0b7tzOWI6dwGyTk66c6Uxu/ea94XsM7pq/6M+NkICzllYdzsUKSJCyJNScI4IONhjlL+YIc3YFV9wgFgdpH+XQz4H6IvFivjIQkL2D2PQaIj4A=="
 }
