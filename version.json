@@ -1,11 +1,11 @@
 {
-  "version": "8.28.0",
-  "note": "图片不再受5MB限制，存不下的自动转扩展存储，能存几百张；每次带的提示词从8300字减到4500字，人设更突出，底线一条没少",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.28.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.28.0/AIniang.apk",
+  "version": "8.29.0",
+  "note": "上下文改成按 token 挑，短对话多带几轮、长对话不会爆；聊天记录分页渲染，几百条也不卡；备份大文件拆片写；星图光晕改成贴图，掉帧问题解决",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.29.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.29.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.28.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.28.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.29.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.29.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "llFBS8DlfTW7bOsD2L7sbLMKKKMioiQoWsPVArMB6QWhtxjHAVSjvmI2UB+N0G1IckI1wK3UdQk0RJ8aieONuxYXJA3lJU2e7umw4LVcY2V9MQskn011RjOlgkc9eokDZIZrXMXj0BqbGGODnx7/1t5eHKXRmNE0LkywZRATR9eh1mNYXovJbRlUGeuO/gLRiEDstUIbHx8GLGjKwCQIQJv4SZzHLzMdUxFaaasfCukYm8pHcspvil4ERFm79mCWK7I/tWieZAqJd3cMWWrAJeIanwNfVgvm4qTQDbMyroxO411UYiZZYnlpSbhPxZsoM9y3dQSXDe6n/4lLtIpHaA=="
+  "sig": "GeDCAsmtZMQndiafwprkFM8fQe/Ij12oGZxK/kpROMD4QKPkgUoDZhirq5LamQu7EE2O/3pG9LSxeK5/2nPnQ52YcdzpifCzifbj+J7bfW8rFdaxnXqPZ+ITge1ifBchXx2usPZRsgL36mS1UqeHTX37/OUgmMUTRwpTLuQO3qbWTp0pL+zzB/q2TR8KTgSVKd6mRN5lbpNvswnnsEc6tMw8jPMTXslZlshQ0MJT+8sC5k9bxHEkCQzuVKVmEPbbFcsokAo0Wm/ieBvUXOiu1LSIoe4O6E2lKQwcZG20RKvIM2AoBTC5IrqGaZi9ylcC82jpSzk3fFhQcHr1E+VIBw=="
 }
