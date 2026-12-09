@@ -3692,7 +3692,7 @@ function cardHTML(c){
     ? '<img src="' + src + '" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">'
     : '<div class="none">' + (c.title || "?").slice(0,1) + '</div>';
   var tag = (c.tags && c.tags[0]) || "角色";
-  return '<article class="card" data-id="' + c.id + '">' +
+  return '<article class="card" data-id="' + String(c.id) + '">' +
       '<div class="thumb">' + img + (isBirthday(c) ? '<span class="bday-mark">🎂 今天生日</span>' : '') + (hasUnread(c) ? '<span class="unread-dot"></span>' : '') + '</div>' +
       '<div class="card-body">' +
         '<div class="card-title">' + dispName(c) + '</div>' +
@@ -3710,12 +3710,20 @@ function render(keyword){
     });
   }
   var box = $("cards");
-  box.innerHTML = list.length
-    ? list.map(cardHTML).join("")
-    : '<div class="empty-tip">没有找到相关的角色</div>';
-  box.querySelectorAll(".card").forEach(function(el){
-    el.addEventListener("click", function(){ openChat(+el.dataset.id); });
-  });
+  if(!box) return;
+  var html = "";
+  for(var i = 0; i < list.length; i++){
+    // 一张卡出问题不该让整片空白
+    try{ html += cardHTML(list[i]); }
+    catch(e){ showErrBanner("卡片 " + (list[i] && list[i].title) + " 画不出来：" + e.message); }
+  }
+  box.innerHTML = html || '<div class="empty-tip">没有找到相关的角色</div>';
+  var cards = box.querySelectorAll(".card");
+  for(var j = 0; j < cards.length; j++){
+    (function(el){
+      el.addEventListener("click", function(){ openChat(+el.getAttribute("data-id")); });
+    })(cards[j]);
+  }
 }
 
 var searchBox = $("searchInput");
@@ -9217,13 +9225,16 @@ function askTypeDelete(onYes){
 }
 
 /* ====================== 设置二级页 ====================== */
-(Array.prototype.forEach).call(document.querySelectorAll("[data-open]"), function(el){
-  el.addEventListener("click", function(){
-    var id = el.getAttribute("data-open");
-    var sh = $(id);
-    if(sh) sh.classList.add("open");
-  });
-});
+var _opens = document.querySelectorAll("[data-open]");
+for(var _oi = 0; _oi < _opens.length; _oi++){
+  (function(el){
+    el.addEventListener("click", function(){
+      var id = el.getAttribute("data-open");
+      var sh = $(id);
+      if(sh) sh.classList.add("open");
+    });
+  })(_opens[_oi]);
+}
 (Array.prototype.forEach).call(document.querySelectorAll("[data-close]"), function(el){
   el.addEventListener("click", function(){
     var id = el.getAttribute("data-close");
@@ -9234,9 +9245,27 @@ function askTypeDelete(onYes){
 
 /* ====================== 崩溃记录 ====================== */
 var errLog = [];
+function showErrBanner(msg){
+  try{
+    var b = document.getElementById("errBanner");
+    if(!b){
+      b = document.createElement("div");
+      b.id = "errBanner";
+      b.style.cssText = "position:fixed;left:8px;right:8px;top:8px;z-index:9999;"
+        + "background:#fff3f3;border:1px solid #ff9aa8;color:#a01a3a;border-radius:12px;"
+        + "padding:10px 12px;font-size:11px;line-height:1.5;font-family:monospace;"
+        + "max-height:40%;overflow:auto;box-shadow:0 4px 16px rgba(0,0,0,.15);word-break:break-all";
+      b.onclick = function(){ b.remove(); };
+      document.body.appendChild(b);
+    }
+    b.textContent += (b.textContent ? "\n" : "") + msg;
+  }catch(e){}
+}
+
 window.addEventListener("error", function(e){
   try{
     errLog.push({t: Date.now(), m: e.message || "", s: (e.filename || "") + ":" + (e.lineno || 0)});
+    showErrBanner("❌ " + (e.message || "") + "  @行" + (e.lineno || 0));
     if(errLog.length > 30) errLog = errLog.slice(-30);
     localStorage.setItem("err_log", JSON.stringify(errLog));
   }catch(x){}
@@ -9244,6 +9273,7 @@ window.addEventListener("error", function(e){
 window.addEventListener("unhandledrejection", function(e){
   try{
     errLog.push({t: Date.now(), m: String((e.reason && e.reason.message) || e.reason || ""), s: "promise"});
+    showErrBanner("❌ (promise) " + String((e.reason && e.reason.message) || e.reason || ""));
     if(errLog.length > 30) errLog = errLog.slice(-30);
     localStorage.setItem("err_log", JSON.stringify(errLog));
   }catch(x){}
@@ -10399,6 +10429,7 @@ bindFile($("fileCard"), function(t){
 /* ====================== 初始化 ====================== */
 
 (function init(){
+  try{
   bigBoxInit();
   // 更新版本不动任何用户数据：金额、封禁、抓过的记录都原样保留
   restoreAll();
@@ -10410,6 +10441,11 @@ bindFile($("fileCard"), function(t){
   });
   loadLikes();   // 自建角色的喜好从本地补回来
   render("");
+  }catch(e){
+    showErrBanner("❌ 启动失败：" + (e && e.message ? e.message : e));
+    try{ var box = document.getElementById("cards"); if(box) box.innerHTML =
+      '<div style="padding:20px;font-size:13px;color:#a01a3a">启动出错了，把上面那段红字截图发给作者</div>'; }catch(x){}
+  }
 })();
 
 /* 安卓返回键 */
