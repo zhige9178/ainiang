@@ -13,6 +13,8 @@
 
 ---
 
+> ⚠️ **Requires WebView / Chrome 80 or newer.** On Android 11 and older the page may show but nothing responds — [see Compatibility](#compatibility).
+
 ## Screenshots
 
 <table>
@@ -53,6 +55,57 @@ This is DeepSeek, whose persona is "blunt, broke, always holding a bowl of rice"
 
 Notice what makes it feel human: she reacts before she speaks, she doesn't explain herself,
 she doesn't wrap things up with a summary, and she stays in character (the rice bowl never leaves her hands).
+
+---
+
+## Compatibility
+
+### ✅ Works
+
+| Device / System | Result |
+|---|---|
+| Android 13+ (WebView 108+) | Verified |
+| vivo Y35+ / OriginOS 3 / Android 13 | **Verified working** |
+| Android 12 | Expected to work |
+| Any device with **Chrome / WebView 80 or newer** | Expected to work |
+
+### ⚠️ May not work
+
+| Device / System | Status |
+|---|---|
+| **OPPO Reno2 / ColorOS 11.1 / Android 11** | **Reported broken** — page renders but nothing responds |
+| Android 11 and older | Depends on the WebView version |
+| Any device with **Chrome / WebView below 80** | Will not run |
+
+### Why
+
+The app is a single HTML file running inside Android's WebView. It uses
+`?.` (optional chaining) and `??` (nullish coalescing), which need
+**Chrome 80+**. On older WebViews the whole script fails to parse — the page
+shows up but every tap does nothing.
+
+Some Chinese ROMs (ColorOS, MIUI, EMUI) ship a modified WebView whose syntax
+support lags behind the official Chromium build.
+
+### Check your WebView version
+
+Open this in your phone's browser:
+
+```
+https://liulanmi.com/labs/core
+```
+
+- **80 or higher** → should work
+- **below 80** → update **Android System WebView** and **Chrome** from your app store
+
+On OPPO it may be listed as 「WebView 浏览器」or「谷歌浏览器」. Update both.
+
+### Minimum requirements
+
+```
+Android 8.0+ (API 26)
+WebView / Chrome 80+
+```
 
 ---
 
