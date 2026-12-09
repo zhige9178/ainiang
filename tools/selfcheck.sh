@@ -53,6 +53,35 @@ if [ -f $IDX ]; then
   SZ=$(stat -c%s $IDX); ok "index.html 存在（$((SZ/1024)) KB）"
   CMT=$(grep -c '/\* =====' $IDX)
   [ "$CMT" -gt 25 ] && ok "源码是未混淆版（$CMT 个注释块）" || bad "只有 $CMT 个注释块 → 源码可能是混淆版！从 .src_backup.html 还原"
+  # 弹层的层叠顺序：二级页面必须排在触发它的页面之后，否则会被盖住（8.22.5 踩过这个坑）
+  python3 - "$IDX" <<'PY2'
+import io, re, sys
+s = io.open(sys.argv[1], encoding="utf-8").read()
+# 每个 sheet 的 id 和起始位置
+sheets = [(m.group(1), m.start()) for m in re.finditer(r'<div class="sheet" id="([^"]+)"', s)]
+pos = dict(sheets)
+opens = {}
+for m in re.finditer(r'data-open="([^"]+)"', s):
+    t = m.group(1)
+    if t not in opens: opens[t] = m.start()
+bad = []
+for target, trig in opens.items():
+    if target not in pos: continue
+    # 触发点在某个 sheet 内部吗
+    owner = None
+    for name, start in sheets:
+        if start < trig:
+            owner = name
+    if owner and owner != target and pos[target] < pos.get(owner, 0):
+        bad.append((owner, target))
+if bad:
+    for o, t in bad:
+        print("  \033[31mFAIL\033[0m  「%s」的页面在「%s」前面，打开会被盖住" % (t, o))
+    sys.exit(1)
+else:
+    print("  \033[32mOK\033[0m   弹层层叠顺序正常（二级页面都在触发者之后）")
+PY2
+  [ $? -ne 0 ] && FAIL=$((FAIL+1))
   python3 - "$IDX" <<'PY'
 import io, re, sys
 s = io.open(sys.argv[1], encoding="utf-8").read()
