@@ -9433,22 +9433,7 @@ bindFile($("fileCard"), function(t){
 
 (function init(){
   bigBoxInit();
-  // 换版本就把红包清一遍：免得旧额度带到新版里
-  try{
-    var _ver = "";
-    try{ _ver = (window.AppInfo && AppInfo.version) ? AppInfo.version() : ""; }catch(e){}
-    var _last = localStorage.getItem("last_app_ver") || "";
-    if(_ver && _ver !== _last){
-      var _del = [];
-      for(var _i = 0; _i < localStorage.length; _i++){
-        var _k = localStorage.key(_i);
-        if(_k && (/^rp_/.test(_k) || /^mute_/.test(_k) || /^caught_/.test(_k))) _del.push(_k);
-      }
-      _del.forEach(function(k){ localStorage.removeItem(k); });
-      localStorage.setItem("last_app_ver", _ver);
-      if(_last) console.log("版本从 " + _last + " 更新到 " + _ver + "，红包数据已重置");
-    }
-  }catch(e){}
+  // 更新版本不动任何用户数据：金额、封禁、抓过的记录都原样保留
   restoreAll();
   pullStats();
   var list = [];
