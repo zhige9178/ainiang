@@ -7993,7 +7993,8 @@ function pushStats(){
         name: c.title,
         aff: getAff(c.id),
         yand: isYandere(c.id) ? 1 : 0,
-        gore: (typeof goreOn === "function" && goreOn(c.id)) ? 1 : 0
+        gore: (typeof goreOn === "function" && goreOn(c.id)) ? 1 : 0,
+        rp: (function(){ try{ return getRp(c.id).bal; }catch(e){ return 100; } })()
       };
     });
     SaveBox.write(JSON.stringify(obj));
@@ -8014,6 +8015,14 @@ function pullStats(){
       }
       if(v.yand !== undefined) localStorage.setItem("yand_" + id, v.yand ? "1" : "0");
       if(v.gore !== undefined) localStorage.setItem("gore_" + id, v.gore ? "1" : "0");
+      // 修改器里改的余额也同步进来
+      if(typeof v.rp === "number"){
+        try{
+          var _o = getRp(id);
+          _o.bal = Math.max(0, v.rp);
+          saveRp(id, _o);
+        }catch(e){}
+      }
     });
   }catch(e){}
 }
