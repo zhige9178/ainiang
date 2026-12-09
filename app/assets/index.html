@@ -662,8 +662,6 @@
   .sheet{
     position:absolute;top:0;right:0;bottom:0;left:0;z-index:150;background:var(--bg);
     opacity:0;pointer-events:none;transition:opacity .12s linear;
-    /* 关着的时候不参与布局和绘制，首屏能省下不少活 */
-    content-visibility:auto;contain-intrinsic-size:auto 600px;
     display:flex;flex-direction:column;overflow:hidden;
   }
   .sheet.open{opacity:1;pointer-events:auto}
@@ -1514,6 +1512,7 @@
       <div class="setting-item" data-open="webSheet"><div class="si-icon">🌐</div><div class="si-body"><div class="si-title">联网搜索</div><div class="si-sub">查最新消息</div></div><div class="si-arrow">›</div></div>
 
       <div class="sg-title">其他</div>
+      <div class="setting-item" id="updItem"><div class="si-icon">⬆️</div><div class="si-body"><div class="si-title">检查更新</div><div class="si-sub" id="updSub">当前版本 —</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="helpSheet"><div class="si-icon">❓</div><div class="si-body"><div class="si-title">帮助与关于</div><div class="si-sub">新手引导、版本、免责声明</div></div><div class="si-arrow">›</div></div>
     </div>
     </div>
@@ -1727,6 +1726,7 @@
         <button class="ghost-btn" id="guideAgain">再看一遍新手引导</button>
         <button class="ghost-btn" id="discAgain">查看免责声明</button>
         <button class="ghost-btn" id="privacyBtn">查看隐私政策</button>
+        <button class="ghost-btn" id="aboutBtn">关于与更新<b id="aboutVer"></b></button>
 
         <button class="ghost-btn" id="errLogBtn">查看错误记录</button>
         <button class="ghost-btn" id="permBtn">开启存档同步（给修改器用）</button>
@@ -2449,6 +2449,24 @@ function aiToneHits(text){
   });
   return out;
 }
+
+if($("aboutBtn")) $("aboutBtn").addEventListener("click", function(){
+  $("helpSheet").classList.remove("open");
+  setTimeout(function(){ $("aboutSheet").classList.add("open"); }, 60);
+});
+if($("updItem")) $("updItem").addEventListener("click", function(){
+  $("settingsSheet").classList.remove("open");
+  setTimeout(function(){
+    $("aboutSheet").classList.add("open");
+    var b = $("updCheck");
+    if(b) setTimeout(function(){ b.click(); }, 260);
+  }, 60);
+});
+
+if($("guideAgain")) $("guideAgain").addEventListener("click", function(){
+  $("helpSheet").classList.remove("open");
+  setTimeout(function(){ try{ openGuide(); }catch(e){} }, 120);
+});
 
 /* ====================== 语言（8.31.0） ====================== */
 /* 只有一套文案，但两套说法。英文用户看英文，中文用户看中文。
@@ -9196,6 +9214,11 @@ if($("discOk")) $("discOk").addEventListener("click", function(){
   localStorage.setItem("disc_ok", "1");
   $("discSheet").classList.remove("open");
   try{ applyLang(); }catch(e){}
+  try{
+    var _v = (window.AppInfo && AppInfo.version) ? AppInfo.version() : "";
+    if($("updSub")) $("updSub").textContent = "当前版本 " + (_v || "—");
+    if($("aboutVer")) $("aboutVer").textContent = _v ? (" " + _v) : "";
+  }catch(e){}
   if($("langVal")) $("langVal").textContent = (isEN() ? "English" : "中文") + " ›";
   if(!localStorage.getItem("onboarded")) setTimeout(function(){ if($("guide")) openGuide(); }, 300);
 });
