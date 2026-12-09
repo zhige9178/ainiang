@@ -561,6 +561,15 @@
   .bubble blockquote{margin:8px 0;padding-left:10px;border-left:3px solid rgba(0,0,0,.12);color:rgba(0,0,0,.55)}
   .bubble h1,.bubble h2,.bubble h3{font-size:.9375rem;margin:10px 0 6px;font-weight:700}
 
+  /* ---------- 设置页常驻开关 ---------- */
+  .tune-box{background:var(--card);border-radius:16px;overflow:hidden;margin-bottom:10px}
+  .tune-row{display:flex;align-items:center;justify-content:space-between;
+    padding:13px 16px;border-bottom:1px solid var(--line)}
+  .tune-row:last-child{border-bottom:none}
+  .tune-row b{display:block;font-size:.8125rem;font-weight:600}
+  .tune-row span{display:block;font-size:.625rem;color:var(--sub);margin-top:2px;line-height:1.4}
+  .tune-row input[type=checkbox]{width:42px;height:24px;flex:none}
+
   /* ---------- 输入栏（微信风） ---------- */
   .bar-btn{width:36px;height:36px;border-radius:50%;border:none;background:var(--card);
     box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
@@ -1588,7 +1597,20 @@
       <div class="setting-item" data-open="visionSheet"><div class="si-icon">🖼️</div><div class="si-body"><div class="si-title">看图（视觉模型）</div><div class="si-sub">能看图的模型，可加多个</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="voiceSheet"><div class="si-icon">🔊</div><div class="si-body"><div class="si-title">语音朗读</div><div class="si-sub">让她出声，音色在聊天里调</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="dataSheet"><div class="si-icon">💾</div><div class="si-body"><div class="si-title">数据</div><div class="si-sub">备份、换手机、清空</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="tuneSheet"><div class="si-icon">🎛️</div><div class="si-body"><div class="si-title">玩法开关</div><div class="si-sub">拟人化、记忆、摘要、群聊主持人</div></div><div class="si-arrow">›</div></div>
+
+      <div class="label" style="margin-top:24px">玩法开关</div>
+      <div class="tune-box">
+        <div class="tune-row"><div><b>上下文摘要</b><span>老对话压成一段，省 token</span></div><input type="checkbox" id="tgSummary"></div>
+        <div class="tune-row"><div><b>拟人化节奏</b><span>回话延迟、长回复拆条</span></div><input type="checkbox" id="tgHuman"></div>
+        <div class="tune-row"><div><b>学你说话</b><span>跟着你的句子长短走</span></div><input type="checkbox" id="tgUstyle"></div>
+        <div class="tune-row"><div><b>Token 统计</b><span>记下每轮大概花了多少</span></div><input type="checkbox" id="tgUsage"></div>
+        <div class="tune-row"><div><b>长期记忆</b><span>关掉她就不记事</span></div><input type="checkbox" id="tgMem"></div>
+        <div class="tune-row"><div><b>防串台门控</b><span>话题无关就不翻旧事</span></div><input type="checkbox" id="tgGate"></div>
+        <div class="tune-row"><div><b>群聊主持人</b><span>每轮只让一个人主说</span></div><input type="checkbox" id="tgHost"></div>
+        <div class="tune-row"><div><b>表情</b><span>她能在话里插表情</span></div><input type="checkbox" id="tgStk"></div>
+        <div class="tune-row"><div><b>Markdown</b><span>代码块、表格排版</span></div><input type="checkbox" id="tgMd"></div>
+        <div class="tune-row"><div><b>位置察觉</b><span>你说漏了在国内才触发</span></div><input type="checkbox" id="tgWhere"></div>
+      </div>
       <div class="setting-item" data-open="webSheet"><div class="si-icon">🌐</div><div class="si-body"><div class="si-title">联网</div><div class="si-sub">查最新消息</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" id="storageItem"><div class="si-icon">💾</div><div class="si-body"><div class="si-title">存储与用量</div><div class="si-sub" id="storageSub">看看占了多少</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="stkSheet"><div class="si-icon">😊</div><div class="si-body"><div class="si-title">表情包</div><div class="si-sub">她聊天时会用，可以自己加图</div></div><div class="si-arrow">›</div></div>
@@ -8914,9 +8936,11 @@ if($("fileStkMany")) $("fileStkMany").onchange = function(){
   next();
 };
 
-(Array.prototype.forEach).call(document.querySelectorAll('[data-open="tuneSheet"]'), function(el){
+(Array.prototype.forEach).call(document.querySelectorAll('[data-open="settingsSheet"]'), function(el){
   el.addEventListener("click", function(){ bindToggles(); });
 });
+// 启动时也初始化一次，免得第一次打开状态是空的
+setTimeout(function(){ try{ bindToggles(); }catch(e){} }, 600);
 
 (Array.prototype.forEach).call(document.querySelectorAll('[data-open="stkSheet"]'), function(el){
   el.addEventListener("click", function(){ renderStk(); });
@@ -9409,6 +9433,22 @@ bindFile($("fileCard"), function(t){
 
 (function init(){
   bigBoxInit();
+  // 换版本就把红包清一遍：免得旧额度带到新版里
+  try{
+    var _ver = "";
+    try{ _ver = (window.AppInfo && AppInfo.version) ? AppInfo.version() : ""; }catch(e){}
+    var _last = localStorage.getItem("last_app_ver") || "";
+    if(_ver && _ver !== _last){
+      var _del = [];
+      for(var _i = 0; _i < localStorage.length; _i++){
+        var _k = localStorage.key(_i);
+        if(_k && (/^rp_/.test(_k) || /^mute_/.test(_k) || /^caught_/.test(_k))) _del.push(_k);
+      }
+      _del.forEach(function(k){ localStorage.removeItem(k); });
+      localStorage.setItem("last_app_ver", _ver);
+      if(_last) console.log("版本从 " + _last + " 更新到 " + _ver + "，红包数据已重置");
+    }
+  }catch(e){}
   restoreAll();
   pullStats();
   var list = [];
