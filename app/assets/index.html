@@ -896,6 +896,8 @@
         <h1 data-en="Who do you want to talk to today?">今天想和<br>哪位 AI 娘聊天？</h1>
         <p data-en="20 characters, each with her own personality">20 位 AI 娘，各有各的性格</p>
       </div>
+      <div class="chan-tip" id="chanTip" style="display:none"></div>
+
       <div class="search">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input id="searchInput" data-en-ph="Search characters or tags" placeholder="搜角色、标签">
@@ -2494,6 +2496,32 @@ if($("guideAgain")) $("guideAgain").addEventListener("click", function(){
   setTimeout(function(){ try{ openGuide(); }catch(e){} }, 120);
 });
 
+/* ====================== 零配置提示（8.39.0） ====================== */
+/* 大部分人不会配 API。没 Key 的时候也得能聊，并且让他知道现在是什么状态。 */
+function channelState(){
+  var c = null;
+  try{ c = cfg(); }catch(e){ c = null; }
+  if(c && c.key) return { free: false, name: (c.model || "已配置") };
+  return { free: true, name: "免费通道" };
+}
+
+function renderChannelTip(){
+  var el = $("chanTip");
+  if(!el) return;
+  var st = channelState();
+  if(!st.free){ el.style.display = "none"; return; }
+  el.style.display = "flex";
+  el.innerHTML = '<span class="ct-dot"></span>'
+    + '<b>免费通道</b><i>能聊，但慢一点、偶尔排队</i>'
+    + '<button id="ctGo">换个更快的</button>';
+  var b = $("ctGo");
+  if(b) b.onclick = function(){
+    var ss = $("settingsSheet"), as = $("apiSheet");
+    if(ss) ss.classList.add("open");
+    setTimeout(function(){ if(as) as.classList.add("open"); }, 120);
+  };
+}
+
 /* ====================== 点名发表情（8.38.0） ====================== */
 /* 模型总把「发个XX」理解成「演一个XX」。
    与其反复教它，不如在代码里直接拦住：他点名要的表情，直接替他发。 */
@@ -3874,6 +3902,7 @@ $("apiSave").addEventListener("click", function(){
   localStorage.setItem("api_base", $("apiBase").value.trim());
   setKey($("apiKey").value.trim());
   localStorage.setItem("api_model", $("apiModel").value.trim());
+  try{ renderChannelTip(); }catch(e){}
   toast("接口已保存");
 });
 
@@ -10502,6 +10531,7 @@ bindFile($("fileCard"), function(t){
   });
   loadLikes();   // 自建角色的喜好从本地补回来
   render("");
+  try{ renderChannelTip(); }catch(e){}
   }catch(e){
     showErrBanner("❌ 启动失败：" + (e && e.message ? e.message : e));
     try{ var box = document.getElementById("cards"); if(box) box.innerHTML =
@@ -10530,6 +10560,17 @@ window.__handleBack = function(){
 </html>
 
 <style>
+  /* ---------- 通道提示 ---------- */
+  .chan-tip{display:flex;align-items:center;gap:8px;margin:10px 16px 0;
+    background:rgba(255,193,120,.14);border:1px solid rgba(255,193,120,.4);
+    border-radius:14px;padding:11px 13px;font-size:.75rem;color:var(--text)}
+  .chan-tip .ct-dot{width:7px;height:7px;border-radius:50%;background:#f0a04a;flex:none;
+    box-shadow:0 0 0 3px rgba(240,160,74,.2)}
+  .chan-tip b{font-weight:600;flex:none}
+  .chan-tip i{font-style:normal;color:var(--sub);flex:1;font-size:.6875rem}
+  .chan-tip button{border:none;background:var(--card);color:var(--text);
+    border-radius:10px;padding:6px 10px;font-size:.6875rem;font-family:inherit;cursor:pointer;flex:none}
+
   /* ---------- 语言选择弹层 ---------- */
   .lang-ov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:400;
     background:rgba(0,0,0,.42);display:flex;align-items:center;justify-content:center;padding:24px}
