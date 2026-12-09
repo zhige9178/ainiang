@@ -1,11 +1,11 @@
 {
-  "version": "8.22.1",
-  "note": "红包额度改成跟好感度走：好感度×10，最低100；生日当天给5000但好感度涨得慢一半",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.1/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.1/AIniang.apk",
+  "version": "8.22.2",
+  "note": "红包额度改成按天锁：当天好感度涨了额度也不变，第二天0点按新好感度重算；聊天信息页里能看今天多少、发了多少、还剩多少",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.2/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.2/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.1/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.1/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.2/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.2/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "xw3IiPkeXAwFhCMQWzoscFxQmeMCJX9TZLrBLDcU6wRSd8Pt4yQtV1O+8fnNgxLYAZ+32sKvcEJFdbM2UxxkuT1/TBUX3s+ENuOQ+gYOam7WeQlrDJZswTbkRvYLSpHVmHOJJW3rXotLY+QT8bZ1qT9bNfJGtkcLV3JB72VZPixcAtSjthdLXaVaTr9kEOvSZeIRnFOFvrQR6l5SN6xkPb/bWPTknIT2ErOHP+rH0b7tzOWI6dwGyTk66c6Uxu/ea94XsM7pq/6M+NkICzllYdzsUKSJCyJNScI4IONhjlL+YIc3YFV9wgFgdpH+XQz4H6IvFivjIQkL2D2PQaIj4A=="
+  "sig": "tgjxF6x19RK+Wh3ivrK27HpW5vOgPuV97k3u0I5FL1OswrMIHKV1DHmfEuYmiPIm0ToCIFLtyxlnU80+zt6bAWpLiyMgI/QmArtk6IAp6QVtu/I94vB1WMYfdchcIYREn4ByzPm3rTntkLU0Z4/IHjF4TSCWQPfMET2IAlnJ2JUkHM9RZEjUJr9Wq4vtc4pTVYEES7utBNvuIfx6FqIlCWxTcH35wkgZMIMnITs8jC92aqHp54SBCmErUl9t8Zw4FCW6+Q2+vgywH/u8l7nwqdZgX6/Vxn8jvxleOJoBtlzlDqO6z0eJR8RFQqWLqU1EDDcMkWNYx+UGOYpEfK1ngQ=="
 }
