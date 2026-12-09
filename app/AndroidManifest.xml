@@ -6,8 +6,8 @@
      检查对外版权限请用 aapt dump permissions 看打包出来的 APK，不要看这个文件。 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.ainiang.chat"
-    android:versionCode="900082600"
-    android:versionName="8.26.0">
+    android:versionCode="900082700"
+    android:versionName="8.27.0">
 
     <queries>
         <intent>
