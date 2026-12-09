@@ -85,7 +85,8 @@
   .search input{flex:1;border:none;background:none;outline:none;color:var(--text);font-size:0.875rem}
   .search input::placeholder{color:var(--sub)}
 
-  .cards{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:14px 16px 10px}
+  .cards{display:flex;flex-wrap:wrap;padding:7px 9px 5px}
+  .cards .card{width:calc(50% - 14px);margin:7px}
   .card{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .2s}
   .card:active{transform:scale(.975)}
   .thumb{position:relative;padding-top:143%;background:linear-gradient(135deg,#ffd7e2,#ffe9ef);overflow:hidden}
@@ -472,7 +473,7 @@
 
 
   /* ---------- 群聊 ---------- */
-  .pick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .pick-grid{display:flex;flex-wrap:wrap;justify-content:center}
   .pick{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:14px;border:1.5px solid transparent;cursor:pointer}
   .pick img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}
   .pick span{font-size:0.625rem;color:var(--sub);text-align:center;line-height:1.2;max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -510,7 +511,7 @@
   .gchat-bar textarea{flex:1;border:none;outline:none;resize:none;font-family:inherit;background:var(--bg);color:var(--text);font-size:0.875rem;border-radius:20px;padding:11px 14px;max-height:90px}
   .emoji-btn{width:40px;height:40px;border-radius:50%;border:none;background:var(--bg);font-size:1.25rem;cursor:pointer;flex:none}
   .emoji-panel{position:absolute;left:0;right:0;bottom:calc(62px + var(--safe-b));background:var(--card);border-top:1px solid var(--line);padding:10px;display:none;grid-template-columns:repeat(8,1fr);gap:6px;max-height:220px;overflow-y:auto;z-index:5}
-  .emoji-panel.open{display:grid}
+  .emoji-panel.open{display:flex;flex-wrap:wrap}
   .emoji-panel span{font-size:1.5rem;text-align:center;padding:5px 0;cursor:pointer;border-radius:10px}
   .emoji-panel span:active{background:var(--soft)}
   .typing2{display:inline-flex;gap:4px;padding:12px 14px;background:var(--card);border-radius:14px;border-top-left-radius:4px}
@@ -537,7 +538,7 @@
   .stk-kao-chip i{display:block;font-size:.5625rem;color:var(--sub);font-style:normal;margin-top:5px}
 
   /* 图片表情：方形格子 */
-  .stk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  .stk-grid{display:flex;flex-wrap:wrap;margin-top:12px}
   .stk-cell{position:relative;border-radius:14px;border:1px solid var(--line);
     background:var(--card);display:flex;align-items:center;justify-content:center;overflow:hidden}
   .stk-cell img{width:100%;height:100%;object-fit:cover}
@@ -601,14 +602,14 @@
     background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.08);
     max-height:0;overflow:hidden;transition:max-height .2s ease;padding:0 14px}
   .panel-pop.open{max-height:280px;padding:14px}
-  .pp-emo{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+  .pp-emo{display:flex;flex-wrap:wrap}
   .pp-emo button img{display:block}
-  .pp-emo button{height:44px;border:none;background:none;font-size:1.375rem;cursor:pointer;
+  .pp-emo button{width:44px;height:44px;margin:3px;border:none;background:none;font-size:1.375rem;cursor:pointer;
     border-radius:10px;display:flex;align-items:center;justify-content:center}
   .pp-emo button:active{background:rgba(0,0,0,.06)}
   .pp-emo button img{width:100%;height:100%;object-fit:cover;border-radius:8px}
-  .pp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:280px;margin:0 auto}
-  .pp-item{background:none;border:none;display:flex;flex-direction:column;align-items:center;
+  .pp-grid{display:flex;justify-content:center}
+  .pp-item{width:70px;background:none;border:none;display:flex;flex-direction:column;align-items:center;
     gap:7px;cursor:pointer;padding:6px}
   .pp-item span{width:52px;height:52px;border-radius:14px;background:var(--bg);
     display:flex;align-items:center;justify-content:center;font-size:1.375rem}
