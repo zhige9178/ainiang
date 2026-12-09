@@ -2109,19 +2109,34 @@ var US_AI = { 300001:1, 300006:1, 300007:1, 300008:1, 300009:1, 300010:1, 300020
 function rpSymbol(id){ return US_AI[id] ? "$" : "¥"; }
 
 function rpKey(id){ return "rp_" + id; }
+/* 额度不是固定的，跟好感度走：好感度 × 10，最低 100。
+   生日当天直接给 5000，但那天好感度涨得更慢。 */
+function rpIsBirthday(id){
+  try{
+    var c = findCard(id);
+    if(!c) return false;
+    if(typeof isBirthday === "function" && isBirthday(c)) return true;
+    if(typeof isUserBirthday === "function" && isUserBirthday()) return true;
+  }catch(e){}
+  return false;
+}
+function rpLimit(id){
+  if(rpIsBirthday(id)) return 5000;
+  return Math.max(100, getAff(id) * 10);
+}
+
 function getRp(id){
   var o = null;
   try{ o = JSON.parse(localStorage.getItem(rpKey(id)) || "null"); }catch(e){}
-  if(!o) o = { bal: RP_INIT, sent: 0, got: 0, affGain: {}, list: [], day: "" };
+  if(!o) o = { sent: 0, got: 0, affGain: {}, list: [], day: "" };
   if(!o.affGain) o.affGain = {};
   if(!o.list) o.list = [];
-  // 每天凌晨清零回到 100：昨天没花完的不留到今天
+
   var today = new Date().toISOString().slice(0, 10);
-  if(o.day !== today){
-    o.bal = RP_INIT;
-    o.day = today;
-    saveRp(id, o);
-  }
+  if(o.day !== today){ o.sent = 0; o.day = today; saveRp(id, o); }
+
+  // 今天的可用余额 = 额度 - 今天已经发出去的
+  o.bal = Math.max(0, rpLimit(id) - (o.sent || 0));
   return o;
 }
 function saveRp(id, o){
@@ -2138,9 +2153,9 @@ function rpTodayGain(o){
 function sendRedPacket(id, amount, wish){
   var o = getRp(id);
   amount = Math.max(0.01, Math.round(amount * 100) / 100);
-  if(amount > o.bal){ toast("余额不够，你只剩 " + rpSymbol(id) + o.bal.toFixed(2)); return false; }
-  o.bal = Math.round((o.bal - amount) * 100) / 100;
-  o.sent += amount;
+  if(amount > o.bal){ toast("额度不够，今天还能发 " + rpSymbol(id) + o.bal.toFixed(2)); return false; }
+  o.sent = Math.round(((o.sent || 0) + amount) * 100) / 100;
+  o.bal = Math.max(0, rpLimit(id) - o.sent);
   var item = { t: Date.now(), amt: amount, wish: wish || "恭喜发财", taken: false, from: "user" };
   o.list.unshift(item);
   if(o.list.length > 40) o.list = o.list.slice(0, 40);
@@ -2182,7 +2197,9 @@ function takeRedPacket(id, item){
   // 好感度：每 10 金额 1 点，每天封顶
   var today = new Date().toISOString().slice(0, 10);
   var gained = o.affGain[today] || 0;
-  var want = Math.floor(item.amt / RP_PER_AFF);
+  // 生日当天额度高，但好感度涨得慢一半——钱多了，心不好收买
+  var _slow = rpIsBirthday(id) ? 0.5 : 1;
+  var want = Math.floor(item.amt / RP_PER_AFF * _slow);
   var add = Math.max(0, Math.min(want, RP_DAILY_CAP - gained));
   if(add > 0){
     o.affGain[today] = gained + add;
