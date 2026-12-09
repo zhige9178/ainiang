@@ -2494,6 +2494,25 @@ if($("guideAgain")) $("guideAgain").addEventListener("click", function(){
   setTimeout(function(){ try{ openGuide(); }catch(e){} }, 120);
 });
 
+/* ====================== 点名发表情（8.38.0） ====================== */
+/* 模型总把「发个XX」理解成「演一个XX」。
+   与其反复教它，不如在代码里直接拦住：他点名要的表情，直接替他发。 */
+function pickNamedSticker(text){
+  var t = String(text || "");
+  var all = stickerNames();
+  // 「发个通灵」「来个通灵」「发张通灵」「用通灵表情」都算
+  var m = t.match(/(?:发个|发张|来个|来张|发一下|用)([^\s，。！？,.]{1,10})/);
+  var cand = m ? m[1] : "";
+  // 先精确匹配整个候选，再试候选里的每个子串
+  if(cand && all.indexOf(cand) >= 0) return cand;
+  // 整句里出现任何一个表情名也算（长名字优先，避免"害羞"吃掉"害羞脸"）
+  var sorted = all.slice().sort(function(a, b){ return b.length - a.length; });
+  for(var i = 0; i < sorted.length; i++){
+    if(t.indexOf(sorted[i]) >= 0) return sorted[i];
+  }
+  return "";
+}
+
 /* ====================== 语言（8.31.0） ====================== */
 /* 只有一套文案，但两套说法。英文用户看英文，中文用户看中文。
    回复语言不在这里管——那个靠提示词跟着用户的输入走。 */
@@ -4570,6 +4589,7 @@ function sysPrompt(c, lastText){
     })() : "",
     (birthdayLine() || ""),
     (window.__memeBlock || ""),
+    (window.__forceSticker ? ("【他现在就要这个表情】直接在第一句写 [表情:" + window.__forceSticker + "]，不许用动作或说话代替。") : ""),
     (tune("promise") ? (promiseLine(c.id) || "") : ""),
     (tune("mem") ? (profileLine(c.id) || "") : ""),
     (tune("mem") ? (monthLine(c.id, lastText) || "") : ""),
@@ -7227,6 +7247,10 @@ async function send(text, imgKey){
   var tStart = Date.now();
   bumpMomentum(state.cur.id);
 
+  // 他点名要某个表情？直接记下来，等回复时强制带上，不指望模型自己想
+  window.__forceSticker = "";
+  try{ window.__forceSticker = pickNamedSticker(text); }catch(e){}
+
   // 他像是在问梗？先查好再让模型接，别让它硬猜
   window.__memeBlock = "";
   try{
@@ -7300,6 +7324,12 @@ async function send(text, imgKey){
     if(streamed){
       bubble("assistant", reply);
     } else {
+      // 他点名要的表情：模型没发就替他补上，不能让它用「我通不了」糊过去
+      if(window.__forceSticker && reply.indexOf("[表情:" + window.__forceSticker + "]") < 0){
+        reply = "[表情:" + window.__forceSticker + "]\n" + reply;
+      }
+      window.__forceSticker = "";
+
       var parts = splitReply(reply);
       for(var pi = 0; pi < parts.length; pi++){
         if(pi) await sleep(650 + Math.random() * 750);
