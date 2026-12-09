@@ -1,11 +1,11 @@
 {
-  "version": "8.19.0",
-  "note": "人设优先于去AI味；加四条反机器规则：不解释、不升华、情感落在身体上、允许说半句；删掉一刀切的逗号限制；情绪改成三维混合（累/烦/想亲近），带情绪的旧账会被想起来",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.19.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.19.0/AIniang.apk",
+  "version": "8.20.0",
+  "note": "聊天页顶栏六个按钮收成一个「⋮」，点开进「聊天信息」整页：好感度、世界书、编辑角色、查找记录、导出长图、导出记录、换背景、清空记录",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.20.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.20.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.19.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.19.0/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.20.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.20.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "low8f9a7Dd4TvTCfToGe6rUlPmekLQpVSimKRSjo7uNcIAJyY+JpEuP421I98GhDzW+sUTIqx35dmoHZIxcnDbgDtk5U4xDuJu87sDqmkRMUtLLkSfcI81OvARrUzkLt3AJi35Zc1KKXeTQDGl0eq1uollfVgeVmC+81ZGTmJzcgJM6aLBVHaF386TT+cL4uIwzI/RxOGYPpnByze1V1XaXTp1J/YFqm/gJ+6cKekfSMLdXAttlava3xwiovJiJRaX5Dx4vXIdnC444bgffJ08vkVDjYsBKQzjUsXbqK4fb1rSQ5T6aTU2XrvBFnMTpSLoTfKp4EisYjLwcw3QaVKQ=="
+  "sig": "O/U0J5GBH2em4+QUFaKdNSdvnh2pQX9apmaL1YyoeVuSOWtmro+hl7m8ujoVnoF97PDG8FAEHwLuLlozHfU9uqxDVo7d6ThQ+dV74Daab5J/Hb8RP8ywlAhb4nSBYr7s+LWYBzdMqtTxf03MtqbqWTovGeb9NIA7hvbmfjpFqhqwMWNcxnYf6K90+beNabHBr34HfuveknF4UwCOk6QdURA95c5KYoLXRTcfcTVfJq9j0u9XUOnxxnbP2WaUTHk4T6hM8KA7OsTOy73o03slUJpa3CsYE9H4PecLlqvVNy0QAO4pTVlcAsUGyDTV6qgWPKTKPzX99iIb9v5fU5egsw=="
 }
