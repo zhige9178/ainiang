@@ -1,11 +1,11 @@
 {
-  "version": "8.22.6",
-  "note": "修了三个同样被设置页盖住的二级页面：AI接口、看图、语音朗读；自检里加了一条层叠顺序检查，以后新加页面如果排错位置会直接报出来",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.6/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.6/AIniang.apk",
+  "version": "8.23.0",
+  "note": "生日输入换成三个下拉，不再是那个系统自带的滚轮；立绘压了一档，安装包从 3.45 MB 降到 2.71 MB",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.23.0/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.23.0/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.22.6/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.22.6/AIniangTest.apk",
+  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.23.0/AIniangTest.apk",
+  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.23.0/AIniangTest.apk",
   "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "eNuENmIjGM9cz5lQSLPmB7E5xZEUuIjwZvZ/syZKSfxT+FyrvBCZ0HygaMsU9Cx5I9fvWmZyeu2dTi/heMsa9ktcnnC8BFd12XiOKXJLwTwJ005YB4RNJVLFslLoS+9RElgFgw+qlheU1Vx0WpsOJRG5dmDv7TF6ZnD1BCKod4j0HPJnGd82sL8Zx1SvVtSHQ7Agy4XjD9oYzF9AzOvNoBA5RZ12mA4C/esgf3zhbhAx49dyNDcUZzHdLXSc75Johc3GrCl2kV4bPOltf3LNMO9xvN82jFFzMOx6c9spk5WDUIFo5Cvn12bIaiq9F3tueZpsaOn//dYZXstso0PZfQ=="
+  "sig": "pNsgjGawTIrMY6rh6dOlB4nYWpORqbsSlzwZqjV4vTCAI25K03ZIUxd4mJ/ApiqEIkf/JqwCFG2N7OeVJWQXZ5NilU0TtScN8IsbrtECluRCrv372Dmk8zsw/7EFEjZJsNFWqg5VCqxlZQgp1PWgGLLOXBjpvEw8oK53RvttiYSZvAfAb/zA7Wa7IO+ZWsue8NdqSRugZha/3ulk0DgtZ3uKQlSG5Siif1MrqNmfYjKz0rHayfsxK8HKjUQCT6d3HWBpZZXEvuPN90YWDo0yf8R2KPjPyVmGCrRu6ob4pBtdB2DgCl0TthKwo63T/vcoJBsNHojvYwBB2V5fyQS2RQ=="
 }
