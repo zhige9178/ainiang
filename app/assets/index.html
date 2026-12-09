@@ -4557,10 +4557,17 @@ function sysPrompt(c, lastText){
              "他聊到这些，你会明显更来劲、话变多；没解锁的部分你不知道，也别装懂。";
     })(),,
     "【你现在的状态】" + lifeLine(c),
-    tune("stk") ? "【表情】能用的时候就在句子里插一个："
-      + stickerNames().slice(0, 16).join("、")
-      + "。写法是 [表情:名字]，一句最多一个，别每句都加，也别连着发。"
-      + "心情到了才用，不是语气助词。" : "",
+    tune("stk") ? (function(){
+      // 他自己加的表情要顶到最前面，不然排在后面根本进不了提示词
+      var mine = Object.keys(getStickers());
+      var all = stickerNames();
+      var rest = all.filter(function(n){ return mine.indexOf(n) < 0; });
+      var list = mine.concat(rest).slice(0, 22);
+      return "【表情】你可以发这些表情：" + list.join("、") + "。\n"
+        + "写法是 [表情:名字]，一句最多一个，心情到了才用。\n"
+        + "他自己加的表情也在里面（排在最前面），他说「发个XX」就发那个，"
+        + "直接写 [表情:XX]，不要用动作或说话来代替——不是描述，是真的把表情发出去。";
+    })() : "",
     (birthdayLine() || ""),
     (window.__memeBlock || ""),
     (tune("promise") ? (promiseLine(c.id) || "") : ""),
