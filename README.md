@@ -163,12 +163,7 @@ Non-negotiable, non-configurable:
 
 ## Download
 
-Grab the latest APK from [**Releases**](../../releases).
-
-| Build | Package | Purpose |
-|---|---|---|
-| `AIniang.apk` | `com.ainiang.chat.share` | For sharing |
-| `AIniangTest.apk` | `com.ainiang.chat` | Personal build, extra permissions |
+One file. Grab `AIniang.apk` from [**Releases**](../../releases) and install it.
 
 > **Xiaomi / Redmi users**: turn off "Pure Mode" in Settings → Security, otherwise the system blocks apps from outside the store.
 
@@ -183,9 +178,8 @@ No Gradle. Just the Android SDK command-line tools.
 ```bash
 # Requires: JDK 8+, Android SDK Build-Tools 29+
 cd app
-bash build.sh            # personal build
-bash build-clean.sh      # share build (different package, fewer permissions)
-bash build-release.sh    # all three at once
+bash build.sh            # build the APK
+bash build-release.sh    # build + obfuscate + sign
 ```
 
 You'll need your own keystore. Edit `build.sh` to point at it.
