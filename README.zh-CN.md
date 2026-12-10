@@ -7,8 +7,8 @@
 > 没有服务端，没有账号，不上传任何数据。聊天跑在你自己的 AI 接口上。
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Android%205.0%2B-3DDC84.svg)]()
-[![Size](https://img.shields.io/badge/APK-3.3%20MB-ff69b4.svg)]()
+[![Platform](https://img.shields.io/badge/Platform-Android%207.0%2B-3DDC84.svg)]()
+[![Size](https://img.shields.io/badge/APK-2.9%20MB-ff69b4.svg)]()
 [![No Ads](https://img.shields.io/badge/Ads-none-brightgreen.svg)]()
 
 ---
@@ -29,6 +29,17 @@
 **记忆星图** —— 她记住的每件事变成一颗星。能缩放、能拖动，点一颗就展开。
 
 <img src="app/assets/gallery/memory-map.jpg" width="300">
+
+**好感度、心情，和一个聊天的全部记录** —— 0–100 的心形条越往后越难涨；
+精力是条真曲线（晚上犯困、早上精神）；一个面板里收着她能发的红包额度、
+你们共同的记忆、世界书，和所有导出。
+
+<table>
+<tr>
+<td align="center"><img src="app/assets/gallery/affection.jpg" width="230"><br><sub>好感度 · 心情 · 最近走势</sub></td>
+<td align="center"><img src="app/assets/gallery/chat-info.jpg" width="230"><br><sub>聊天信息：红包、记忆、导出</sub></td>
+</tr>
+</table>
 
 **一段真实对话** —— 她有自己的说话方式、自己的动作、自己的节奏。
 这是 DeepSeek，人设是「务实、穷、碗不离手」：
@@ -103,7 +114,7 @@ OPPO 上这两个可能叫「WebView 浏览器」和「谷歌浏览器」，**�
 ### 最低要求
 
 ```
-安卓 8.0 以上（API 26）
+安卓 7.0 以上（API 24）
 WebView / Chrome 80 以上
 ```
 
@@ -160,7 +171,7 @@ WebView / Chrome 80 以上
 
 > **小米 / 红米用户**：先去 设置 → 安全 → 纯净模式 关掉，不然系统不让装商店外的应用。
 
-需要 Android 5.0 以上。
+需要 Android 7.0 以上。
 
 ---
 
@@ -205,19 +216,18 @@ app/
 ├── src/com/ainiang/chat/
 │   └── MainActivity.java      全部原生代码
 └── assets/
-    ├── index.html             全部前端，6300+ 行，按功能分段
+    ├── index.html             全部前端，约 10,800 行，按功能分段
     ├── fonts/                 霞鹜文楷子集（3894 字，864 KB）
     ├── stk/                   内置表情图
     └── gallery/               README 用的截图
 
 tools/
-├── selfcheck.sh               29 项自检
+├── selfcheck.sh               23 项自检
 ├── codecheck.py               代码规模体检
 ├── bump.sh                    改版本号（自动算 versionCode）
 └── obf.js                     terser 混淆
 
 docs/
-├── 交接手册.md                完整技术手册
 ├── 已知问题.md                还没解决的问题，诚实清单
 ├── handbook-en.md             英文版技术手册
 └── known-issues-en.md         英文版已知问题
@@ -227,7 +237,7 @@ docs/
 
 ## 几个设计决定
 
-**为什么前端是一个 2MB 的单文件 HTML？** 免构建工具。改一个字符串不用等 webpack。代价是文件大，所以有脚本盯着规模。
+**为什么前端是一个 2.8 MB 的单文件 HTML？** 免构建工具。改一个字符串不用等 webpack。代价是文件大，所以有脚本盯着规模。
 
 **为什么不用 androidx？** 整个 App 只用到 WebView、Keystore、DownloadManager，都是系统 API。手打 APK 比配 Gradle 快。
 
