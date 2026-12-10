@@ -814,6 +814,9 @@
   }
   #apiSheet,#visionSheet,#voiceSheet,#fontSheet,#dataSheet,#webSheet,#helpSheet,#aboutSheet,#balanceSheet{z-index:170}
   #veSheet,#exportSheet,#discSheet,#privacySheet,#myPersonaSheet{z-index:180}
+  /* 生日选择是从「我的人设」(180) 里点开的，必须压在它上面，
+     不然弹层确实打开了、只是被盖住 —— 看着就是"点不开"。 */
+  #shBd{z-index:200}
   .modal{position:absolute;top:0;right:0;bottom:0;left:0;z-index:300;background:rgba(20,20,28,.45);display:flex;align-items:center;justify-content:center;padding:30px;opacity:0;pointer-events:none;transition:opacity .2s}
   .modal.open{opacity:1;pointer-events:auto}
   .modal-box{width:100%;max-width:318px;background:var(--card);border-radius:22px;padding:24px 20px 16px;box-shadow:0 20px 60px rgba(0,0,0,.3);transform:scale(.94);transition:transform .22s}
