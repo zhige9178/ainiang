@@ -7,8 +7,8 @@
 > No server. No account. Nothing uploaded. Chat runs on whatever AI endpoint you plug in.
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Android%205.0%2B-3DDC84.svg)]()
-[![Size](https://img.shields.io/badge/APK-3.3%20MB-ff69b4.svg)]()
+[![Platform](https://img.shields.io/badge/Platform-Android%207.0%2B-3DDC84.svg)]()
+[![Size](https://img.shields.io/badge/APK-2.9%20MB-ff69b4.svg)]()
 [![No Ads](https://img.shields.io/badge/Ads-none-brightgreen.svg)]()
 
 ---
@@ -29,6 +29,18 @@
 **Memory Galaxy** — every fact she remembers becomes a star. Zoom, pan, tap one to open it.
 
 <img src="app/assets/gallery/memory-map.jpg" width="300">
+
+**Affection, mood, and one chat's whole history** — a 0–100 meter that gets harder to
+raise the higher it goes, a real energy curve (she's tired at night, chatty in the morning),
+and a single panel that holds her red-packet budget, your shared memory, the world book,
+and every export.
+
+<table>
+<tr>
+<td align="center"><img src="app/assets/gallery/affection.jpg" width="230"><br><sub>Affection · mood · 7-day trend</sub></td>
+<td align="center"><img src="app/assets/gallery/chat-info.jpg" width="230"><br><sub>Chat info: red packets, memory, exports</sub></td>
+</tr>
+</table>
 
 **A real conversation** — she has her own way of talking, her own body language, her own timing.
 This is DeepSeek, whose persona is "blunt, broke, always holding a bowl of rice":
@@ -103,7 +115,7 @@ On OPPO it may be listed as 「WebView 浏览器」or「谷歌浏览器」. Upda
 ### Minimum requirements
 
 ```
-Android 8.0+ (API 26)
+Android 7.0+ (API 24)
 WebView / Chrome 80+
 ```
 
@@ -160,7 +172,7 @@ Grab the latest APK from [**Releases**](../../releases).
 
 > **Xiaomi / Redmi users**: turn off "Pure Mode" in Settings → Security, otherwise the system blocks apps from outside the store.
 
-Requires Android 5.0+.
+Requires Android 7.0+.
 
 ---
 
@@ -205,13 +217,13 @@ app/
 ├── src/com/ainiang/chat/
 │   └── MainActivity.java      all native code
 └── assets/
-    ├── index.html             all frontend, ~6300 lines, sectioned by feature
+    ├── index.html             all frontend, ~10,800 lines, sectioned by feature
     ├── fonts/                 LXGW WenKai subset (3894 chars, 864 KB)
     ├── stk/                   built-in sticker images
     └── gallery/               screenshots for this README
 
 tools/
-├── selfcheck.sh               29-point pre-flight check
+├── selfcheck.sh               23-point pre-flight check
 ├── codecheck.py               code size / structure check
 ├── bump.sh                    version bump (auto-computes versionCode)
 └── obf.js                     terser minification
@@ -219,7 +231,6 @@ tools/
 docs/
 ├── handbook-en.md              full technical handbook (English)
 ├── known-issues-en.md          known issues, honest list (English)
-├── 交接手册.md                 same handbook (Chinese)
 └── 已知问题.md                 same issues (Chinese)
 ```
 
@@ -227,7 +238,7 @@ docs/
 
 ## Design decisions
 
-**Why a 2 MB single HTML file?** No build tooling. Change one string, no webpack wait. The tradeoff is size, so there's a checker watching it.
+**Why a 2.8 MB single HTML file?** No build tooling. Change one string, no webpack wait. The tradeoff is size, so there's a checker watching it.
 
 **Why no androidx?** The app only uses WebView, Keystore, and DownloadManager — all system APIs. Hand-assembling the APK is faster than configuring Gradle for this.
 
