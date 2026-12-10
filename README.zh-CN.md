@@ -162,12 +162,7 @@ WebView / Chrome 80 以上
 
 ## 下载
 
-去 [**Releases**](../../releases) 拿最新的 APK。
-
-| 版本 | 包名 | 干什么用的 |
-|---|---|---|
-| `AIniang.apk` | `com.ainiang.chat.share` | 发给别人 |
-| `AIniangTest.apk` | `com.ainiang.chat` | 自己用，权限多一些 |
+只有一个包。去 [**Releases**](../../releases) 拿 `AIniang.apk`，装上就能用。
 
 > **小米 / 红米用户**：先去 设置 → 安全 → 纯净模式 关掉，不然系统不让装商店外的应用。
 
@@ -182,9 +177,8 @@ WebView / Chrome 80 以上
 ```bash
 # 需要 JDK 8+、Android SDK Build-Tools 29+
 cd app
-bash build.sh            # 自用版
-bash build-clean.sh      # 分享版（换包名、少几个权限）
-bash build-release.sh    # 一次出三个包
+bash build.sh            # 构建 APK
+bash build-release.sh    # 构建 + 混淆 + 签名
 ```
 
 签名要自己准备 keystore，改 `build.sh` 指向它。
@@ -211,7 +205,7 @@ bash build-release.sh    # 一次出三个包
 
 ```
 app/
-├── AndroidManifest.xml        自用版清单（6 条权限）
+├── AndroidManifest.xml        清单
 ├── build.sh / build-clean.sh / build-release.sh
 ├── src/com/ainiang/chat/
 │   └── MainActivity.java      全部原生代码
