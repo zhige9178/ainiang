@@ -573,11 +573,17 @@
 
   /* ---------- 日期选择 ---------- */
   .date-row{display:flex;align-items:center;gap:6px;margin-bottom:14px}
-  .date-sel{flex:1;height:46px;border-radius:13px;border:1px solid var(--line);
-    background:var(--card);color:var(--text);font-family:inherit;font-size:.875rem;
-    padding:0 10px;outline:none;appearance:none;-webkit-appearance:none;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='%239aa0b4' fill='none' stroke-width='1.5'/></svg>");
-    background-repeat:no-repeat;background-position:right 10px center;padding-right:26px}
+  .date-pick{flex:1;height:46px;border-radius:13px;border:1px solid var(--line);
+    background:var(--card);color:var(--sub);font-family:inherit;font-size:.875rem;
+    cursor:pointer;transition:border-color .15s,color .15s}
+  .date-pick.set{color:var(--text);font-weight:600;border-color:var(--accent)}
+  .date-pick:active{transform:scale(.97)}
+  /* 生日网格：不用原生 select，那玩意儿的弹层是全屏列表，改不动 */
+  .bd-grid{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:10px}
+  .bd-cell{flex:0 0 calc(25% - 6px);height:44px;display:flex;align-items:center;
+    justify-content:center;border-radius:12px;border:1px solid var(--line);
+    background:var(--card);font-size:.8125rem;font-weight:400;cursor:pointer}
+  .bd-cell.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
   .date-unit{font-size:.75rem;color:var(--sub);flex:none}
 
   /* ---------- 设置页常驻开关 ---------- */
@@ -1338,6 +1344,15 @@
     </div>
   </div>
 
+  <!-- 生日选择 -->
+  <div class="sheet" id="shBd">
+    <div class="sheet-head">
+      <button class="back" data-close="shBd"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button>
+      <h2 id="bdTitle">选</h2>
+    </div>
+    <div class="sheet-body" id="bdBody"></div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <input type="file" id="fileWorld" accept=".txt,.md,.json" hidden>
@@ -1538,7 +1553,6 @@
       <div class="setting-item" data-open="dataSheet"><div class="si-icon">📦</div><div class="si-body"><div class="si-title">备份与恢复</div><div class="si-sub">换手机、导出、清空</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" id="storageItem"><div class="si-icon">💾</div><div class="si-body"><div class="si-title">存储与用量</div><div class="si-sub" id="storageSub">看看占了多少</div></div><div class="si-arrow">›</div></div>
       <div class="setting-item" data-open="visionSheet"><div class="si-icon">🖼️</div><div class="si-body"><div class="si-title">看图模型</div><div class="si-sub">能看图的接口，可加多个</div></div><div class="si-arrow">›</div></div>
-      <div class="setting-item" data-open="webSheet"><div class="si-icon">🌐</div><div class="si-body"><div class="si-title">联网搜索</div><div class="si-sub">查最新消息</div></div><div class="si-arrow">›</div></div>
 
       <div class="sg-title">其他</div>
       <div class="setting-item" id="updItem"><div class="si-icon">⬆️</div><div class="si-body"><div class="si-title">检查更新</div><div class="si-sub" id="updSub">当前版本 —</div></div><div class="si-arrow">›</div></div>
@@ -1740,8 +1754,8 @@
       <h2>联网</h2>
     </div>
     <div class="sheet-body">
-        <div class="vrow"><span>搜索</span><button class="mini-btn" id="webToggle">开</button></div>
-        <p class="hint">开着的时候，你问「今天有什么新闻」「最近XX怎么样」这类带时效的问题，她会先上网查一下再答。也可以直接说「搜一下XXX」。</p>
+        <p class="hint">联网搜索已经内置，不需要开关。问「今天有什么新闻」「XX 是谁」「最近XX怎么样」这类问题，她会先上网查一下再答。也可以直接说「搜一下XXX」。</p>
+        <p class="hint" style="margin-top:10px">搜索走必应，只发关键词，不发聊天内容。</p>
     </div>
   </div>
 
@@ -1804,12 +1818,9 @@
       <div class="tip">这里写的，所有 AI 娘聊天时都会记住。想给某一个角色单独设定，去她聊天页的「世界书 / 人设」里改，那个会盖过这里。</div>
       <label class="label">我的生日（可选）</label>
       <div class="date-row">
-        <select class="date-sel" id="bdYear"></select>
-        <span class="date-unit">年</span>
-        <select class="date-sel" id="bdMonth"></select>
-        <span class="date-unit">月</span>
-        <select class="date-sel" id="bdDay"></select>
-        <span class="date-unit">日</span>
+        <button class="date-pick" id="bdYear" type="button">年</button>
+        <button class="date-pick" id="bdMonth" type="button">月</button>
+        <button class="date-pick" id="bdDay" type="button">日</button>
       </div>
       <p class="hint" style="margin-top:-8px;margin-bottom:16px">填了之后，到了那天所有角色都会给你过生日。</p>
 
@@ -5670,18 +5681,34 @@ function buildGalaxyCanvas(){
 }
 
 /* 银河模式：把记忆映射到旋臂上 */
+/* 稳定的伪随机：同一个 idx 永远同一个值，重算不跳 */
+function galaxyHash(i){
+  var x = Math.sin(i * 12.9898 + 4.1414) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+/* 旋臂星系定位。三个坑按 dsh-memory-es 踩过的结论来：
+   ① 半径用 sqrt(t) 让面积均匀 —— 用 pow(t,.82) 会一圈圈等距，像靶心
+   ② 角度用黄金角自由分布 + 概率朝臂拉 —— 直接拿 t 算角度会排成珠链
+   ③ 抖动换成哈希 —— 原来 idx%5 只有 5 个离散值，整齐得像排队 */
 function galaxyPos(st, idx, total){
   var arms = 4;
   var arm = st.gi % arms;
-  var t = 0.12 + Math.min(1, Math.log(1 + st.age) / 4.2) * 0.80;   // 越久越靠外
-  var theta = t * Math.PI * 2 * 1.55 + (arm / arms) * Math.PI * 2;
+  var t = Math.min(1, Math.log(1 + st.age) / 4.2);        // 0=刚记住, 1=很久以前
   var R = Math.min(STAR.W, STAR.H) * 0.47;
-  var r = R * (0.06 + Math.pow(t, 0.82) * 0.94);
-  var jitter = (idx % 5 - 2) * 5;
-  return [
-    Math.cos(theta) * r + jitter,
-    Math.sin(theta) * r * 0.66 + jitter * 0.6
-  ];
+
+  // ① 半径
+  var rBase = R * (0.08 + Math.sqrt(t) * 0.88);
+  var r = rBase * (1 + (galaxyHash(idx * 7 + 3) - 0.5) * 0.34);   // ±17%
+
+  // ② 角度：臂的旋转 + 自由角按概率往臂上贴
+  var golden = 2.399963229728653;                          // 黄金角 137.5°
+  var armAng = t * Math.PI * 2 * 1.55 + (arm / arms) * Math.PI * 2;
+  var freeAng = idx * golden;
+  var pull = Math.pow(galaxyHash(idx * 13 + 5), 2.6) * 0.92;   // 多数散开，少数贴臂
+  var theta = armAng + (freeAng - armAng) * (1 - pull);
+
+  return [Math.cos(theta) * r, Math.sin(theta) * r * 0.66];
 }
 
 function starBuild(){
@@ -5699,9 +5726,13 @@ function starBuild(){
     var base = gi * sector + 0.3;
     g.items.forEach(function(m, k){
       var age = Math.max(0, (now - m.t) / 86400000);
+      var hh = galaxyHash(gi * 97 + k * 31 + 7);
       var st = {
-        m: m, age: age, gi: gi, col: STAR_C[gi % STAR_C.length],
-        size: 1.6 + (m.imp || .5) * 3.6,
+        m: m, age: age, gi: gi,
+        /* 10% 淡金色当异类恒星，其余按簇上色；大小再抖 ±22%，
+           不然同一簇的星一样亮一样大，像一排灯 */
+        col: (hh > 0.90) ? "255,214,150" : STAR_C[gi % STAR_C.length],
+        size: (1.6 + (m.imp || .5) * 3.6) * (0.78 + hh * 0.44),
         r: 0, a: 0
       };
       STAR.stars.push(st);
@@ -8589,14 +8620,20 @@ $("gDel").addEventListener("click", function(){
 });
 
 /* ====================== 联网搜索 ====================== */
-function webOn(){ return localStorage.getItem("web_on") !== "0"; }
+function webOn(){ return true; }   // 内置，不给关（开关已经删了，老用户的 web_on=0 也照样开）
 
 function needSearch(t){
   t = String(t || "");
-  if(/搜一下|搜搜|查一下|帮我查|搜索|上网查/.test(t)) return 2;
+  // 1) 明确让我去搜
+  if(/搜一下|搜搜|查一下|帮我查|搜索|上网查|百度一下|查查/.test(t)) return 2;
   if(!webOn()) return 0;
-  if(/新闻|最新|刚刚|今天|今晚|这两天|本周|本月|最近|现在|目前|实时|发生什么|有什么新/.test(t) &&
+  // 2) 时效类
+  if(/新闻|最新|刚刚|今天|今晚|这两天|本周|本月|最近|现在|目前|实时|发生什么|有什么新|股价|汇率|价格/.test(t) &&
      /[吗呢?？]|什么|谁|多少|怎么|哪|几/.test(t)) return 1;
+  // 3) 问「是谁 / 什么公司 / 哪一年出生」这类 —— 模型训练数据里经常没有，必须查
+  if(/(是谁|是什么人|什么人|什么来头|哪里人|哪国人|哪一年|出生于|什么时候|几岁|多大|创始人|董事长|CEO|总裁|代表作|什么公司|哪家公司|干什么的)/.test(t)) return 1;
+  // 4) 「XX 是什么 / 怎么样」+ 里面带英文专有名词（Nacos、Claude、DeepSeek 这类）
+  if(/(是什么|做什么的|怎么样|好不好用|干嘛的)/.test(t) && /[A-Za-z]{2,}/.test(t)) return 1;
   return 0;
 }
 
@@ -8631,6 +8668,26 @@ function stripTags(h){
 
 async function searchNews(q){
   if(!q) return "";
+  /* 走必应的 RSS：带标题 + 摘要，比扒 HTML 只拿到标题强得多。
+     实测「梁文峰」能返回「梁文锋（DeepSeek创始人）_百度百科」+ 完整生平摘要。 */
+  var xml = await fetchText("https://cn.bing.com/search?format=rss&q=" + encodeURIComponent(q));
+  if(xml && xml.indexOf("<item") >= 0){
+    var out = [];
+    var items = xml.split("<item");
+    for(var xi = 1; xi < items.length && out.length < 5; xi++){
+      var seg = items[xi];
+      var tt = seg.match(/<title>([\s\S]*?)<\/title>/);
+      var dd = seg.match(/<description>([\s\S]*?)<\/description>/);
+      var title = tt ? stripTags(tt[1]) : "";
+      var desc = dd ? stripTags(dd[1]) : "";
+      if(!title) continue;
+      if(desc.length > 200) desc = desc.slice(0, 200) + "…";
+      var line = "- " + title + (desc ? "：" + desc : "");
+      if(out.indexOf(line) < 0) out.push(line);
+    }
+    if(out.length) return out.join("\n");
+  }
+  /* RSS 没拿到，退回扒 HTML（老办法） */
   var html = await fetchText("https://cn.bing.com/search?q=" + encodeURIComponent(q));
   var lines = [];
   if(html){
@@ -10408,14 +10465,7 @@ if($("wipeAllBtn")) $("wipeAllBtn").addEventListener("click", function(){
   });
 });
 
-if($("webToggle")){
-  $("webToggle").textContent = webOn() ? "开" : "关";
-  $("webToggle").addEventListener("click", function(){
-    localStorage.setItem("web_on", webOn() ? "0" : "1");
-    $("webToggle").textContent = webOn() ? "开" : "关";
-    toast(webOn() ? "会联网查最新消息了" : "已关掉联网");
-  });
-}
+/* 联网开关已取消，内置常开 */
 if($("myPersona")) $("myPersona").value = localStorage.getItem("user_persona") || "";
 if($("importPersona")) $("importPersona").addEventListener("click", function(){ $("filePersona").click(); });
 bindFile($("filePersona"), function(t){
@@ -10427,52 +10477,87 @@ bindFile($("filePersona"), function(t){
   $("myPersona").value = txt;
   toast(txt ? "导入好了，记得点下面的保存" : "这个文件读不出内容");
 });
-/* 生日：三个下拉拼成 YYYY-MM-DD */
-function fillBirthdaySelects(){
-  var y = $("bdYear"), m = $("bdMonth"), d = $("bdDay");
-  if(!y || !m || !d) return;
+/* ============ 生日：三段按钮 + 网格选择 ============
+   原来用三个 <select>，点开是系统全屏列表，样式根本改不动。 */
+var bdState = { y: "", m: "", d: "" };
+var bdWhich = "y";
+
+function bdLoad(){
   var cur = localStorage.getItem("user_birthday") || "";
-  var parts = cur ? cur.split("-") : ["", "", ""];
-
-  if(!y.options.length){
-    var thisYear = new Date().getFullYear();
-    y.innerHTML = '<option value="">年</option>';
-    for(var yy = thisYear; yy >= 1940; yy--){
-      y.innerHTML += '<option value="' + yy + '">' + yy + '</option>';
-    }
-    m.innerHTML = '<option value="">月</option>';
-    for(var mm = 1; mm <= 12; mm++){
-      m.innerHTML += '<option value="' + String(mm).padStart(2,"0") + '">' + mm + '</option>';
-    }
-    d.innerHTML = '<option value="">日</option>';
-    for(var dd = 1; dd <= 31; dd++){
-      d.innerHTML += '<option value="' + String(dd).padStart(2,"0") + '">' + dd + '</option>';
-    }
-  }
-  y.value = parts[0] || "";
-  m.value = parts[1] || "";
-  d.value = parts[2] || "";
+  var p = cur ? cur.split("-") : ["", "", ""];
+  bdState.y = p[0] || ""; bdState.m = p[1] || ""; bdState.d = p[2] || "";
+  bdPaint();
 }
 
-function saveBirthday(){
+function bdPaint(){
   var y = $("bdYear"), m = $("bdMonth"), d = $("bdDay");
   if(!y || !m || !d) return;
-  if(!y.value || !m.value || !d.value){
-    localStorage.removeItem("user_birthday");
-    return;
-  }
-  localStorage.setItem("user_birthday", y.value + "-" + m.value + "-" + d.value);
+  y.textContent = bdState.y ? bdState.y + " 年" : "年";
+  m.textContent = bdState.m ? parseInt(bdState.m, 10) + " 月" : "月";
+  d.textContent = bdState.d ? parseInt(bdState.d, 10) + " 日" : "日";
+  y.className = "date-pick" + (bdState.y ? " set" : "");
+  m.className = "date-pick" + (bdState.m ? " set" : "");
+  d.className = "date-pick" + (bdState.d ? " set" : "");
 }
 
-["bdYear","bdMonth","bdDay"].forEach(function(id){
-  if($(id)) $(id).addEventListener("change", function(){
-    saveBirthday();
-    var v = localStorage.getItem("user_birthday");
-    if(v) toast("生日记住了");
+function bdSave(){
+  if(bdState.y && bdState.m && bdState.d){
+    localStorage.setItem("user_birthday", bdState.y + "-" + bdState.m + "-" + bdState.d);
+    toast("生日记住了");
+  } else {
+    localStorage.removeItem("user_birthday");
+  }
+}
+
+function bdOpen(which){
+  bdWhich = which;
+  var h = "", i, v, title = $("bdTitle");
+  if(which === "y"){
+    if(title) title.textContent = "哪一年";
+    var now = new Date().getFullYear();
+    for(i = now; i >= 1930; i--){
+      h += '<b class="bd-cell' + (String(i) === bdState.y ? " on" : "") + '" data-v="' + i + '">' + i + "</b>";
+    }
+  } else if(which === "m"){
+    if(title) title.textContent = "哪个月";
+    for(i = 1; i <= 12; i++){
+      v = (i < 10 ? "0" : "") + i;
+      h += '<b class="bd-cell' + (v === bdState.m ? " on" : "") + '" data-v="' + v + '">' + i + "</b>";
+    }
+  } else {
+    if(title) title.textContent = "哪一天";
+    for(i = 1; i <= 31; i++){
+      v = (i < 10 ? "0" : "") + i;
+      h += '<b class="bd-cell' + (v === bdState.d ? " on" : "") + '" data-v="' + v + '">' + i + "</b>";
+    }
+  }
+  var box = $("bdBody");
+  if(!box) return;
+  box.innerHTML = '<div class="bd-grid">' + h + "</div>";
+  var cells = box.querySelectorAll("[data-v]");
+  for(i = 0; i < cells.length; i++){
+    cells[i].onclick = function(){
+      var val = this.getAttribute("data-v");
+      if(bdWhich === "y") bdState.y = val;
+      else if(bdWhich === "m") bdState.m = val;
+      else bdState.d = val;
+      bdPaint();
+      bdSave();
+      var sh = $("shBd"); if(sh) sh.classList.remove("open");
+    };
+  }
+  var sh2 = $("shBd"); if(sh2) sh2.classList.add("open");
+}
+
+["bdYear", "bdMonth", "bdDay"].forEach(function(id){
+  var el = $(id);
+  if(!el) return;
+  el.addEventListener("click", function(){
+    bdOpen(id === "bdYear" ? "y" : (id === "bdMonth" ? "m" : "d"));
   });
 });
 
-fillBirthdaySelects();
+bdLoad();
 if($("myBirthday")) $("myBirthday").addEventListener("change", function(){
   var v = this.value || "";
   if(v) localStorage.setItem("user_birthday", v);
