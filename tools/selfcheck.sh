@@ -108,24 +108,23 @@ else
   warn "跳过（jsdom 没装）"
 fi
 
-h "5. 三个包"
-for f in "AI娘-自用.apk" "AI娘.apk" "AIniang.apk" "AI娘修改器.apk"; do
-  [ -f "/sdcard/Download/DSH-Go/$f" ] && ok "$f 在（$(stat -c%s "/sdcard/Download/DSH-Go/$f" | awk '{printf "%.1fMB",$1/1048576}')）" || warn "$f 还没打出来"
-done
-python3 - <<'PY'
-import zipfile, os
+h "5. 正式版安装包"
+if [ -f "/sdcard/Download/DSH-Go/AIniang.apk" ]; then
+  ok "AIniang.apk 在（$(stat -c%s "/sdcard/Download/DSH-Go/AIniang.apk" | awk '{printf "%.1fMB",$1/1048576}')）"
+else
+  warn "AIniang.apk 还没打出来（bash app/build-prod.sh）"
+fi
+python3 - <<'PYX'
+import zipfile
 def cnt(p):
     try:
         return zipfile.ZipFile(p).read("assets/index.html").decode("utf-8","ignore").count("SaveBox")
     except Exception:
         return None
-a = cnt("/sdcard/Download/DSH-Go/AI娘-自用.apk")
-b = cnt("/sdcard/Download/DSH-Go/AI娘.apk")
-if a is not None:
-    print("  自用版 SaveBox=%d %s" % (a, "OK（修改器通道在）" if a >= 5 else "FAIL（通道断了）"))
+b = cnt("/sdcard/Download/DSH-Go/AIniang.apk")
 if b is not None:
-    print("  对外版 SaveBox=%d %s" % (b, "OK（干净）" if b == 0 else "FAIL（会露馅！）"))
-PY
+    print("  正式版 SaveBox=%d %s" % (b, "OK（干净）" if b == 0 else "FAIL（会露馅！）"))
+PYX
 
 h "6. 版本号"
 VN=$(grep -o 'versionName="[^"]*"' $APP/AndroidManifest.xml | head -1 | cut -d'"' -f2)
