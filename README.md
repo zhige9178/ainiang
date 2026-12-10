@@ -217,7 +217,7 @@ app/
     └── gallery/               screenshots for this README
 
 tools/
-├── selfcheck.sh               23-point pre-flight check
+├── selfcheck.sh               29-point pre-flight check
 ├── codecheck.py               code size / structure check
 ├── bump.sh                    version bump (auto-computes versionCode)
 └── obf.js                     terser minification
