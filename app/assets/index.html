@@ -2775,7 +2775,16 @@ var EN_MAP = {
   "先填个 API 再聊":"Add an API key first",
   "群聊能把她们拉一起":"Group them together",
   "还有这些":"And more",
-  "不知道说什么？":"Not sure what to say?"
+  "不知道说什么？":"Not sure what to say?",
+  "跳到首页":"Go Home",
+  "这里写的，所有 AI 娘聊天时都会记住。想给某一个角色单独设定，去她聊天页的「世界书 / 人设」里改，那个会盖过这里。":"What you write here applies to every character. To change one character only, edit \u300cWorld book / Persona\u300d in her chat \u2014 that overrides this.",
+  "我的生日（可选）":"My birthday (optional)",
+  "填了之后，到了那天所有角色都会给你过生日。":"Fill this in and every character will celebrate it with you.",
+  "我是谁":"Who I am",
+  "从相册选一张图":"Pick a photo",
+  "照着这张图写成文字":"Describe this photo for me",
+  "从文件导入（txt / md / json）":"Import from file (txt / md / json)",
+  "例：我是个普通上班族，28 岁，话不多但会照顾人。喜欢在半夜找人聊天。":"e.g. I\u2019m an ordinary office worker, 28, not much of a talker but I look after people. I like finding someone to talk to late at night.",
 };
 
 /* 把界面上写死的中文换成英文；中文模式还原备份里的原文 */
@@ -2816,7 +2825,7 @@ function applyLang(){
     if(el.hasAttribute("data-en")) return;      // 上面处理过了
     if(el.closest("#chatBody")) return;         // 不碰聊天内容
     var txt = el.textContent.trim();
-    if(!txt || txt.length > 40) return;
+    if(!txt || txt.length > 200) return;   // 以前是 40，长句说明全被跳过
     if(EN_MAP[txt]){
       if(!el.hasAttribute("data-orig")) el.setAttribute("data-orig", el.textContent);
       el.textContent = EN_MAP[txt];
@@ -6796,8 +6805,8 @@ function renderRich(text){
   raw = raw.replace(/\[表情[:：]([^\]]+)\]/g, function(m, n){
     var k = String(n).trim();
     var html;
-    if(custom[k]) html = '<img class="stk-img" src="' + custom[k] + '" alt="' + k + '">';
-    else if(STICKER_IMG[k]) html = '<img class="stk-img" src="' + STICKER_IMG[k] + '" alt="' + k + '">';
+    if(custom[k]) html = '<img class="stk-img" src="' + escAttr(custom[k]) + '" alt="' + escAttr(k) + '">';
+    else if(STICKER_IMG[k]) html = '<img class="stk-img" src="' + escAttr(STICKER_IMG[k]) + '" alt="' + escAttr(k) + '">';
     else html = STICKER[k] || "";
     slots.push(html);
     return "\u0000STK" + (slots.length - 1) + "\u0000";
@@ -8560,19 +8569,10 @@ $("exportCopy").addEventListener("click", function(){
 });
 
 $("exportDownload").addEventListener("click", function(){
-  try{
-    var t = $("exportText").value;
-    var blob = new Blob([t], {type: "text/plain;charset=utf-8"});
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "AI娘聊天记录.txt";
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function(){ document.body.removeChild(a); }, 500);
-    toast("已保存");
-  }catch(e){
-    toast("保存失败，用复制吧");
-  }
+  /* WebView 里 a.download 不生效，走 saveFile → AppInfo.saveToDownloads（正式版也不需要权限） */
+  var t = $("exportText").value || "";
+  if(!t){ toast("没有内容可存"); return; }
+  saveFile("AI娘聊天记录.txt", t);
 });
 
 $("gDel").addEventListener("click", function(){
@@ -9165,10 +9165,14 @@ function moderate(text){
 
 /* ====================== 自动备份（防丢） ====================== */
 var BK_KEYS = /^(chat_|aff_|mood_|yand_|gore_|mem_|mempool_|name_|nick_|desc_|cover_|bg_|msg_|first_|yandn_|en_|ent_|heat_|heatd_|mom_|proact_|groups$|custom_cards$)/;
+/* 写不进手机存储时统一提示一句，别让用户点了没反应 */
+function noWriteTip(){
+  toast("存到手机需要「所有文件访问权限」：设置 → 应用 → AI娘 → 权限，把存储那条打开");
+}
 function backupAll(){
   if(!window.SaveBox) return;
   try{
-    if(!SaveBox.canWrite()) return;
+    if(!SaveBox.canWrite()){ noWriteTip(); return; }
     var dump = {};
     for(var i = 0; i < localStorage.length; i++){
       var k = localStorage.key(i);
@@ -9214,7 +9218,7 @@ function backupAll(){
 function restoreAll(){
   if(!window.SaveBox) return;
   try{
-    if(!SaveBox.canWrite()) return;
+    if(!SaveBox.canWrite()){ noWriteTip(); return; }
     if(typeof SaveBox.readFile !== "function") return;
     var hasChat = false;
     for(var i = 0; i < localStorage.length; i++){
@@ -9259,7 +9263,7 @@ function restoreAll(){
 function pushStats(){
   if(!window.SaveBox) return;
   try{
-    if(!SaveBox.canWrite()) return;
+    if(!SaveBox.canWrite()){ noWriteTip(); return; }
     var obj = {updated: Date.now(), cards:{}};
     CARDS.forEach(function(c){
       obj.cards[c.id] = {
@@ -9272,7 +9276,7 @@ function pushStats(){
     });
     SaveBox.write(JSON.stringify(obj));
     backupAll();
-  }catch(e){}
+  }catch(e){ toast("恢复失败：备份文件读不出来，或者格式不对"); }
 }
 function pullStats(){
   if(!window.SaveBox) return;
@@ -10727,11 +10731,15 @@ bindFile($("fileCard"), function(t){
 /* 安卓返回键 */
 window.__handleBack = function(){
   try{
-    var order = ["starWrap","memSheet","privacySheet","veSheet","exportSheet","discSheet",
-                 "myPersonaSheet","apiSheet","visionSheet","voiceSheet","fontSheet","dataSheet","webSheet",
-                 "helpSheet","aboutSheet","balanceSheet","coverSheet","loreSheet","createSheet","newGroupSheet",
-                 "gchat","sidePanel","chat","settingsSheet"];
-    for(var i=0;i<order.length;i++){
+    /* 不再用 id 白名单：漏一个，那个页面按返回就直接退出 App。
+       改成按层找最上面那个还开着的，永远不漏。 */
+    var mods = document.querySelectorAll(".modal.open");
+    if(mods.length){ mods[mods.length - 1].classList.remove("open"); return true; }
+    var sheets = document.querySelectorAll(".sheet.open");
+    if(sheets.length){ sheets[sheets.length - 1].classList.remove("open"); return true; }
+    /* 非 sheet 的三个容器 */
+    var order = ["starWrap", "sidePanel", "chat"];
+    for(var i = 0; i < order.length; i++){
       var el = $(order[i]);
       if(el && el.classList.contains("open")){ el.classList.remove("open"); return true; }
     }
