@@ -216,7 +216,7 @@ app/
     └── gallery/               README 用的截图
 
 tools/
-├── selfcheck.sh               23 项自检
+├── selfcheck.sh               29 项自检
 ├── codecheck.py               代码规模体检
 ├── bump.sh                    改版本号（自动算 versionCode）
 └── obf.js                     terser 混淆
