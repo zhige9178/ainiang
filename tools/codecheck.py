@@ -8,7 +8,7 @@ P = sys.argv[1] if len(sys.argv) > 1 else "/root/workspace/ainiang/app/assets/in
 s = io.open(P, encoding="utf-8").read()
 lines = s.count("\n") + 1
 js = re.findall(r"<script[^>]*>(.*?)</script>", s, re.S)
-code = js[0] if js else ""
+code = max(js, key=len) if js else ""   # 页面上有多块 script，取最长那块才是主程序
 jsl = code.split("\n")
 fns = re.findall(r"\n(?:async )?function ([A-Za-z_$][\w$]*)\s*\(", code)
 
