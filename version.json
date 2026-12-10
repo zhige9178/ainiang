@@ -1,8 +1,8 @@
 {
-  "version": "8.40.2",
-  "note": "生日选择换成网格弹层，不再是系统全屏列表；联网搜索内置常开，问「XX 是谁」会真的上网查并带上摘要；记忆星图重写定位算法，星点散开、有明暗层次，不再是一圈圈同心点",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.40.2/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.40.2/AIniang.apk",
+  "version": "8.40.3",
+  "note": "生日选择修好了：弹层被「我的人设」页压住，看着像点不开，现在层级提到最上面",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.40.3/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.40.3/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "sig": "s5cbOAu75LZZyzH3vuoOnrHlTuuMWZLwl09+AuArSkAR7/4qiZCDrygYpKd2M3niEbVrZVi4kqsal8J+GmH179QoRLFTSxDXkKRm7cXIc2wEaMsSkR7+E3YS/p9ez/pet1cu818cu5GN3PNad8WMJPxM1o5F1nczEYMPzKtIihim5tZ07TR6dIawb3WLQGk5Mhey12BMmg2sZccVEXdIelUKjAJXA8/tOCQUeF3nDttMNKbfvsmRkQfZCz6DhlwL5IxXgtDRcQa0RKxo2bE4mDM+INAvEFCgW9+DQ5AOhcp9bI+GsbvQ6uZDMmC9zi2tzPWLpf9je58CsaSHwzO56A=="
+  "sig": "d1yr0zwu/YF6df8yUcPiPW0buXEDh7HFqSlxjUEapoPI0cZlqSonjnhoF3r1OtNBEvCpglgR0wHqGXF8MZO8g5aDByjE8Ex3QC8EOcBeXC7KQhLjiPf+bZ9J7iHrWskJdd9pBIrgetLoiypm5RRP806ftVyMCUbcN7/T0b/IQ65HxoRH4YZv/lzFWOevQXSxI/4eC1adt9dFUT2bvXpk4i3Mnek33p2F8lL3Oqskuo70lNNHNKYHJpS8CsnXx8alTB/RVBwRnEjmm6UKZABkanfRUy18ZCfftUEn9+1ost2cxSy1tZD4iIL1zELnH/d67ufAudy2I/pNogGLeASkrA=="
 }
