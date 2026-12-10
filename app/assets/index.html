@@ -572,6 +572,12 @@
   .sg-title:first-child{margin-top:4px}
 
   /* ---------- 日期选择 ---------- */
+  /* 存储明细：一行一个前缀，右边是多少 */
+  .st-row{display:flex;align-items:center;justify-content:space-between;
+    font-size:.8125rem;padding:10px 2px;border-bottom:1px solid var(--line)}
+  .st-row:last-child{border-bottom:0}
+  .st-row b{font-weight:600;font-variant-numeric:tabular-nums}
+  .st-bar{height:4px;border-radius:2px;background:var(--accent);opacity:.5;margin-top:5px}
   .date-row{display:flex;align-items:center;gap:6px;margin-bottom:14px}
   .date-pick{flex:1;height:46px;border-radius:13px;border:1px solid var(--line);
     background:var(--card);color:var(--sub);font-family:inherit;font-size:.875rem;
@@ -1745,6 +1751,7 @@
         <button class="ghost-btn danger" id="wipeAllBtn">清空全部聊天记录和好感度</button>
         <button class="ghost-btn" id="exportAll">导出全部数据（换手机用）</button>
         <button class="ghost-btn" id="importAll">导入全部数据</button>
+        <div id="storeBreak" style="margin-top:20px"></div>
         <input type="file" id="fileImport" accept=".json,.txt" hidden>
         <p class="hint">20 位角色、所有群聊、好感度、病娇开关、她记住的事，一次全清。要不要清空之前会问你三次。</p>
     </div>
@@ -3618,6 +3625,69 @@ function bigUsage(){
   var mb = n / 1048576;
   try{ for(var j = 0; j < localStorage.length; j++){ var kk = localStorage.key(j); void kk; } }catch(e){}
   return { bytes: n, mb: mb, warn: mb > 3.5, full: mb > 4.5 };
+}
+
+/* 存储明细：按前缀算谁在占 space。localStorage 只有 5MB，
+   不看清谁吃的最多，就只能瞎删。 */
+var ST_LABEL = {
+  chat:"聊天记录", mem:"她记住的事", mempool:"记忆回收池", aff:"好感度",
+  mood:"心情", nick:"昵称", cover:"角色封面", img:"图片",
+  custom_cards:"自建角色", groups:"群聊", yand:"病娇", gore:"血腥",
+  vvoice:"语音", font:"字体", sum:"故事摘要", snap:"历史版本",
+  usage:"用量统计", app_lang:"语言", user:"我的设置",
+  topic:"话题态度", mom:"气氛值", rp:"红包", emo:"表情",
+  plugin:"插件", err:"错误记录", star:"星图", txt:"其他"
+};
+
+function storeBreakdown(){
+  var g = {}, total = 0;
+  try{
+    for(var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if(!k) continue;
+      var v = localStorage.getItem(k) || "";
+      var b = (k.length + v.length) * 2;            // UTF-16，一字符两字节
+      var pre = k.split("_")[0].split(".")[0] || k;
+      if(k.indexOf("custom_cards") === 0) pre = "custom_cards";
+      g[pre] = (g[pre] || 0) + b;
+      total += b;
+    }
+  }catch(e){}
+  var list = Object.keys(g).map(function(p){ return { p: p, b: g[p] }; });
+  list.sort(function(a, b){ return b.b - a.b; });
+  return { list: list, total: total };
+}
+
+function fmtKB(b){
+  var kb = b / 1024;
+  if(kb >= 1024) return (kb / 1024).toFixed(2) + " MB";
+  if(kb >= 1) return kb.toFixed(0) + " KB";
+  return b + " B";
+}
+
+function renderStoreBreak(){
+  var box = $("storeBreak");
+  if(!box) return;
+  var r = storeBreakdown();
+  var h = "";
+  if(!r.list.length){
+    h = '<p class="hint">还没有存东西。</p>';
+  } else {
+    h = '<div class="sec-t">谁在占空间（共 ' + fmtKB(r.total) + ' / 5 MB）</div>';
+    r.list.slice(0, 8).forEach(function(x){
+      var pct = r.total ? (x.b / r.total * 100) : 0;
+      h += '<div class="st-row"><div><span>' + (ST_LABEL[x.p] || x.p) + '</span>'
+         + '<div class="st-bar" style="width:' + Math.max(2, Math.round(pct)) + '%"></div></div>'
+         + '<b>' + fmtKB(x.b) + '</b></div>';
+    });
+    if(r.list.length > 8){
+      var rest = 0;
+      r.list.slice(8).forEach(function(x){ rest += x.b; });
+      h += '<div class="st-row"><div>其余 ' + (r.list.length - 8) + ' 类</div><b>' + fmtKB(rest) + '</b></div>';
+    }
+    h += '<p class="hint" style="margin-top:12px">图片和字体不在这 5 MB 里 —— 它们存在 IndexedDB，容量大得多。</p>';
+  }
+  box.innerHTML = h;
 }
 
 /* ====================== 学用户怎么说话（8.13.0） ====================== */
@@ -6650,23 +6720,119 @@ function openChat(id){
   applyBg(c);
 
   state.msgs = [];
-  try{ state.msgs = JSON.parse(localStorage.getItem("chat_" + id) || "[]"); }catch(e){}
+  var _raw = localStorage.getItem("chat_" + id);
+  var _after = function(){
+    renderMsgs();
+    try{ render($("searchInput").value.trim()); }catch(e){}
+    if(!state.msgs.length) greet();
+    else {
+      var pid = c.id;
+      setTimeout(function(){
+        if(state.cur && state.cur.id === pid){ try{ maybeProact(); }catch(e){} }
+      }, 1400);
+    }
+  };
+  if(_raw === "@idb"){
+    /* 这份会话存在 IndexedDB 里。先按空的显示，取回来再补上，
+       空间够就顺手搬回 localStorage，下次打开就是同步的。 */
+    renderMsgs();
+    chat.classList.add("open");
+    markRead(id);
+    syncAffBar();
+    kvGet("chat_" + id, function(json){
+      try{ state.msgs = JSON.parse(json || "[]"); }catch(e){ state.msgs = []; }
+      _after();
+      try{
+        if(json && json.length < CHAT_IDB_LIMIT){
+          localStorage.setItem("chat_" + id, json);
+          kvDel("chat_" + id);
+        }
+      }catch(e){}
+    });
+    return;
+  }
+  try{ state.msgs = JSON.parse(_raw || "[]"); }catch(e){}
   renderMsgs();
   chat.classList.add("open");
   markRead(id);
   syncAffBar();
-  try{ render($("searchInput").value.trim()); }catch(e){}
-  if(!state.msgs.length) greet();
-  else {
-    var pid = c.id;
-    setTimeout(function(){
-      if(state.cur && state.cur.id === pid){ try{ maybeProact(); }catch(e){} }
-    }, 1400);
-  }
+  _after();
+}
+
+/* ============ 聊天记录溢出到 IndexedDB ============
+   localStorage 只有 5MB，长会话很容易顶满。现在这样分：
+   小的留在 localStorage（同步读写，最快）；
+   超过 200KB 或写满时，整份挪进 IndexedDB，那边容量是几十 MB 起。
+   localStorage 里只留一个 "@idb" 标记，打开会话时异步取回来。 */
+var CHAT_IDB_LIMIT = 200 * 1024;
+var chatKV = null;
+
+function chatKVOpen(cb){
+  if(chatKV){ cb(chatKV); return; }
+  try{
+    if(!window.indexedDB){ cb(null); return; }
+    var req = indexedDB.open("ainiang_kv", 1);
+    req.onupgradeneeded = function(e){
+      var db = e.target.result;
+      if(!db.objectStoreNames.contains("kv")) db.createObjectStore("kv");
+    };
+    req.onsuccess = function(e){ chatKV = e.target.result; cb(chatKV); };
+    req.onerror = function(){ cb(null); };
+  }catch(e){ cb(null); }
+}
+
+function kvPut(key, val, cb){
+  chatKVOpen(function(db){
+    if(!db){ if(cb) cb(false); return; }
+    try{
+      var tx = db.transaction("kv", "readwrite");
+      tx.objectStore("kv").put(val, key);
+      tx.oncomplete = function(){ if(cb) cb(true); };
+      tx.onerror = function(){ if(cb) cb(false); };
+    }catch(e){ if(cb) cb(false); }
+  });
+}
+
+function kvGet(key, cb){
+  chatKVOpen(function(db){
+    if(!db){ cb(""); return; }
+    try{
+      var tx = db.transaction("kv", "readonly");
+      var rq = tx.objectStore("kv").get(key);
+      rq.onsuccess = function(){ cb(rq.result || ""); };
+      rq.onerror = function(){ cb(""); };
+    }catch(e){ cb(""); }
+  });
+}
+
+function kvDel(key){
+  chatKVOpen(function(db){
+    if(!db) return;
+    try{ db.transaction("kv", "readwrite").objectStore("kv")["delete"](key); }catch(e){}
+  });
 }
 
 function saveMsgs(){
-  if(state.cur) localStorage.setItem("chat_" + state.cur.id, JSON.stringify(state.msgs));
+  if(!state.cur) return;
+  var key = "chat_" + state.cur.id;
+  var json;
+  try{ json = JSON.stringify(state.msgs); }catch(e){ return; }
+  if(json.length >= CHAT_IDB_LIMIT){
+    kvPut(key, json, function(ok){
+      if(ok){ try{ localStorage.setItem(key, "@idb"); }catch(e){} }
+      else { try{ localStorage.setItem(key, json); }catch(e2){ toast("存不下了，去「数据」页导出一份"); } }
+    });
+    return;
+  }
+  try{
+    localStorage.setItem(key, json);
+    kvDel(key);
+  }catch(e){
+    kvPut(key, json, function(ok){
+      if(ok){ try{ localStorage.setItem(key, "@idb"); }catch(e2){} }
+      else toast("真的存不下了，去「数据」页导出一份");
+    });
+  }
 }
 
 function bubble(role, text, imgKey){
@@ -9494,12 +9660,18 @@ function hasUnread(c){
 var EXPORT_OK = /^(chat_|aff_|mood_|yand_|gore_|mem_|mempool_|name_|nick_|desc_|cover_|bg_|msg_|first_|yandn_|en_|ent_|heat_|heatd_|mom_|proact_|read_|groups$|custom_cards$|user_persona$|ctx_n$|font_family$|font_size$|disc_ok$|onboarded$|star_mode$|vision_list$|vision_active$|vision_follow$|vc_kind$|vc_group$|api_base$|api_model$)/;
 function exportAllData(){
   var dump = {v: 2, t: Date.now(), data: {}};
+  var skipped = 0;
   for(var i = 0; i < localStorage.length; i++){
     var k = localStorage.key(i);
     if(!k) continue;
     if(!EXPORT_OK.test(k)) continue;   // 不在白名单里，一律不导
-    dump.data[k] = localStorage.getItem(k);
+    var v = localStorage.getItem(k) || "";
+    /* 内容挪到 IndexedDB 的会话，localStorage 里只剩 "@idb" 标记。
+       把这个标记导出去，导回来会话就是空的 —— 宁可不导，也不能导坏的。 */
+    if(v === "@idb"){ skipped++; continue; }
+    dump.data[k] = v;
   }
+  dump.skipped = skipped;
   return JSON.stringify(dump);
 }
 function importAllData(txt){
@@ -9571,6 +9743,7 @@ for(var _oi = 0; _oi < _opens.length; _oi++){
       var id = el.getAttribute("data-open");
       var sh = $(id);
       if(sh) sh.classList.add("open");
+      if(id === "dataSheet"){ try{ renderStoreBreak(); }catch(e){} }
     });
   })(_opens[_oi]);
 }
@@ -10427,10 +10600,16 @@ if($("errLogBtn")) $("errLogBtn").addEventListener("click", function(){
 });
 if($("exportAll")) $("exportAll").addEventListener("click", function(){
   var txt = exportAllData();
+  var sk = 0;
+  try{ sk = parseInt(JSON.parse(txt).skipped || 0, 10) || 0; }catch(e){}
   $("exportTitle").textContent = "导出全部数据";
   $("exportText").value = txt;
   $("exportSheet").classList.add("open");
-  toast("复制这段，存到新手机再导入");
+  if(sk > 0){
+    toast("有 " + sk + " 个大会话存在缓存里没导，先把它们打开一遍再导");
+  } else {
+    toast("复制这段，存到新手机再导入");
+  }
 });
 if($("importAll")) $("importAll").addEventListener("click", function(){
   $("fileImport").click();
