@@ -1,11 +1,8 @@
 {
-  "version": "8.40.0",
-  "note": "加了两个：一是她对某些话题会有态度（聊过几次加班，她就烦这个词），二是记忆体检，能看出哪些重复、哪些太老，一键收拾",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.40.0/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.40.0/AIniang.apk",
+  "version": "8.40.1",
+  "note": "返回键：二级页面按返回都退回上一页、不再直接退出；英文补全：我的人设正文和新手引导按钮跟着语言切换；导出聊天记录能真正存进「下载」，不需要存储权限",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.40.1/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.40.1/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "apk_test": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.40.0/AIniangTest.apk",
-  "apk_test_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.40.0/AIniangTest.apk",
-  "apk_test_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniangTest.apk",
-  "sig": "EWwOYdJ1tPqBQJ1oC2u9lbtFSdN4qdkZjrg5FXEHYjX01b0FdSrejadRBpaHAkQxV8BTiGD3vF92yVPDF00JMJtGwO7+JvfNtPZFCcileI9wm4b1pBazFPD98WwLaqRC2P9cm0XG8ssPLMCDS0KCWuB+glH+ure2gX+TGrnCgVxSI8QfYj5eIce8sP9WjyNrXaTn9iUhbdq2nEwvpMw6j5We/d/AhQcp93mjV/rcotCQaUiJqJL1sd7ZsdE4hJI4sAPMhz2Tdlb2H1IWRTbzD1guLe0LVQF6WW2mPTWGFDobx5QC9W4PcYZzaAkl/fjcD9cusnjM9quq/RSWOVowHQ=="
+  "sig": "EZ27cF8m+5SxR22jS3mMWWpW2ZAJEX744TQ/e7TQuzqP/3RNp5BIhSGlGXATLXhQBTkc6E4yY5o15u7KV20Pq/I9jxuDjs80V7vOTkKeHuS3OcxYSW8YWgpC4o9HBk2JFEIdwGa5N2abpK22pQSYMnOgWFDBCXjzGY6qQWZsIs+dRMN9ivXLhg587YHxtWgQlaLWTbqYnusi1+4wa+OVmP+/zNQHjVm/2LU9I+/vi5Em0BX90060TK7L9N/OU0yuKUEmB7hG880/2mk3fCdAvzDtMg8oZ4qVx7c6tT6Ufm34C+lk2WczxaNkuQIEWi/9fdVYa/vFT8uRbjBP3YZvTA=="
 }
