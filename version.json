@@ -1,8 +1,8 @@
 {
-  "version": "8.40.1",
-  "note": "返回键：二级页面按返回都退回上一页、不再直接退出；英文补全：我的人设正文和新手引导按钮跟着语言切换；导出聊天记录能真正存进「下载」，不需要存储权限",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.40.1/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.40.1/AIniang.apk",
+  "version": "8.40.2",
+  "note": "生日选择换成网格弹层，不再是系统全屏列表；联网搜索内置常开，问「XX 是谁」会真的上网查并带上摘要；记忆星图重写定位算法，星点散开、有明暗层次，不再是一圈圈同心点",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.40.2/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.40.2/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "sig": "EZ27cF8m+5SxR22jS3mMWWpW2ZAJEX744TQ/e7TQuzqP/3RNp5BIhSGlGXATLXhQBTkc6E4yY5o15u7KV20Pq/I9jxuDjs80V7vOTkKeHuS3OcxYSW8YWgpC4o9HBk2JFEIdwGa5N2abpK22pQSYMnOgWFDBCXjzGY6qQWZsIs+dRMN9ivXLhg587YHxtWgQlaLWTbqYnusi1+4wa+OVmP+/zNQHjVm/2LU9I+/vi5Em0BX90060TK7L9N/OU0yuKUEmB7hG880/2mk3fCdAvzDtMg8oZ4qVx7c6tT6Ufm34C+lk2WczxaNkuQIEWi/9fdVYa/vFT8uRbjBP3YZvTA=="
+  "sig": "s5cbOAu75LZZyzH3vuoOnrHlTuuMWZLwl09+AuArSkAR7/4qiZCDrygYpKd2M3niEbVrZVi4kqsal8J+GmH179QoRLFTSxDXkKRm7cXIc2wEaMsSkR7+E3YS/p9ez/pet1cu818cu5GN3PNad8WMJPxM1o5F1nczEYMPzKtIihim5tZ07TR6dIawb3WLQGk5Mhey12BMmg2sZccVEXdIelUKjAJXA8/tOCQUeF3nDttMNKbfvsmRkQfZCz6DhlwL5IxXgtDRcQa0RKxo2bE4mDM+INAvEFCgW9+DQ5AOhcp9bI+GsbvQ6uZDMmC9zi2tzPWLpf9je58CsaSHwzO56A=="
 }
