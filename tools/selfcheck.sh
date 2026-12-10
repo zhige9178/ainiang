@@ -126,6 +126,11 @@ if b is not None:
     print("  正式版 SaveBox=%d %s" % (b, "OK（干净）" if b == 0 else "FAIL（会露馅！）"))
 PYX
 
+h "5b. 弹层层级（从哪点开就得压在上面）"
+if [ -f tools/layercheck.py ]; then
+  python3 tools/layercheck.py "$PWD/app/assets/index.html" || FAIL=$((FAIL+1))
+fi
+
 h "6. 版本号"
 VN=$(grep -o 'versionName="[^"]*"' $APP/AndroidManifest.xml | head -1 | cut -d'"' -f2)
 VC=$(grep -o 'versionCode="[^"]*"' $APP/AndroidManifest.xml | head -1 | cut -d'"' -f2)
