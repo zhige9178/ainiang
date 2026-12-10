@@ -4,8 +4,8 @@ import json, os, re, sys, urllib.request, urllib.error, hashlib, mimetypes
 
 ROOT = "/root/workspace/ainiang"
 MANIFEST = ROOT + "/app/AndroidManifest.xml"
-APK_SRC = "/sdcard/Download/DSH-Go/AIniang.apk"          # 分享版（发给别人）
-APK_TEST_SRC = "/sdcard/Download/DSH-Go/AI娘-自用.apk"   # 自用版（测试版）
+APK_SRC = "/sdcard/Download/DSH-Go/AIniang.apk"          # 对外发布的唯一安装包
+APK_TEST_SRC = "/sdcard/Download/DSH-Go/AI娘-自用.apk"   # 仅本机调试，不上传
 CONF = os.path.expanduser("~/.dsh/github_ainiang.conf")
 
 def load_conf():
@@ -275,23 +275,7 @@ def main():
         return 1
     print("      好了，大小 " + str(round(data.get("size", 0) / 1024 / 1024, 2)) + " MB")
 
-    # 自用版也传一份，不然自用版点更新会下到分享版
-    if os.path.exists(APK_TEST_SRC):
-        print("[2/3] 上传 AIniangTest.apk（自用版）")
-        for a in rel.get("assets", []):
-            if a.get("name") == "AIniangTest.apk":
-                print("      删掉旧的同名文件")
-                api("https://api.github.com/repos/%s/%s/releases/assets/%d" % (owner, repo, a["id"]),
-                    token, method="DELETE")
-        raw2 = open(APK_TEST_SRC, "rb").read()
-        up2 = "https://uploads.github.com/repos/%s/%s/releases/%d/assets?name=AIniangTest.apk" % (owner, repo, rel_id)
-        code2, data2 = api(up2, token, method="POST", raw=raw2, ctype="application/vnd.android.package-archive")
-        if code2 not in (200, 201):
-            print("      ⚠️ 自用版上传失败：" + str(code2))
-        else:
-            print("      好了，大小 " + str(round(data2.get("size", 0) / 1024 / 1024, 2)) + " MB")
-    else:
-        print("      ⚠️ 没找到自用版，跳过（" + APK_TEST_SRC + "）")
+    # 只发布一个包。对外不出现第二个安装包，也不提"分享版/测试版"。
 
     print("[3/3] 更新 version.json")
     # 带版本号的固定地址：不会被 CDN 的 latest 缓存串到旧版本
@@ -302,9 +286,6 @@ def main():
         "apk": "https://gh-proxy.com/https://github.com/%s/%s/releases/download/%s/AIniang.apk" % (owner, repo, tag),
         "apk_direct": "https://github.com/%s/%s/releases/download/%s/AIniang.apk" % (owner, repo, tag),
         "apk_latest": "https://github.com/%s/%s/releases/latest/download/AIniang.apk" % (owner, repo),
-        "apk_test": "https://gh-proxy.com/https://github.com/%s/%s/releases/download/%s/AIniangTest.apk" % (owner, repo, tag),
-        "apk_test_direct": "https://github.com/%s/%s/releases/download/%s/AIniangTest.apk" % (owner, repo, tag),
-        "apk_test_latest": "https://github.com/%s/%s/releases/latest/download/AIniangTest.apk" % (owner, repo),
     }
     new_note = input("      这次更新写点什么？(直接回车用默认) ").strip()
     # 分享版用户也会看到这条，不能出现只有自用版才有的东西
