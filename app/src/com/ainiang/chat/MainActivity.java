@@ -48,6 +48,7 @@ public class MainActivity extends Activity {
     private static final int REQ_FILE = 1001;
 
     private WebView webView;
+    private long lastBackAt = 0;   // 连按两次才退出，防误触
     private ValueCallback<Uri[]> filePathCallback;
     private TextToSpeech tts;
     private boolean ttsReady = false;
@@ -395,6 +396,29 @@ public class MainActivity extends Activity {
                 // 去掉可能带路径的字符，防止写到别处
                 fileName = fileName.replaceAll("[\\\\/:*?\"<>|]", "_");
 
+                // Android 10+ 走 MediaStore：写公共「下载」不需要任何存储权限。
+                // 正式版把存储权限全删了，老写法在这里会静默失败。
+                if (Build.VERSION.SDK_INT >= 29) {
+                    String mime = "application/octet-stream";
+                    if (fileName.endsWith(".txt")) mime = "text/plain";
+                    else if (fileName.endsWith(".png")) mime = "image/png";
+                    else if (fileName.endsWith(".jpg") || fileName.endsWith(".jpeg")) mime = "image/jpeg";
+                    else if (fileName.endsWith(".json")) mime = "application/json";
+                    android.content.ContentValues cv = new android.content.ContentValues();
+                    cv.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, fileName);
+                    cv.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, mime);
+                    cv.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH,
+                            android.os.Environment.DIRECTORY_DOWNLOADS);
+                    android.net.Uri uri = getContentResolver().insert(
+                            android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                    if (uri == null) return "";
+                    java.io.OutputStream os = getContentResolver().openOutputStream(uri);
+                    if (os == null) return "";
+                    os.write(data);
+                    os.flush();
+                    os.close();
+                    return fileName;
+                }
                 java.io.File dir = android.os.Environment.getExternalStoragePublicDirectory(
                         android.os.Environment.DIRECTORY_DOWNLOADS);
                 if (dir == null) return "";
@@ -993,7 +1017,16 @@ public class MainActivity extends Activity {
                             if (webView.canGoBack()) {
                                 webView.goBack();
                             } else {
-                                finish();
+                                long now = System.currentTimeMillis();
+                                if (now - lastBackAt < 2000) {
+                                    finish();
+                                } else {
+                                    lastBackAt = now;
+                                    try {
+                                        android.widget.Toast.makeText(MainActivity.this,
+                                                "再按一次返回退出", android.widget.Toast.LENGTH_SHORT).show();
+                                    } catch (Exception e) { }
+                                }
                             }
                         }
                     }
