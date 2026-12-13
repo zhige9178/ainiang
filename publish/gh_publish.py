@@ -120,6 +120,7 @@ def sync_source(owner, repo, token):
         "app/assets/gallery/chat-info.jpg",
         "tools/selfcheck.sh", "tools/codecheck.py", "tools/bump.sh",
         "tools/obf.js", "tools/package.json", "tools/loadcheck.js",
+        "tools/layercheck.py", "tools/structcheck.py",   # selfcheck 的两节要用它们
         "docs/已知问题.md",
         "docs/handbook-en.md", "docs/known-issues-en.md",
     ]
@@ -206,22 +207,15 @@ def main():
             for part in line.split(" "):
                 if part.startswith("name="): return part.split("=")[1].strip("'")
             return ""
+        # 2026-12-10 起只发布正式版一个包，不再有自用版
         pk_share = pkg_of(APK_SRC)
-        pk_test = pkg_of(APK_TEST_SRC) if os.path.exists(APK_TEST_SRC) else ""
-        if not pk_test:
-            print("❌ 找不到自用版安装包：" + APK_TEST_SRC)
-            print("   先跑 bash build-release.sh，别只传一半。")
-            return 1
-        if pk_share == pk_test:
-            print("❌ 两个包是同一个包名（" + pk_share + "），会互相覆盖")
+        if not pk_share:
+            print("❌ 读不出安装包的包名：" + APK_SRC)
             return 1
         if ".share" not in pk_share:
-            print("❌ 分享版包名不对：" + pk_share + "（应该是 ...chat.share）")
+            print("❌ 正式版包名不对：" + pk_share + "（应该是 ...chat.share）")
             return 1
-        if pk_test.endswith(".share"):
-            print("❌ 自用版包名不对：" + pk_test + "（不该带 .share）")
-            return 1
-        print("  包名校验通过：分享 " + pk_share + " / 自用 " + pk_test)
+        print("      包名 " + pk_share)
     except Exception as e:
         print("⚠️  包名校验跳过：" + str(e))
 
