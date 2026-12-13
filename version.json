@@ -1,8 +1,8 @@
 {
-  "version": "8.40.4",
-  "note": "存储与用量能看到谁在占空间了；聊天记录超过 200KB 自动挪进 IndexedDB，5MB 不再是天花板，导出时会跳过还在缓存里的会话并提示你；另外补了一条弹层层级检查，防止页面被盖住打不开",
-  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.40.4/AIniang.apk",
-  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.40.4/AIniang.apk",
+  "version": "8.40.8",
+  "note": "出站过滤：剥掉思考标签、拦住密钥和本机路径外泄、删掉开口那套空恭维；表情按语境补一张，对方难过时不发笑脸；存储键全部收进一张表，send 从 195 行拆成 79 行，另外加了两条结构自检（分层 + 存储键）",
+  "apk": "https://gh-proxy.com/https://github.com/zhige9178/ainiang/releases/download/v8.40.8/AIniang.apk",
+  "apk_direct": "https://github.com/zhige9178/ainiang/releases/download/v8.40.8/AIniang.apk",
   "apk_latest": "https://github.com/zhige9178/ainiang/releases/latest/download/AIniang.apk",
-  "sig": "uyqEtMx2RKN7+xK2KkWBT3dUpIaOIkr1PPQiu2mjAXaA/2GmudecfgzzGwNMo6EHMk+ivfff8IEa6gCl2Ug/Gsqm0b1HjOFWeTFnOs8TaIt89FebhUEo4vvZhwciQnjahtpxiygrWmsyKEGlprVsM20a2JgkqDbiewtHYdo4hdeXNI8oMkiosvrmeNHPZXaurkYWb0HUyJup5Cnxr8EG93sIfHwtKPeIT5gLnFac82SbY6s1PuINM+wRqletbajmxEV4UONs5dSPtuoP6V3TLv/EE9j4yZR0qzWc4HlPMuI+ucMpPZxUnpWUFaRaB7fY/Dr8udDN3UxCCWmWm6K97A=="
+  "sig": "nock1J/RbRLYlAl8iBE+IGAnuKFrrkluu/7vLzZdmgZqUqXsrT5TJPwdzc657NjgIAqgOXFfLAu9qpoAsyG0Clp4xMsraSLZTZfCA2CBLph71laZF9TkOKSqLBmhmaYjwFylQoDju1RNBhUtOzq90nVwosBdkDJzcoNjMO9r2gILjXQTWgvVU/CagTAewHJkAcUkIS4dllYUInkvgkbnlsdy2JcvBdsVwrQCVuny8aA+r3dqDJOfVlgvcmizZhXF6TgtyYYfQswU0SBDmctYwRp+ZAc1SXmRNzCpmrt9fRyQD9I29xuWHGs2JUX8f6RFtUVL7uc2m2S0dNFHywL8Sw=="
 }
