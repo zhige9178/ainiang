@@ -131,6 +131,28 @@ if [ -f tools/layercheck.py ]; then
   python3 tools/layercheck.py "$PWD/app/assets/index.html" || FAIL=$((FAIL+1))
 fi
 
+h "5c. 结构分层（领域逻辑不该碰 DOM）"
+if [ -f tools/structcheck.py ]; then
+  python3 tools/structcheck.py "$PWD/app/assets/index.html" || true
+fi
+
+h "5d. 存储键是否都走了 KEY 表"
+python3 - "$PWD/app/assets/index.html" <<'PYX'
+import io, re, sys
+s = io.open(sys.argv[1], encoding="utf-8").read()
+blocks = re.findall(r"<script[^>]*>(.*?)</script>", s, re.S)
+code = max(blocks, key=len) if blocks else ""
+# 剩下的字面量键（KEY 表本身那几行不算）
+bare = re.findall(r'localStorage\.(?:getItem|setItem|removeItem)\(\s*"([a-z_]+)"', code)
+bare = [b for b in bare if b not in ("vclone",)]
+used_key = len(re.findall(r"localStorage\.(?:getItem|setItem|removeItem)\(\s*KEY\.", code))
+print("  走 KEY 表的调用 %d 处" % used_key)
+if bare:
+    print("  \033[33mWARN\033[0m 还有 %d 处写字面量：%s" % (len(bare), ", ".join(sorted(set(bare))[:8])))
+else:
+    print("  \033[32mOK\033[0m   没有漏网的字面量键")
+PYX
+
 h "6. 版本号"
 VN=$(grep -o 'versionName="[^"]*"' $APP/AndroidManifest.xml | head -1 | cut -d'"' -f2)
 VC=$(grep -o 'versionCode="[^"]*"' $APP/AndroidManifest.xml | head -1 | cut -d'"' -f2)
