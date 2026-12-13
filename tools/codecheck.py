@@ -33,7 +33,14 @@ for i in range(len(sl) - 6):
         blocks[chunk] += 1
 dups = [c for c, n in blocks.items() if n > 1]
 
-keys = set(re.findall(r'localStorage\.(?:getItem|setItem|removeItem)\("([A-Za-z_][\w]*)', code))
+# 字面量键
+_lit = set(re.findall(r'localStorage\.(?:getItem|setItem|removeItem)\("([A-Za-z_][\w]*)', code))
+# KEY 表里定义的键（2026-12-10 起所有键集中在那儿）
+_kt = re.search(r"var KEY = \{([\s\S]*?)\n\};", code)
+_keytab = set()
+if _kt:
+    _keytab = set(re.findall(r"^\s{2}([a-z_]+)\s*:", _kt.group(1), re.M))
+keys = _lit | _keytab
 
 # 预警线（超过就打 WARN，不是硬失败）
 LIM = {
